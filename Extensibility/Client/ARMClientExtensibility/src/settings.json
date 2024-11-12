@@ -1,0 +1,78 @@
+{
+  "clientUrl": "https://win-stbscej6bm5.ingrnet.com/sdxwc",
+  "serverUrl": "https://win-stbscej6bm5.ingrnet.com/SDxServer/api",
+
+  "_comment": "****** objects settings for VI report objects ******",
+  "viObjectDefs": [
+    {
+      "objectName": "CWP Object",
+      "classDefName" : "ARMCWP",
+      "columnSetName": "ARMCWP",
+      "namePropertyDef": "ARMCWPCWPCode",
+      "tagRelDef": {
+        "relClassDefs": [],
+        "propertyDefs": []
+      }
+    },
+    {
+      "objectName": "CWP Component",
+      "classDefName" : "ARMCWPComponent",
+      "columnSetName": "ARMCWPComponent",
+      "namePropertyDef": "ARMCWPCWPCode",
+      "tagRelDef": {
+        "relClassDefs": ["ARMCWP"],
+        "propertyDefs": []
+      }
+    },
+    {
+      "objectName": "Procurement Object",
+      "classDefName": "ARMProcurement",
+      "columnSetName": "ARMProcurement",
+      "namePropertyDef": "ARMProcurementPONo",
+      "tagRelDef": {
+        "relClassDefs": [],
+        "propertyDefs": []
+      }
+    },
+    {
+      "objectName": "Warehouse Manual",
+      "classDefName": "ARMWarehouseManual",
+      "columnSetName": "ARMWarehouseManual",
+      "namePropertyDef": "ARMWarehouseManualPONo",
+      "tagRelDef": {
+        "relClassDefs": [],
+        "propertyDefs": []
+      }
+    },
+    {
+      "objectName": "PO Component",
+      "classDefName" : "ARMPOComponent",
+      "columnSetName": "ARMPOComponent",
+      "namePropertyDef": "ARMPOComponentTagNo",
+      "tagRelDef": {
+        "relClassDefs": ["ARMProcurement", "ARMWarehouseManual"],
+        "propertyDefs": ["ARMPOComponentCommodityCode", "ARMPOComponentPONo"]
+      }
+    },
+    {
+      "objectName": "4D Pipeline",
+      "classDefName": "ARM4DPipeline",
+      "columnSetName": "ARM4DPipeline",
+      "namePropertyDef": "ARM4DPipeline4DNumber",
+      "tagRelDef": {
+        "relClassDefs": ["ARM4DPipeline"],
+        "propertyDefs": ["ARM4DPipeline4DNumber"]
+      }
+    },
+    {
+      "objectName": "4D Equipment",
+      "classDefName": "ARM4DEquipment",
+      "columnSetName": "ARM4DEquipment",
+      "namePropertyDef": "ARM4DEquipment4DNumber",
+      "tagRelDef": {
+        "relClassDefs": ["ARM4DEquipment"],
+        "propertyDefs": ["ARM4DEquipment4DNumber"]
+      }
+    }
+  ]
+}

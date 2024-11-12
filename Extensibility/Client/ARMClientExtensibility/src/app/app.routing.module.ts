@@ -1,0 +1,75 @@
+import { NgModule } from "@angular/core";
+import { Router, RouterModule, Routes } from "@angular/router";
+import { MessageService } from "primeng/api";
+
+import { HostGuard } from "./guards/host.guard";
+import { ISettings } from "./interfaces/isettings";
+import { ClientCommunicationService } from "./services/client-communication.service";
+import { SettingsService } from "./services/settings.service";
+
+/**
+ * Defines all routes for the application and what to load when those routes are navigated to
+ */
+const routes: Routes = [
+  {
+    path: "",
+    canActivate: [HostGuard],
+    canActivateChild: [HostGuard],
+    children: [
+      {
+        path: "arm-template-magement",
+        loadChildren: () => import("./routes/arm-template-magement/arm-template-magement.module").then((m) => m.ARMTemplateManagementModule)
+      },
+      {
+        path: "arm-load-object",
+        loadChildren: () => import("./routes/arm-load-object/arm-load-object.module").then((m) => m.ARMLoadObjectModule)
+      }
+    ]
+  },
+  {
+    path: "error",
+    loadChildren: () => import("./routes/error-page/error-page.module").then((m) => m.ErrorPageModule)
+  },
+  {
+    path: "**",
+    redirectTo: "error"
+  }
+];
+
+/**
+ * Before the application starts read the settings file and store the results
+ *
+ */
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, {
+      useHash: true,
+      initialNavigation: "disabled"
+    })
+  ],
+  providers: [HostGuard],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {
+  constructor(
+    private router: Router,
+    private settingsService: SettingsService,
+    private clientCommunicationService: ClientCommunicationService,
+    private messageService: MessageService
+  ) {
+    this.settingsService.getSettings().subscribe((x: ISettings) => {
+      this.settingsService.settings = x;
+      try {
+        this.clientCommunicationService.initialize(x.clientUrl);
+      } catch (error) {
+        this.messageService.add({
+          severity: "error",
+          summary: "Error",
+          detail: error,
+          sticky: true
+        });
+      }
+      this.router.initialNavigation();
+    });
+  }
+}
