@@ -12,16 +12,34 @@ import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
 import { RowClassArgs } from "@progress/kendo-angular-grid";
 
+interface createRelUIDList {
+  reldef: string,
+  viObjectOBID: string,
+  tagOBIDList: string[]
+};
+
+interface relDefCreationList {
+  reldef: string,
+  viObjectClassDefName: string,
+  tagPropertyUID: string,
+  viObjectPropertyNameForTagValue: string
+}
+
+interface nestedDef {
+  viObjectPropertyNameForTagValue: string;
+  viObjectPropertyNameForTagValueNew: string;
+  excelValue: string;
+  tagPropertyUID: string;
+}
+
 interface selectedFile {
+  gridColumns: any[],
   fileName: string;
   objectName: string;
   classDefName: string;
   namePropertyDef: string;
-  gridColumns: any[],
-  tagRelDef: {
-    relClassDefs: string[],
-    propertyDefs: string[]
-  }
+  relDefCreationList: relDefCreationList[],
+  nestedPropertyList: nestedDef[]
 }
 
 @Component({
@@ -34,21 +52,21 @@ export class ARMLoadObjectComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   /* added */
+  private configList: any[]= [];
+  public currentCreateConfigUID: string = "";
+
   @ViewChild('fileInput') fileInput!: ElementRef;
   gridData: any[] = [];
   public supportedFileExtensionList: string[] = ["xlsx"];
   public selectedFile: selectedFile = {
+    gridColumns: [],
     fileName: "",
     objectName: "",
     classDefName: "",
     namePropertyDef: "",
-    gridColumns: [],
-    tagRelDef: {
-      relClassDefs: [],
-      propertyDefs: []
-    }
+    relDefCreationList: [],
+    nestedPropertyList: []
   };
-
   public isImportTemplateButtonDisabled: boolean = false;
 
   public isProgressbarHidden: boolean = true;
@@ -75,7 +93,6 @@ export class ARMLoadObjectComponent implements OnInit {
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
     this.viObjectDefs = this.settingsService.settings.viObjectDefs;
-    this.getPropertiesForVIObject();
   }
 
   ngOnInit(): void {
@@ -83,6 +100,7 @@ export class ARMLoadObjectComponent implements OnInit {
       (contextInfo: IContextInfo) => {
         this.contextInfoResponse = contextInfo;
         this.contextInfo = JSON.stringify(contextInfo, undefined, "  ");
+        this.init();
       },
       (error) => {
         this.clientCommunicationService.showLoadingIndicator(false);
@@ -96,7 +114,36 @@ export class ARMLoadObjectComponent implements OnInit {
     );
   }
 
-  public getPropertiesForVIObject(): void {
+  public async init() {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    this.loadColumnSetsAndColumItems();
+    // get configs
+    try {
+      const result = await firstValueFrom(this.getConfigs());
+      if (result && result["value"]) {
+        this.configList = result["value"];
+        this.setCurrentConfigAndParentConfig();
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  public setCurrentConfigAndParentConfig(): void {
+    const createScopeSelected: any = this.configList.find(x => x.CreateSelected == true);
+
+    if (createScopeSelected) {
+      this.currentCreateConfigUID =  createScopeSelected.ConfigUID;
+    }
+  }
+
+  public loadColumnSetsAndColumItems(): void {
     // this.clientCommunicationService.showLoadingIndicator(true);
     this.viObjectDefs.forEach(element => {
       const columnSetName: string = element["columnSetName"];
@@ -115,7 +162,6 @@ export class ARMLoadObjectComponent implements OnInit {
                     jsonColumnItems.splice(nameIndex, 1);
                   }
 
-                  // element["columnItems"] = response["value"];
                   element["columnItems"] = jsonColumnItems;
               }
             },
@@ -135,12 +181,12 @@ export class ARMLoadObjectComponent implements OnInit {
   }
 
   public getColumnSet(columnSetName: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq '${columnSetName}'`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq '${columnSetName}'&$top=1000`;
     return this.httpClient.get(url);
   }
 
   public getSPFColumnSetColumnItem12(columnSetOBID: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${columnSetOBID}')/SPFColumnSetColumnItem_12?filter=$top=100&$orderby=OrderValue`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${columnSetOBID}')/SPFColumnSetColumnItem_12?$top=1000&$orderby=OrderValue`;
     return this.httpClient.get(url);
   }
 
@@ -150,21 +196,28 @@ export class ARMLoadObjectComponent implements OnInit {
 
   public isTemplateValid(headers: any): Boolean {
     let isValid: boolean = false;
-    const validHeadersList: any[] = this.viObjectDefs.map(x => x.columnItems.map(y => y["CI_Description"]))
+    const validHeadersList: any[] = this.viObjectDefs.map(x => x.columnItems.map(y => y["CI_Description"]));
 
+    console.log(headers);
+    console.log(validHeadersList);
+    // let index = validHeadersList.findIndex(innerArray =>
+    //   innerArray.length === headers.length &&
+    //   innerArray.every((value, index) => value === headers[index])
+    // );
     let index = validHeadersList.findIndex(innerArray =>
       innerArray.length === headers.length &&
-      innerArray.every((value, index) => value === headers[index])
+      [...innerArray].sort().every((value, i) => value === [...headers].sort()[i])
     );
 
     isValid = index !== -1? true: false;
 
     if (isValid) {
-      this.selectedFile.classDefName = this.viObjectDefs[index]["classDefName"];
-      this.selectedFile.objectName = this.viObjectDefs[index]["objectName"];
-      this.selectedFile.tagRelDef = this.viObjectDefs[index]["tagRelDef"];
-      this.selectedFile.namePropertyDef = this.viObjectDefs[index]["namePropertyDef"];
       this.selectedFile.gridColumns = this.viObjectDefs[index]["columnItems"];
+      this.selectedFile.objectName = this.viObjectDefs[index]["objectName"];
+      this.selectedFile.classDefName = this.viObjectDefs[index]["classDefName"];
+      this.selectedFile.namePropertyDef = this.viObjectDefs[index]["namePropertyDef"];
+      this.selectedFile.relDefCreationList = this.viObjectDefs[index]["relDefCreationList"];
+      this.selectedFile.nestedPropertyList = this.viObjectDefs[index]["nestedPropertyList"];
     }
 
     return isValid;
@@ -255,69 +308,122 @@ export class ARMLoadObjectComponent implements OnInit {
       this.progressBarStatusMessage = "Loading data...";
     }
 
+    const relDefCreationList = this.selectedFile.relDefCreationList;
+    const nestedPropertyList = this.selectedFile.nestedPropertyList;
+
     for (let i: number = this.progressBarCurrentValue; i < this.progressBarMaxValue; i++ ) {
+      let gridRow: any = this.gridData[i];
       if (!this.isLoadingStopped) return;
 
-      let isAllSuccessful: boolean = false;
-      let createdVIReportObjectOBID: string = "";
-      let targetTagObjectOBID: string = "";
+      let viObjectOBIDNew: string = "";
       // 1. create object
       try {
-        const result = await firstValueFrom(this.createVIReportObject(this.gridData[i]));
-        this.gridData[i]["columnResultCreated"] = "Success";
-        isAllSuccessful = true;
-        createdVIReportObjectOBID = result["OBID"];
+        const result = await firstValueFrom(this.createVIReportObject(gridRow));
+        gridRow["columnResultCreated"] = "Success";
+        viObjectOBIDNew = result["OBID"];
       } catch (error) {
-        this.gridData[i]["columnResultCreated"] = "Failed";
-        this.gridData[i]["columnResultMessage"] = error.error.error.message;
-        isAllSuccessful = false;
+        gridRow["columnResultCreated"] = "Failed";
+        gridRow["columnResultMessage"] = error.error.error.message;
+        this.progressBarCurrentValue++;
+        continue;
       }
 
-      // 2. create tag rel
-      if (isAllSuccessful && this.selectedFile.tagRelDef.relClassDefs.length > 0) {
-        // 2.1. get tag object
-        try {
-          const result = await firstValueFrom(this.getTagObject(this.gridData[i][this.selectedFile.namePropertyDef]));
+      if (relDefCreationList.length === 0) {
+        gridRow["columnResultRelCreated"] = "Skipped";
+        this.progressBarCurrentValue++;
+        continue;
+      } else {
+        gridRow["columnResultRelCreated"] = "Processing...";
+      }
 
-          if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
-            targetTagObjectOBID = result["value"][0]["OBID"];
-          } else {
-            isAllSuccessful = false;
-            this.gridData[i]["columnResultRelCreated"] = "Failed";
-            this.gridData[i]["columnResultMessage"] = "Cannot find the target tag object";
-          }
-        } catch (error) {
-          this.gridData[i]["columnResultRelCreated"] = "Failed";
-          this.gridData[i]["columnResultMessage"] = error.error.error.message;
-          isAllSuccessful = false;
-        }
+      // 2. create rels
+      let createRelUIDList: createRelUIDList[] = [];
 
-        // 2.2. create tag rel if tag object exists
-        if (isAllSuccessful && targetTagObjectOBID.length > 0) {
+      for (let relDefIdx = 0; relDefIdx < relDefCreationList.length; relDefIdx++) {
+        let _viObjectOBID: string = "";
+        let _tagOBIDList: string[] = [];
+
+        const viObjectClassDefName: string = relDefCreationList[relDefIdx].viObjectClassDefName;
+        const viObjectNamePropertyValue: string = gridRow[this.selectedFile.namePropertyDef];
+
+        // 1. set vi object OBID
+        if (this.selectedFile.classDefName == viObjectClassDefName) {
+          _viObjectOBID = viObjectOBIDNew;
+        } else {
           try {
-            const result = await firstValueFrom(this.createVIReportObjectTagRel(createdVIReportObjectOBID, targetTagObjectOBID));
-            this.gridData[i]["columnResultRelCreated"] = "Success";
-          } catch (error) {
-            this.gridData[i]["columnResultRelCreated"] = "Failed";
-            this.gridData[i]["columnResultMessage"] = error.error.error.message;
-            isAllSuccessful = false;
-          }
+            const viObjectInterfaceName: string = `I${viObjectClassDefName}`;
+
+            const result = await firstValueFrom(this.getObject(viObjectInterfaceName, "Name", viObjectNamePropertyValue));
+            if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
+              _viObjectOBID = result["value"][0]["OBID"];
+            } else {
+              continue;
+            }
+          } catch (error) {}
         }
-      } else {
-        this.gridData[i]["columnResultRelCreated"] = "Skipped";
+
+        // 2. set tag OBID list
+        try {
+          let tagPropertyUID = relDefCreationList[relDefIdx].tagPropertyUID;
+          let viObjectPropertyNameForTagValue = relDefCreationList[relDefIdx].viObjectPropertyNameForTagValue;
+          let tagPropertyValue = gridRow[viObjectPropertyNameForTagValue];
+
+          // update objectSearchProperty by nestedDef
+          if (nestedPropertyList.length > 0 && tagPropertyUID === "") {
+            const idx = nestedPropertyList.findIndex(element => element.viObjectPropertyNameForTagValue == viObjectPropertyNameForTagValue);
+            if (idx > -1) {
+              const idx2 = nestedPropertyList.findIndex(element2 => element2.excelValue == tagPropertyValue)
+              if (idx2 > -1) {
+                tagPropertyUID = nestedPropertyList[idx2].tagPropertyUID;
+                tagPropertyValue = gridRow[nestedPropertyList[idx2].viObjectPropertyNameForTagValueNew];
+              }
+            }
+          }
+
+          if (tagPropertyValue || tagPropertyValue != "") {
+            const result = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue));
+
+            if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
+              _tagOBIDList = result["value"].map(x => x["OBID"]);
+            }
+          }
+        } catch (error) {}
+
+        createRelUIDList.push({
+          reldef: relDefCreationList[relDefIdx].reldef,
+          viObjectOBID: _viObjectOBID,
+          tagOBIDList: _tagOBIDList
+        });
       }
 
-      // update columnResult to set row color
-      if (isAllSuccessful) {
-        this.gridData[i]["columnResult"] = "Success";
+      // CREATE REL
+      let totalTagUIDCount = createRelUIDList.reduce((count, item) => count + item.tagOBIDList.length, 0);
+
+      if (totalTagUIDCount > 0) {
+        let successRelReatedCount = 0;
+        for (let createRelIdx = 0; createRelIdx < createRelUIDList.length; createRelIdx++) {
+          const currentRelRow = createRelUIDList[createRelIdx];
+          for (let tagIdx = 0; tagIdx < currentRelRow.tagOBIDList.length; tagIdx++) {
+            try {
+              const reldef = currentRelRow.reldef;
+              const viObjectOBID = currentRelRow.viObjectOBID;
+              const tagOBID = currentRelRow.tagOBIDList[tagIdx];
+              const result = await firstValueFrom(this.createVIReportObjectTagRel(reldef, viObjectOBID, tagOBID));
+              successRelReatedCount++;
+            } catch (error) { }
+          }
+        }
+        gridRow["columnResultRelCreated"] = "Success"
+        gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
       } else {
-        this.gridData[i]["columnResult"] = "Failed";
+        gridRow["columnResultRelCreated"] = "Skipped"
+        gridRow["columnResultMessage"] = `VI object or tag not found to relate`;
       }
 
       this.progressBarCurrentValue++;
     }
 
-    this.progressBarStatusMessage = "Loading completed!";
+    this.progressBarStatusMessage = "Loading completed";
   }
 
   public createVIReportObject(object: any): Observable<any> {
@@ -325,7 +431,8 @@ export class ARMLoadObjectComponent implements OnInit {
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      'Accept': 'application/json,application/vnd.intergraph.data+json'
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+      "SPFConfigUID": this.currentCreateConfigUID
     });
 
     const body = this.buildBodyJsonObject(object);
@@ -333,17 +440,21 @@ export class ARMLoadObjectComponent implements OnInit {
     return this.httpClient.post(url, body, { headers });
   }
 
-  public getTagObject(tagName: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IFDWTag' and Name eq '${tagName}'`;
+  public getObject(objInterface: string, property: string, value: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq '${objInterface}' and ${property} eq '${value}'`;
+    const headers = new HttpHeaders({
+      "SPFConfigUID": this.currentCreateConfigUID
+    });
 
-    return this.httpClient.get(url);
+    return this.httpClient.get(url, { headers });
   }
 
-  public createVIReportObjectTagRel(viReportObjectOBID: string, tagOBID: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${viReportObjectOBID}')/ARMVIReportObjectFDWTag_12/$ref`;
+  public createVIReportObjectTagRel(reldef: string, viObjectOBID: string, tagOBID: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${viObjectOBID}')/${reldef}_12/$ref`;
 
     const headers = new HttpHeaders({
-      'Accept': 'application/vnd.intergraph.data+json'
+      'Accept': 'application/vnd.intergraph.data+json',
+      "SPFConfigUID": this.currentCreateConfigUID
     });
 
     const body = {
@@ -401,5 +512,10 @@ export class ARMLoadObjectComponent implements OnInit {
     const fileName = file.name;
     const firstDotIndex = fileName.indexOf(".");
     return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+  }
+
+  public getConfigs(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
+    return this.httpClient.get(url);
   }
 }

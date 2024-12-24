@@ -11,12 +11,13 @@ import { DialogsModule } from "@progress/kendo-angular-dialog";
 import { UploadsModule } from "@progress/kendo-angular-upload";
 import { GridModule, ExcelModule } from "@progress/kendo-angular-grid";
 import { ProgressBarModule } from "@progress/kendo-angular-progressbar";
+import { DropDownsModule } from "@progress/kendo-angular-dropdowns";
 /**
  * Import the modules that are used for the AreaExampleComponent
  *
  */
 @NgModule({
-  imports: [ARMLoadObjectRoutingModule, CommonModule, TreeViewModule, ButtonsModule, FormsModule, DialogsModule, UploadsModule, GridModule, ExcelModule, ProgressBarModule],
+  imports: [ARMLoadObjectRoutingModule, CommonModule, TreeViewModule, ButtonsModule, FormsModule, DialogsModule, UploadsModule, GridModule, ExcelModule, ProgressBarModule, DropDownsModule],
   declarations: [ARMLoadObjectComponent]
 })
 export class ARMLoadObjectModule {}

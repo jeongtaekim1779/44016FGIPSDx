@@ -1,78 +1,82 @@
 {
-  "clientUrl": "https://win-stbscej6bm5.ingrnet.com/sdxwc",
-  "serverUrl": "https://win-stbscej6bm5.ingrnet.com/SDxServer/api",
-
-  "_comment": "****** objects settings for VI report objects ******",
+  "clientUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEV",
+  "serverUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVServer/api",
+  "_comment1": "****** objects settings for Inconsistency Report ******",
+  "inconsistencyReport": {
+    "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"]
+  },
+  "_comment2": "****** objects settings for VI report objects ******",
   "viObjectDefs": [
     {
-      "objectName": "CWP Object",
+      "objectName": "CWP List",
       "classDefName" : "ARMCWP",
       "columnSetName": "ARMCWP",
       "namePropertyDef": "ARMCWPCWPCode",
-      "tagRelDef": {
-        "relClassDefs": [],
-        "propertyDefs": []
-      }
+      "relDefCreationList": [],
+      "nestedPropertyList": []
     },
     {
-      "objectName": "CWP Component",
+      "objectName": "CWP Index",
       "classDefName" : "ARMCWPComponent",
       "columnSetName": "ARMCWPComponent",
-      "namePropertyDef": "ARMCWPCWPCode",
-      "tagRelDef": {
-        "relClassDefs": ["ARMCWP"],
-        "propertyDefs": []
-      }
+      "namePropertyDef": "ARMCWPComponentCWPCode",
+      "relDefCreationList": [
+        { "reldef": "ARMCWPFDWTag", "viObjectClassDefName": "ARMCWP", "tagPropertyUID": "", "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories" }
+      ],
+      "nestedPropertyList" : [
+        { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Consistency Tag", "tagPropertyUID": "ARMConsistencyTag" },
+        { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Name", "tagPropertyUID": "Name" },
+        { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Book No", "tagPropertyUID": "ARMBookNo" }
+      ]
     },
     {
-      "objectName": "Procurement Object",
+      "objectName": "Procurement",
       "classDefName": "ARMProcurement",
       "columnSetName": "ARMProcurement",
       "namePropertyDef": "ARMProcurementPONo",
-      "tagRelDef": {
-        "relClassDefs": [],
-        "propertyDefs": []
-      }
+      "relDefCreationList": [],
+      "nestedPropertyList": []
     },
     {
-      "objectName": "Warehouse Manual",
+      "objectName": "Warehouse",
       "classDefName": "ARMWarehouseManual",
       "columnSetName": "ARMWarehouseManual",
       "namePropertyDef": "ARMWarehouseManualPONo",
-      "tagRelDef": {
-        "relClassDefs": [],
-        "propertyDefs": []
-      }
+      "relDefCreationList": [],
+      "nestedPropertyList": []
     },
     {
-      "objectName": "PO Component",
+      "objectName": "PO",
       "classDefName" : "ARMPOComponent",
       "columnSetName": "ARMPOComponent",
-      "namePropertyDef": "ARMPOComponentTagNo",
-      "tagRelDef": {
-        "relClassDefs": ["ARMProcurement", "ARMWarehouseManual"],
-        "propertyDefs": ["ARMPOComponentCommodityCode", "ARMPOComponentPONo"]
-      }
+      "namePropertyDef": "ARMPOComponentPONo",
+      "relDefCreationList": [
+        { "reldef": "ARMProcurementFDWTag", "viObjectClassDefName": "ARMProcurement", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARMPOComponentTagNo" },
+        { "reldef": "ARMWarehouseManualFDWTag", "viObjectClassDefName": "ARMWarehouseManual", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARMPOComponentTagNo" },
+        { "reldef": "ARMProcurementFDWTag", "viObjectClassDefName": "ARMProcurement", "tagPropertyUID": "ARMCommodityCode", "viObjectPropertyNameForTagValue": "ARMPOComponentCommodityCode" },
+        { "reldef": "ARMWarehouseManualFDWTag", "viObjectClassDefName": "ARMWarehouseManual", "tagPropertyUID": "ARMCommodityCode", "viObjectPropertyNameForTagValue": "ARMPOComponentCommodityCode" }
+      ],
+      "nestedPropertyList": []
     },
     {
       "objectName": "4D Pipeline",
       "classDefName": "ARM4DPipeline",
       "columnSetName": "ARM4DPipeline",
       "namePropertyDef": "ARM4DPipeline4DNumber",
-      "tagRelDef": {
-        "relClassDefs": ["ARM4DPipeline"],
-        "propertyDefs": ["ARM4DPipeline4DNumber"]
-      }
+      "relDefCreationList": [
+        { "reldef": "ARM4DPipelineFDWTag", "viObjectClassDefName": "ARM4DPipeline", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM4DPipeline4DNumber" }
+      ],
+      "nestedPropertyList": []
     },
     {
       "objectName": "4D Equipment",
       "classDefName": "ARM4DEquipment",
       "columnSetName": "ARM4DEquipment",
       "namePropertyDef": "ARM4DEquipment4DNumber",
-      "tagRelDef": {
-        "relClassDefs": ["ARM4DEquipment"],
-        "propertyDefs": ["ARM4DEquipment4DNumber"]
-      }
+      "relDefCreationList": [
+        { "reldef": "ARM4DEquipmentFDWTag", "viObjectClassDefName": "ARM4DEquipment", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM4DEquipment4DNumber" }
+      ],
+      "nestedPropertyList": []
     }
   ]
 }

@@ -23,6 +23,14 @@ const routes: Routes = [
       {
         path: "arm-load-object",
         loadChildren: () => import("./routes/arm-load-object/arm-load-object.module").then((m) => m.ARMLoadObjectModule)
+      },
+      {
+        path: "arm-inconsistency-report",
+        loadChildren: () => import("./routes/arm-inconsistency-report/arm-inconsistency-report.module").then((m) => m.ARMInconsistencyReportModule)
+      },
+      {
+        path: "arm-construction-simulation",
+        loadChildren: () => import("./routes/arm-construction-simulation/arm-construction-simulation.module").then((m) => m.ARMConstructionSimulationModule)
       }
     ]
   },

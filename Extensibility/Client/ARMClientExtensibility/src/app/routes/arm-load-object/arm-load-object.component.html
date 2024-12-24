@@ -13,6 +13,8 @@
             [style.height.%]="100"
             [size]="'small'"
             [pageSize]="100"
+            [resizable]="true"
+            [draggable]="true"
             [data]="gridData">
             <kendo-grid-column field="columnResultCreated" title="Result(Creation)"
                 [width] = "135" [locked]="true"
@@ -38,13 +40,13 @@
                 [width] = "300" [locked]="true"
                 [headerStyle]="{ 'justify-content': 'center', 'align-content': 'center' }"> </kendo-grid-column>
             <!-- fixed 3 columns end -->
-            <kendo-grid-column-group title="Metadata"
-                [headerStyle]="{ 'justify-content': 'center' }">
-            <kendo-grid-column *ngFor="let column of selectedFile.gridColumns"
-                field="{{ column.CI_Name }}"
-                title="{{ column.CI_Description }}"
-                [width] = "200"
-                [headerStyle]="{ 'justify-content': 'center' }"></kendo-grid-column>
+            <kendo-grid-column-group title="Metadata" [headerStyle]="{ 'justify-content': 'center' }">
+                <kendo-grid-column *ngFor="let column of selectedFile.gridColumns"
+                    field="{{ column.CI_Name }}"
+                    title="{{ column.CI_Description }}"
+                    [width] = "200"
+                    [headerStyle]="{ 'justify-content': 'center' }">
+                </kendo-grid-column>
             </kendo-grid-column-group>
 
             <kendo-grid-excel fileName="results.xlsx"></kendo-grid-excel>
