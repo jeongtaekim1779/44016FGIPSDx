@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Component, OnInit, ViewEncapsulation } from "@angular/core";
+import { Component, OnInit, ViewEncapsulation, ViewChild } from "@angular/core";
 import { MessageService } from "primeng/api";
 
 import { IContextInfo } from "../../interfaces/icontext-info";
@@ -7,11 +7,15 @@ import { ClientCommunicationService } from "../../services/client-communication.
 import { SettingsService } from "../../services/settings.service";
 import { Observable, firstValueFrom } from "rxjs";
 import { SeriesLabels } from "@progress/kendo-angular-charts";
-import { SVGIcon, fileExcelIcon } from "@progress/kendo-svg-icons";
+import { SVGIcon, fileExcelIcon, cancelIcon, pencilIcon, saveIcon} from "@progress/kendo-svg-icons";
 
-import { inconsistencyData } from './inconsistencyData';
 import { completenessData } from './completenessData';
 import { completenessDefData } from './completenessDefData';
+import { GridClipboardItem, GridComponent } from "@progress/kendo-angular-grid";
+import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
+import { process } from "@progress/kendo-data-query";
+import { ExcelExportData } from "@progress/kendo-angular-excel-export";
+import { Router } from '@angular/router';
 
 @Component({
   selector: "app-arm-inconsistency-report",
@@ -25,20 +29,26 @@ export class ARMInconsistencyReportComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   /* added */
+  @ViewChild('gridConsistencyDetails') gridConsistencyDetails;
+
   public selectedFeatureIdx: number = 0;
   public titleGrid: string = "Tag Consistency Report";
   public titleChart: string = "Tag Consistency Chart";
   public excelSVG: SVGIcon = fileExcelIcon;
+  public editIcon: SVGIcon = pencilIcon;
+  public saveIcon: SVGIcon = saveIcon;
+  public cancelIcon: SVGIcon = cancelIcon;
+
   public settingsInconsistencyReport: any;
 
   private configList: any[]= [];
-  public projectList: any[] = [];
+  public selectedProjectList: any[] = [];
   public currentCreateConfigUID: string = "";
 
-  public inconsistencyRawData: any[] = [];
-  public inconsistencyGridData: any[] = [];
-  public inconsistencyGridDataDetail: any[] = [];
-  public inconsistencyChartData: any[] = [];
+  public consistencyTagSummary: any[] = [];
+  public consistencyGridData: any[] = [];
+  public consistencyTagDetails: any[] = [];
+  public consistencyChartData: any[] = [];
   public inconsistencyDialogOpened: boolean = false;
 
   public completenessAlreadyLoaded: boolean = false;
@@ -48,6 +58,15 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public completenessGridData: any[] = [];
   public completenessGridDataDetail: any[] = [];
   public completenessChartData: any[] = [];
+
+  public currentProjectUID: string = "";
+  public currentDiscipline: string = "";
+
+  public isAdministrator: boolean = false;
+  public isModalEditMode: boolean = false;
+
+  public originalConsistencyTagDetails: any[] = [];
+  public consistencyTagDetailsForm: FormGroup;
 
   public seriesLabels: SeriesLabels = {
     visible: true,
@@ -60,14 +79,16 @@ export class ARMInconsistencyReportComponent implements OnInit {
     private clientCommunicationService: ClientCommunicationService,
     private messageService: MessageService,
     private settingsService: SettingsService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private formBuilder: FormBuilder,
+    private router: Router
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
     this.settingsInconsistencyReport = this.settingsService.settings.inconsistencyReport;
+    this.allData = this.allData.bind(this);
   }
 
   ngOnInit(): void {
-    this.inconsistencyRawData = inconsistencyData;
     this.completenessDefData = completenessDefData;
     this.completenessRawData = completenessData;
 
@@ -113,6 +134,33 @@ export class ARMInconsistencyReportComponent implements OnInit {
     }
   }
 
+  reset() {
+    const currentUrl = this.router.url;
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigateByUrl(currentUrl);
+    });
+  }
+
+  public refreshReportData() {
+    const userConfirmed = window.confirm('Would you like to proceed with updating the report data? It will take no more than 5 minutes.');
+
+    if (userConfirmed) {
+      this.clientCommunicationService.showLoadingIndicator(true);
+      this.refreshConsistencyData().subscribe({
+        next: (response) => {
+          alert("The request has been successfully completed. Click OK to refresh current screen.");
+          this.clientCommunicationService.showLoadingIndicator(false);
+          this.reset();
+        },
+        error: (error) => {
+          alert("An error occured.");
+          console.error('Error refreshing data:', error);
+          this.clientCommunicationService.showLoadingIndicator(false);
+        },
+      });
+    }
+  }
+
   public async init() {
     // get configs
     try {
@@ -120,16 +168,37 @@ export class ARMInconsistencyReportComponent implements OnInit {
       if (result && result["value"]) {
         this.configList = result["value"];
         this.setCurrentConfigAndParentConfig();
+        for (const currentConfig of this.configList) {
+          this.selectedProjectList.push({
+            UID: currentConfig["ConfigUID"],
+            Description: currentConfig["Description"]
+          });
+        }
       }
     } catch (error) {
       console.error('Error:', error);
     }
 
-    // get projects
+    // get roles
     try {
-      const result = await firstValueFrom(this.getProjects());
+      const result = await firstValueFrom(this.getRoles());
       if (result && result["value"]) {
-        this.projectList = result["value"];
+        const userRoles = result["value"];
+
+        const idx = userRoles.findIndex(x => x["RoleUID"] === "RL_SENA" && x["Selected"] === true);
+        if (idx > -1) {
+          this.isAdministrator = true;
+        }
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+
+    // get consistency summary
+    try {
+      const result = await firstValueFrom(this.getConsistencyTagSummary());
+      if (result) {
+        this.consistencyTagSummary = result;
       }
     } catch (error) {
       console.error('Error:', error);
@@ -138,7 +207,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
     this.clientCommunicationService.showLoadingIndicator(true);
     // by default, load inconsistency data
     this.buildGridInconsistencyData();
-    this.inconsistencyChartData = this.getConsistencySeriesItems();
+    this.consistencyChartData = this.getConsistencySeriesItems();
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
@@ -171,136 +240,119 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   // Inconsistency Report functions
   public buildGridInconsistencyData(): void {
-    /*  {
-          "project": "",
-          "PipingQtyConsistency": 0,
-          "PipingQtyAll": 0,
-          "PipingQtyToString": "",
-          "PipingRatio": 0,
-          "PipingRatioColor": ""
-          "ElectricalQtyConsistency": 0,
-          "ElectricalQtyAll": 0,
-          "ElectricalQtyToString": "",
-          "ElectricalRatio": 0,
-          "ElectricalRatioColor": ""
-          },
-          ...
-        }*/
-    this.projectList.forEach(projectObject => {
-      this.inconsistencyGridData.push({
-        projectUID: projectObject.UID,
-        projectDecription: projectObject.Description,
-      });
+    const consistencyTagSummaryByConfig = this.consistencyTagSummary.reduce((acc, item) => {
+      if (!acc[item.CONFIG]) {
+        acc[item.CONFIG] = [];
+      }
+      acc[item.CONFIG].push(item);
+      return acc;
+    }, {} as Record<string, any[]>);
 
-      this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
-        let QtyConsistency: number = this.getConsistencyTagCount(projectObject.UID, discipline);
-        let QtyAll: number = this.getTagCount(projectObject.UID, discipline);
+    for (const currentConfig in consistencyTagSummaryByConfig) {
+      const idx = this.selectedProjectList.findIndex(config => config.UID == currentConfig);
+      if (idx == -1) {
+        continue;
+      }
+
+      let _rawToInsert: any = {};
+      _rawToInsert["projectUID"] = this.selectedProjectList[idx].UID;
+      _rawToInsert["projectDescription"] = this.selectedProjectList[idx].Description;
+      _rawToInsert["projectDate"] = consistencyTagSummaryByConfig[currentConfig][0]["SUMMARY_DATE"];
+
+      for (const rowByDiscipline of consistencyTagSummaryByConfig[currentConfig]) {
+        const currentDiscipline = rowByDiscipline["DISCIPLINE"];
+
+        let QtyConsistency: number = rowByDiscipline["EXT_Y_COUNT"];
+        let QtyAll: number = rowByDiscipline["TOTAL_COUNT"];
         let QtyToString: string = `${QtyConsistency}/${QtyAll}`;
         let Ratio: number = QtyAll === 0? 0 : Math.floor((QtyConsistency/QtyAll) * 100);
         let RatioColor: string = this.getColorByRatioValue(Ratio);
 
-        const dataIndex = this.inconsistencyGridData.findIndex(x => x.projectUID == projectObject.UID);
-        this.inconsistencyGridData[dataIndex][discipline + "QtyConsistency"] = QtyConsistency;
-        this.inconsistencyGridData[dataIndex][discipline + "QtyAll"] = QtyAll;
-        this.inconsistencyGridData[dataIndex][discipline + "QtyToString"] = QtyToString;
-        this.inconsistencyGridData[dataIndex][discipline + "Ratio"] = Ratio;
-        this.inconsistencyGridData[dataIndex][discipline + "RatioColor"] = RatioColor;
-      });
-    });
-
-    console.log(this.inconsistencyGridData);
-  }
-
-  private getConsistencyTagCount(config: string, discipline: string): number {
-    return this.inconsistencyRawData.filter(
-      item => item.CONFIG === config
-        && item.DISCIPLINE === discipline
-        && item.SPID_YN === 1
-        && item.S3D_YN === 1
-      ).length;
-  }
-
-  private getTagCount(config: string, discipline: string): number {
-    return this.inconsistencyRawData.filter(item => item.CONFIG === config && item.DISCIPLINE === discipline).length;
+        _rawToInsert[currentDiscipline + "QtyConsistency"] = QtyConsistency;
+        _rawToInsert[currentDiscipline + "QtyAll"] = QtyAll;
+        _rawToInsert[currentDiscipline + "QtyToString"] = QtyToString;
+        _rawToInsert[currentDiscipline + "Ratio"] = Ratio
+        _rawToInsert[currentDiscipline + "RatioColor"] = RatioColor;
+      }
+      this.consistencyGridData.push(_rawToInsert);    }
   }
 
   public getConsistencySeriesItems(): any[] {
     let seriesItems: any[] = [];
 
-    this.projectList.forEach(projectObject => {
+    this.selectedProjectList.forEach(projectObject => {
       const projectDescription = projectObject.Description;
+      const chartData: any[] = [];
+
+      this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
+        const gridDataRow: any = this.consistencyGridData.find(data => data["projectDescription"] === projectDescription);
+        const disciplineItem: any = {
+          discipline: discipline,
+          value: gridDataRow[`${discipline}Ratio`],
+          valueColor: gridDataRow[`${discipline}RatioColor`]
+        };
+
+        chartData.push(disciplineItem);
+      });
 
       seriesItems.push({
         projectDescription: projectDescription,
-        chartData: []
+        chartData: chartData
       });
+    });
 
-      this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
-        const dataIndex = seriesItems.findIndex(x => x.projectDescription == projectDescription);
-        if (dataIndex === -1) return;
-
-        let disciplineItem: any = {
-          discipline : discipline,
-          value : this.inconsistencyGridData[dataIndex][`${discipline}Ratio`] || 0,
-          valueColor : this.inconsistencyGridData[dataIndex][`${discipline}RatioColor`] || ""
-        };
-
-        seriesItems[dataIndex].chartData.push(disciplineItem);
-      });
-    })
-
-    console.log(seriesItems);
     return seriesItems;
   }
 
   // Inconsistency Report modal
-  public showDetailModal(projectUID: string, discipline: string) {
+  public async showConsistencyDetailModal(projectUID: string, discipline: string) {
+    this.currentProjectUID = projectUID;
+    this.currentDiscipline = discipline;
     this.inconsistencyDialogOpened = true;
-    this.inconsistencyGridDataDetail = [];
-
+    this.consistencyTagDetails = [];
     this.clientCommunicationService.showLoadingIndicator(true);
 
-    const copiedIconsistencyRawData = JSON.parse(JSON.stringify(this.inconsistencyRawData));
-    this.inconsistencyGridDataDetail = copiedIconsistencyRawData.filter(item => item.CONFIG === projectUID && item.DISCIPLINE === discipline);
-    this.inconsistencyGridDataDetail.forEach(element => {
-      element.SPID_YN = element.SPID_YN == 1? "Y" : "N";
-      element.SPID_IGNORE_YN = element.SPID_IGNORE_YN == 1? "Y" : "N";
-      element.S3D_YN = element.S3D_YN == 1? "Y" : "N";
-      element.S3D_IGNORE_YN = element.S3D_IGNORE_YN == 1? "Y" : "N";
-      element.EXT_YN = (
-        element.SPID_YN === "Y"
-        && element.S3D_YN === "Y"
-      ) ? "Y" : "N";
-    });
+    try {
+      const result = await firstValueFrom(this.getConsistencyTagDetails(projectUID, discipline));
+      if (result) {
+        this.consistencyTagDetails = result;
+        this.consistencyTagDetailsForm = this.formBuilder.group({
+          formArray: new FormArray([])
+        });
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
 
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
+  public getConsistencyTagSummary(): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyTagSummary`;
+    return this.httpClient.get<any[]>(url);
+  }
+
+  public getConsistencyTagDetails(configUID: string, discipline: string): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyTagDetails/${configUID}/${discipline}`;
+    return this.httpClient.get<any[]>(url);
+  }
+
+  public refreshConsistencyData(): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyDataBatchUpdate`;
+    return this.httpClient.post<any[]>(url, null);
+  }
+
   // Completeness functions
   public buildGridCompletenessData(): void {
-    /*
-        {
-          "project": "",
-          "PipingQtyConsistency": 0,
-          "PipingQtyAll": 0,
-          "PipingQtyToString": "",
-          "PipingRatio": 0,
-          "PipingRatioColor": ""
-          "ElectricalQtyConsistency": 0,
-          "ElectricalQtyAll": 0,
-          "ElectricalQtyToString": "",
-          "ElectricalRatio": 0,
-          "ElectricalRatioColor": ""
-          },
-          ...
-        }
-    */
+    this.selectedProjectList.forEach(projectObject => {
+      const idx = this.configList.findIndex(config => config.ConfigUID == projectObject.UID && config.QuerySelected === true)
+      if (idx == -1) {
+        return;
+      }
 
-    //
-    this.projectList.forEach(projectObject => {
       this.completenessGridData.push({
         projectUID: projectObject.UID,
-        projectDecription: projectObject.Description,
+        projectDescription: projectObject.Description,
       });
 
       this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
@@ -318,8 +370,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
         this.completenessGridData[dataIndex][discipline + "RatioColor"] = RatioColor;
       });
     });
-
-    console.log(this.completenessGridData);
   }
 
   private getCompletenessTagCount(config: string, discipline: string): number {
@@ -356,44 +406,154 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public getCompletenessSeriesItems(): any[] {
     let seriesItems: any[] = [];
 
-    this.projectList.forEach(projectObject => {
+    this.selectedProjectList.forEach(projectObject => {
       const projectDescription = projectObject.Description;
+      const chartData: any[] = [];
+
+      this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
+        const disciplineItem: any = {
+          discipline: discipline,
+          value: this.consistencyGridData.find(data => data.projectDescription === projectDescription)?.[`${discipline}Ratio`] || 0,
+          valueColor: this.consistencyGridData.find(data => data.projectDescription === projectDescription)?.[`${discipline}RatioColor`] || ""
+        };
+
+        chartData.push(disciplineItem);
+      });
 
       seriesItems.push({
         projectDescription: projectDescription,
-        chartData: []
+        chartData: chartData
       });
+    });
 
-      this.settingsInconsistencyReport.disciplineList.forEach(discipline => {
-        const dataIndex = seriesItems.findIndex(x => x.projectDescription == projectDescription);
-        if (dataIndex === -1) return;
-
-        let disciplineItem: any = {
-          discipline : discipline,
-          value : this.completenessGridData[dataIndex][`${discipline}Ratio`] || 0,
-          valueColor : this.completenessGridData[dataIndex][`${discipline}RatioColor`] || ""
-        };
-
-        seriesItems[dataIndex].chartData.push(disciplineItem);
-      });
-    })
-
-    console.log(seriesItems);
     return seriesItems;
   }
   // Completeness modal
 
+  /* Model Button Events */
+  public toggleModalEditMode() {
+    this.isModalEditMode = !this.isModalEditMode;
+    this.clientCommunicationService.showLoadingIndicator(true);
+    if (this.isModalEditMode) {
+      this.originalConsistencyTagDetails = [...this.consistencyTagDetails];
+      this.resetForm();
+      this.editAllRows();
+    } else {
+      this.closeAllRows();
+      this.consistencyTagDetails = this.originalConsistencyTagDetails;
+    }
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  public async onModalSave() {
+    if (this.consistencyTagDetailsForm.invalid) {
+      alert('Please correct the errors in the form.');
+      return;
+    }
+
+    this.clientCommunicationService.showLoadingIndicator(true);
+    const updatedRows = this.consistencyTagDetailsForm.value.formArray.filter((row, index) => {
+      if (
+        row.IGNORE_YN === this.originalConsistencyTagDetails[index].IGNORE_YN &&
+        row.IGNORE_COMMENT === this.originalConsistencyTagDetails[index].IGNORE_COMMENT
+      ) {
+        return false;
+      }
+      return true;
+    }).map(row => ({
+      OBID: row._OBID || "",
+      NAME: row._NAME || "",
+      ARMTagIgnoreInconsistency: row.IGNORE_YN === "Y"? true: false || "",
+      ARMTagIgnoreComment: row.IGNORE_COMMENT || ""
+    }));
+
+    console.log("Updated rows:", updatedRows);
+
+    if (updatedRows.length > 0) {
+      try {
+        for (const tagData of updatedRows) {
+          const result = await firstValueFrom(this.updateTagIgnore(tagData["OBID"], tagData["ARMTagIgnoreInconsistency"], tagData["ARMTagIgnoreComment"]));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+    alert(`${updatedRows.length} tags were updated successfully`);
+    this.clientCommunicationService.showLoadingIndicator(false);
+    this.isModalEditMode = !this.isModalEditMode;
+    this.closeAllRows();
+  }
+
+  get f() { return this.consistencyTagDetailsForm.controls; }
+  get fa() { return this.f["formArray"] as FormArray; }
+
+  private resetForm() {
+    // clear form array and create a new form group for each product
+    this.fa.clear();
+    this.consistencyTagDetails.forEach((x, i) => {
+        this.fa.push(this.createFormGroup(x));
+    });
+  }
+
+  private createFormGroup(consistencyTagDetails: any = {}) {
+    // create a new form group containing controls and validators for a product
+    return this.formBuilder.group({
+        _OBID: [consistencyTagDetails.OBID],
+        _NAME: [consistencyTagDetails.NAME],
+        _DISCIPLINE: [consistencyTagDetails.DISCIPLINE],
+        _SPID_YN: [consistencyTagDetails.SPID_YN],
+        _S3D_YN: [consistencyTagDetails.S3D_YN],
+        _EXT_YN: [consistencyTagDetails.EXT_YN],
+        IGNORE_YN: [consistencyTagDetails.IGNORE_YN, [Validators.pattern('^[YN]$')]],
+        IGNORE_COMMENT: [consistencyTagDetails.IGNORE_COMMENT]
+    });
+  }
+
+  private editAllRows() {
+    // set all rows to edit mode to display form fields
+    this.consistencyTagDetails.forEach((x, i) => {
+        this.gridConsistencyDetails.editRow(i, this.fa.controls[i]);
+    });
+  }
+
+  private closeAllRows() {
+    // close all rows to display readonly view of data
+    this.consistencyTagDetails.forEach((x, i) => {
+        this.gridConsistencyDetails.closeRow(i);
+    });
+  }
+
+  public allData(): ExcelExportData {
+    const result: ExcelExportData = {
+      data: process(this.consistencyTagDetails, {}).data
+    };
+
+    return result;
+  }
+
   // Web APIs
   public getConfigs(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs?$orderby=DisplayName&$filter=ParentUID eq 'PL_FGIP' and QuerySelected eq true`;
     return this.httpClient.get(url);
   }
 
-  public getProjects(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Projects`;
+  public getRoles(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Roles`;
     const headers = new HttpHeaders({
       "SPFConfigUID": this.currentCreateConfigUID
     });
     return this.httpClient.get(url, {headers});
+  }
+
+  public updateTagIgnore(tagOBID: string, ARMTagIgnoreInconsistencyValue: boolean, ARMTagIgnoreCommentValue: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${tagOBID}')`;
+    const body = {
+      "ARMTagIgnoreInconsistency": ARMTagIgnoreInconsistencyValue,
+      "ARMTagIgnoreComment": ARMTagIgnoreCommentValue
+    };
+    const headers = new HttpHeaders({
+      "Accept": "application/vnd.intergraph.data+json"
+    });
+    return this.httpClient.patch(url, body, {headers});
   }
 }

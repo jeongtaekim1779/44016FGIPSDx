@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "72t/fgREy8+3Da+KuZIGbllkYk6Zg3gqojBZEBr0ER0=",
+  "Source": "ARMCustomAPI",
+  "BasePath": "_content/ARMCustomAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

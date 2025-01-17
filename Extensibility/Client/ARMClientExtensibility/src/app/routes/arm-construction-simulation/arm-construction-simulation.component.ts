@@ -15,6 +15,8 @@ export class ARMConstructionSimulationComponent implements OnInit {
   public contextInfo: string;
   private contextInfoResponse: IContextInfo;
 
+  public fileName: string = "";
+
   constructor(
     private clientCommunicationService: ClientCommunicationService,
     private messageService: MessageService,
@@ -31,6 +33,10 @@ export class ARMConstructionSimulationComponent implements OnInit {
       (contextInfo: IContextInfo) => {
         this.contextInfoResponse = contextInfo;
         this.contextInfo = JSON.stringify(contextInfo, undefined, "  ");
+
+        if (contextInfo.params.apiParam2) {
+          this.fileName = `assets/${contextInfo.params.apiParam2}`;
+        }
       },
       (error) => {
         this.clientCommunicationService.showLoadingIndicator(false);
@@ -42,5 +48,9 @@ export class ARMConstructionSimulationComponent implements OnInit {
         });
       }
     );
+  }
+
+  onVideoError(event: Event) {
+    console.error('Video error:', event);
   }
 }

@@ -18,9 +18,6 @@ import { GridModule, ExcelModule } from "@progress/kendo-angular-grid";
 import { ProgressBarModule } from '@progress/kendo-angular-progressbar';
 import { ChartsModule } from '@progress/kendo-angular-charts';
 import { DropDownsModule } from '@progress/kendo-angular-dropdowns';
-
-
-
 /**
  * The main module for the application.
  * Add modules here that will be used through out the application

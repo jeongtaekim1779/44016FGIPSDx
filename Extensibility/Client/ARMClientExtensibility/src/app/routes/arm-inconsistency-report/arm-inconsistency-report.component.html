@@ -1,19 +1,28 @@
 <div style="margin: 0 25px; display: flex; flex-direction: column; justify-content: space-between; height: 100vh;">
-    <kendo-buttongroup width="300px" selection="single" style="margin-top: 12px; height: 33px;">
-        <button kendoButton [toggleable]="true" [selected]="true" (click)="switchFeature(0)">
-            Consistency Report
-        </button>
-        <button kendoButton [toggleable]="true" (click)="switchFeature(1)">
-            Attribute Completeness
-        </button>
-    </kendo-buttongroup>
+    <div style="display: flex; justify-content: space-between;">
+        <div>
+            <kendo-buttongroup selection="single" style="margin-top: 12px; height: 33px;">
+                <button kendoButton [toggleable]="true" [selected]="true" (click)="switchFeature(0)">
+                    Consistency Report
+                </button>
+                <button kendoButton [toggleable]="true" (click)="switchFeature(1)">
+                    Attribute Completeness Report
+                </button>
+            </kendo-buttongroup>
+        </div>
+        <div style="margin-top: 12px; height: 33px;">
+            <button kendoButton themeColor="primary" (click)="refreshReportData()" [hidden]=!isAdministrator>
+                REFRESH DATA(ADMIN ONLY)
+            </button>
+        </div>
+    </div>
     <div style="margin-top: 24px; margin-bottom: 12px; flex-direction: column; flex: 1;">
         <span class="title-span">{{ titleGrid }}</span>
         <!-- Tag Consistency Grid -->
         <kendo-grid #grid="kendoGrid"
             class="tag-grid"
             [size]="'small'"
-            [data]="inconsistencyGridData"
+            [data]="consistencyGridData"
             [hidden]="selectedFeatureIdx != 0">
             <ng-template kendoGridToolbarTemplate>
                 <kendo-grid-spacer></kendo-grid-spacer>
@@ -21,12 +30,12 @@
                   Export to Excel
                 </button>
             </ng-template>
-            <kendo-grid-column field="projectDecription" title="Project"
+            <kendo-grid-column field="projectDescription" title="Project"
                 [width] = "220"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-project-cell'">
             </kendo-grid-column>
-            <kendo-grid-column field="date" title="Date"
+            <kendo-grid-column field="projectDate" title="Date"
                 [width] = "100"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-cell'">
@@ -41,8 +50,8 @@
                         [width] = "100"
                         [headerClass]= "'tag-content-grid-header'" [class]="'grid-cell'">
                         <ng-template kendoGridCellTemplate let-dataItem>
-                            <span class="grid-clickable-cell" (click)="showDetailModal(dataItem['projectUID'], discipline)">
-                              <u>{{ dataItem[discipline + 'QtyToString'] }}</u>
+                            <span class="grid-clickable-cell" (click)="showConsistencyDetailModal(dataItem['projectUID'], discipline)">
+                              <u>{{ dataItem[discipline + 'QtyToString'] || '0/0' }}</u>
                             </span>
                         </ng-template>
                     </kendo-grid-column>
@@ -50,9 +59,9 @@
                         [width] = "100"
                         [headerClass]= "'tag-content-grid-header'" [class]="'grid-cell'">
                         <ng-template kendoGridCellTemplate let-dataItem>
-                            <div [ngStyle]="{'background-color': dataItem[discipline + 'RatioColor'], 'width': '100%', 'height': '100%'}">
+                            <div [ngStyle]="{'background-color': dataItem[discipline + 'RatioColor'] || '#F1C40F', 'width': '100%', 'height': '100%'}">
                                 <span class="grid-cell">
-                                    {{ dataItem[discipline + 'Ratio'] }}%
+                                    {{ dataItem[discipline + 'Ratio'] || 0 }}%
                                 </span>
                             </div>
                         </ng-template>
@@ -73,12 +82,12 @@
                   Export to Excel
                 </button>
             </ng-template>
-            <kendo-grid-column field="projectDecription" title="Project"
+            <kendo-grid-column field="projectDescription" title="Project"
                 [width] = "220"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-project-cell'">
             </kendo-grid-column>
-            <kendo-grid-column field="date" title="Date"
+            <kendo-grid-column field="projectDate" title="Date"
                 [width] = "100"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-cell'">
@@ -119,7 +128,7 @@
         <span class="title-span">{{ titleChart }}</span>
         <div style="display: flex; flex-direction: row; width: 100%; overflow-y: hidden;">
             <!-- Tag Consistency Chart -->
-            <kendo-chart [hidden]="selectedFeatureIdx != 0" *ngFor="let gridElement of inconsistencyChartData;"
+            <kendo-chart [hidden]="selectedFeatureIdx != 0" *ngFor="let gridElement of consistencyChartData;"
                 style="min-width: 650px; margin-right: 30px;">
                 <kendo-chart-area background="#f5f6f7"></kendo-chart-area>
                 <kendo-chart-title [text]="'[ ' + gridElement.projectDescription + ' ]'" font="13px sans-serif"></kendo-chart-title>
@@ -174,15 +183,34 @@
 <kendo-dialog
     title="Tag Details"
     *ngIf="inconsistencyDialogOpened"
-    (close)="inconsistencyDialogOpened = false"
+    (close)="inconsistencyDialogOpened = false; isModalEditMode = false"
     [minWidth]="1000"
-    [width]="1300"
+    [width]="1380"
     [height]="700">
-    <kendo-grid #grid="kendoGrid"
+    <div style="height: 40px; display: flex; flex-direction: row; justify-content: right; align-content: center; align-items: center;" [hidden]=!isAdministrator>
+        <button kendoButton [svgIcon]="editIcon" (click)="toggleModalEditMode()" themeColor="primary" style="margin-left: 6px" [hidden]="isModalEditMode">
+            EDIT MODE
+        </button>
+        <div [hidden]="!isModalEditMode">
+            <button kendoButton [svgIcon]="saveIcon" (click)="onModalSave()" themeColor="base" style="margin-right: 3px" [disabled]="!isModalEditMode">
+                SAVE CHANGES
+            </button>
+            <button kendoButton [svgIcon]="cancelIcon" (click)="toggleModalEditMode()" themeColor="base" style="margin-right: 6px" [disabled]="!isModalEditMode">
+                CANCEL CHANGES
+            </button>
+        </div>
+    </div>
+
+    <kendo-grid #gridConsistencyDetails
+        style="width: 100%"
+        [style.height.%]="100"
+        [style.height]="isAdministrator ? 'calc(100% - 40px)' : '100%'"
         class="tag-detail-grid"
         [size]="'small'"
         [filterable]="true"
-        [kendoGridBinding]="inconsistencyGridDataDetail">
+        [pageable]="true"
+        [pageSize]="500"
+        [kendoGridBinding]="consistencyTagDetails">
         <ng-template kendoGridToolbarTemplate>
             <kendo-grid-spacer></kendo-grid-spacer>
             <button kendoGridExcelCommand type="button" [svgIcon]="excelSVG" [size]="'small'">
@@ -231,19 +259,19 @@
         </kendo-grid-column>
         <kendo-grid-column field="IGNORE_YN" title="Ignore"
             [width] = "100"
+            [editor] = "'text'"
+            [editable]= "true"
             [headerClass]= "'tag-grid-header'"
             [class]="'grid-cell'">
-            <ng-template kendoGridCellTemplate let-dataItem>
-                <div>
-                    N
-                </div>
-            </ng-template>
         </kendo-grid-column>
         <kendo-grid-column field="IGNORE_COMMENT" title="Comment"
-            [width] = "200"
+            [width] = "250"
+            [editor] = "'text'"
+            [editable]= "true"
             [headerClass]= "'tag-grid-header-nocolor'"
             [class]="'grid-cell'">
         </kendo-grid-column>
-        <kendo-grid-excel fileName="ConsistencyReportDataDetail.xlsx"></kendo-grid-excel>
+        <kendo-grid-excel fileName="ConsistencyReportDataDetail.xlsx" [fetchData]="allData"></kendo-grid-excel>
     </kendo-grid>
 </kendo-dialog>
+

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\bin\Release\net8.0\publish\</_PublishTargetUrl>
+    <History>True|2025-01-16T06:27:22.1336804Z||;True|2025-01-15T14:07:09.4380132+09:00||;True|2025-01-14T10:29:58.8421702+09:00||;True|2025-01-14T10:22:27.4143678+09:00||;True|2025-01-14T10:21:11.2139755+09:00||;True|2025-01-13T15:34:14.0969090+09:00||;True|2025-01-13T10:30:18.6448577+09:00||;True|2025-01-13T10:30:04.0758589+09:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

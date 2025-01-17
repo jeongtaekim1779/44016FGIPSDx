@@ -11,6 +11,8 @@ import { SVGIcon, uploadIcon, downloadIcon, playIcon, stopIcon, arrowRotateCcwIc
 import * as XLSX from 'xlsx';
 import { Router } from '@angular/router';
 import { RowClassArgs } from "@progress/kendo-angular-grid";
+import { process } from "@progress/kendo-data-query";
+import { ExcelExportData } from "@progress/kendo-angular-excel-export";
 
 interface createRelUIDList {
   reldef: string,
@@ -93,6 +95,7 @@ export class ARMLoadObjectComponent implements OnInit {
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
     this.viObjectDefs = this.settingsService.settings.viObjectDefs;
+    this.allData = this.allData.bind(this);
   }
 
   ngOnInit(): void {
@@ -353,7 +356,7 @@ export class ARMLoadObjectComponent implements OnInit {
           try {
             const viObjectInterfaceName: string = `I${viObjectClassDefName}`;
 
-            const result = await firstValueFrom(this.getObject(viObjectInterfaceName, "Name", viObjectNamePropertyValue));
+            const result = await firstValueFrom(this.getObject(viObjectInterfaceName, "Name", viObjectNamePropertyValue, 0));
             if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
               _viObjectOBID = result["value"][0]["OBID"];
             } else {
@@ -381,10 +384,21 @@ export class ARMLoadObjectComponent implements OnInit {
           }
 
           if (tagPropertyValue || tagPropertyValue != "") {
-            const result = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue));
+            const result = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue, 0));
 
-            if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
+            if (result["@odata.count"] > 0) {
               _tagOBIDList = result["value"].map(x => x["OBID"]);
+
+              if (result["@odata.count"] > 1000) {
+                const apiCallCount: number = Math.ceil((result["@odata.count"] - 1000) / 1000)
+                for (let i = 0; i < apiCallCount; i++) {
+                  const skipCount: number = (i + 1) * 1000;
+                  const resultAdditionalCall = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue, skipCount));
+                  if (resultAdditionalCall["@odata.count"] > 0) {
+                    _tagOBIDList = [..._tagOBIDList, ...resultAdditionalCall["value"].map(x => x["OBID"])];
+                  }
+                }
+              }
             }
           }
         } catch (error) {}
@@ -397,21 +411,27 @@ export class ARMLoadObjectComponent implements OnInit {
       }
 
       // CREATE REL
-      let totalTagUIDCount = createRelUIDList.reduce((count, item) => count + item.tagOBIDList.length, 0);
+      let totalTagOBIDCount = createRelUIDList.reduce((count, item) => count + item.tagOBIDList.length, 0);
 
-      if (totalTagUIDCount > 0) {
+      if (totalTagOBIDCount > 0) {
         let successRelReatedCount = 0;
+
         for (let createRelIdx = 0; createRelIdx < createRelUIDList.length; createRelIdx++) {
           const currentRelRow = createRelUIDList[createRelIdx];
-          for (let tagIdx = 0; tagIdx < currentRelRow.tagOBIDList.length; tagIdx++) {
-            try {
-              const reldef = currentRelRow.reldef;
-              const viObjectOBID = currentRelRow.viObjectOBID;
-              const tagOBID = currentRelRow.tagOBIDList[tagIdx];
-              const result = await firstValueFrom(this.createVIReportObjectTagRel(reldef, viObjectOBID, tagOBID));
-              successRelReatedCount++;
-            } catch (error) { }
-          }
+          const reldef = currentRelRow.reldef;
+          const viObjectOBID = currentRelRow.viObjectOBID;
+
+          try {
+            const result = await firstValueFrom(this.createVIReportObjectTagRelBulk(reldef, viObjectOBID, currentRelRow.tagOBIDList));
+            successRelReatedCount = successRelReatedCount + currentRelRow.tagOBIDList.length;
+          } catch (error) { }
+          // for (let tagIdx = 0; tagIdx < currentRelRow.tagOBIDList.length; tagIdx++) {
+          //   try {
+          //     const tagOBID = currentRelRow.tagOBIDList[tagIdx];
+          //     const result = await firstValueFrom(this.createVIReportObjectTagRel(reldef, viObjectOBID, tagOBID));
+          //     successRelReatedCount++;
+          //   } catch (error) { }
+          // }
         }
         gridRow["columnResultRelCreated"] = "Success"
         gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
@@ -440,8 +460,8 @@ export class ARMLoadObjectComponent implements OnInit {
     return this.httpClient.post(url, body, { headers });
   }
 
-  public getObject(objInterface: string, property: string, value: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq '${objInterface}' and ${property} eq '${value}'`;
+  public getObject(objInterface: string, property: string, value: string, skip: number): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$top=1000&$count=true&$filter=Interfaces eq '${objInterface}' and ${property} eq '${value}'`;
     const headers = new HttpHeaders({
       "SPFConfigUID": this.currentCreateConfigUID
     });
@@ -463,6 +483,27 @@ export class ARMLoadObjectComponent implements OnInit {
 
     return this.httpClient.post(url, body, { headers });
   }
+
+  public createVIReportObjectTagRelBulk(reldef: string, viObjectOBID: string, tagOBIDList: string[]): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${viObjectOBID}')`;
+
+    const headers = new HttpHeaders({
+      'Accept': 'application/vnd.intergraph.data+json',
+      "SPFConfigUID": this.currentCreateConfigUID
+    });
+
+    let tagOBIDUrlList: string[] = [];
+    for (const tagOBID of tagOBIDList) {
+      tagOBIDUrlList.push(`${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${tagOBID}')`);
+    }
+
+    const body = {
+      [`${reldef}_12@odata.bind`]: tagOBIDUrlList
+    };
+
+    return this.httpClient.patch(url, body, { headers });
+  }
+
 
   public buildBodyJsonObject(jsonObject: any): any {
     const newJsonObject: { [key: string]: any } = {};
@@ -517,5 +558,13 @@ export class ARMLoadObjectComponent implements OnInit {
   public getConfigs(): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
     return this.httpClient.get(url);
+  }
+
+  public allData(): ExcelExportData {
+    const result: ExcelExportData = {
+      data: process(this.gridData, {}).data
+    };
+
+    return result;
   }
 }

@@ -1,0 +1,83 @@
+[
+  {
+    "ContainingType": "ARMCustomAPI.Controllers.ConsistencyDataBatchUpdateController",
+    "Method": "UpdateConsistencyData",
+    "RelativePath": "ConsistencyDataBatchUpdate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ARMCustomAPI.Controllers.ConsistencyTagDetailsController",
+    "Method": "GetAllData",
+    "RelativePath": "ConsistencyTagDetails",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ARMCustomAPI.Data.FGIP_CONSISTENCY_TAG_SUMMARY, ARMCustomAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ARMCustomAPI.Controllers.ConsistencyTagDetailsController",
+    "Method": "GetDataByConfigAndDiscipline",
+    "RelativePath": "ConsistencyTagDetails/{config}/{discipline}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "config",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "discipline",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ARMCustomAPI.Data.FGIP_CONSISTENCY_TAG_DETAILS, ARMCustomAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ARMCustomAPI.Controllers.ConsistencyTagSummaryController",
+    "Method": "GetAllData",
+    "RelativePath": "ConsistencyTagSummary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ARMCustomAPI.Data.FGIP_CONSISTENCY_TAG_SUMMARY, ARMCustomAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

@@ -12,10 +12,11 @@
         <kendo-grid #grid="kendoGrid"
             [style.height.%]="100"
             [size]="'small'"
-            [pageSize]="100"
+            [pageable]="true"
+            [pageSize]="500"
             [resizable]="true"
             [draggable]="true"
-            [data]="gridData">
+            [kendoGridBinding]="gridData">
             <kendo-grid-column field="columnResultCreated" title="Result(Creation)"
                 [width] = "135" [locked]="true"
                 [headerStyle]="{ 'justify-content': 'center', 'align-content': 'center' }"
@@ -49,7 +50,7 @@
                 </kendo-grid-column>
             </kendo-grid-column-group>
 
-            <kendo-grid-excel fileName="results.xlsx"></kendo-grid-excel>
+            <kendo-grid-excel fileName="results.xlsx" [fetchData]="allData"></kendo-grid-excel>
         </kendo-grid>
     </div>
     <div style="height: 20px; display: flex; flex-direction: row; padding-left: 20px; background-color: #80808021;">

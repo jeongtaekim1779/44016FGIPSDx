@@ -31,6 +31,10 @@ const routes: Routes = [
       {
         path: "arm-construction-simulation",
         loadChildren: () => import("./routes/arm-construction-simulation/arm-construction-simulation.module").then((m) => m.ARMConstructionSimulationModule)
+      },
+      {
+        path: "arm-powerbi-report",
+        loadChildren: () => import("./routes/arm-powerbi-report/arm-powerbi-report.module").then((m) => m.ARMPowerbiReportModule)
       }
     ]
   },
