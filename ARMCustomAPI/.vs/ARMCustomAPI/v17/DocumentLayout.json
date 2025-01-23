@@ -30,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -53,6 +53,10 @@
               "Name": "ST:0:0:{65ddf8c3-8f89-4077-a6c6-dbb8853aab13}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "ConsistencySummaryController.cs",
@@ -60,7 +64,7 @@
               "RelativeDocumentMoniker": "Controllers\\ConsistencySummaryController.cs",
               "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Controllers\\ConsistencySummaryController.cs",
               "RelativeToolTip": "Controllers\\ConsistencySummaryController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-01-22T00:24:49.835Z",
               "EditorCaption": ""
@@ -75,8 +79,7 @@
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-01-21T07:46:35.497Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-21T07:46:35.497Z"
             },
             {
               "$type": "Document",
@@ -100,8 +103,7 @@
               "RelativeToolTip": "Services\\CompletenessDataService.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-21T06:55:15.964Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-21T06:55:15.964Z"
             },
             {
               "$type": "Document",
@@ -113,8 +115,7 @@
               "RelativeToolTip": "Services\\ConsistencyDataService.cs",
               "ViewState": "AgIAAFEAAAAAAAAAAAAAAFgAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-21T06:55:15.116Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-21T06:55:15.116Z"
             }
           ]
         }
