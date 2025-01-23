@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ARMCustomAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f6e61a5ddd40c17c1cb041eda0179c81f2946a1d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+794fa87ce16ed8da8b1dd6b8488849675f868ebf")]
 [assembly: System.Reflection.AssemblyProductAttribute("ARMCustomAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ARMCustomAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
