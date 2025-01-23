@@ -1,6 +1,0 @@
-@ARMCustomAPI_HostAddress = http://localhost:5258
-
-GET {{ARMCustomAPI_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
