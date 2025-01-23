@@ -17,7 +17,9 @@ export class TokenInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // Can disable requesting a token for calls that require no authentication by adding the "noAuth" header
     // Also disable getting a sda web client token if authorization header is present or the url is not for the sda services
-    if (req.headers.has("noAuth") || req.headers.has("Authorization") || !req.url.startsWith(this.settingsService.settings.serverUrl)) {
+    if (req.headers.has("noAuth")
+      || req.headers.has("Authorization")
+      || (!req.url.startsWith(this.settingsService.settings.serverUrl) && !req.url.startsWith(this.settingsService.settings.customApiUrl))) {
       return next.handle(req);
     }
 

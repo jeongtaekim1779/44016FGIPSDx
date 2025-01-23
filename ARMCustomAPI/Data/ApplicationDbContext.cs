@@ -17,11 +17,14 @@ namespace ARMCustomAPI.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ConsistencyTagDocRel>().HasNoKey();
-            modelBuilder.Entity<FGIP_CONSISTENCY_TAG_SUMMARY>().HasKey(e => new { e.SUMMARY_DATE, e.CONFIG, e.DISCIPLINE });
+            modelBuilder.Entity<FGIP_TAG_CONSISTENCY_SUMMARY>().HasKey(e => new { e.SUMMARY_DATE, e.CONFIG, e.DISCIPLINE });
+            modelBuilder.Entity<FGIP_TAG_COMPLETENESS_SUMMARY>().HasKey(e => new { e.SUMMARY_DATE, e.CONFIG, e.DISCIPLINE, e.TAGCLASS });
         }
 
-        public DbSet<FGIP_CONSISTENCY_TAG_DETAILS> FGIP_CONSISTENCY_TAG_DETAILS { get; set; }
-        public DbSet<FGIP_CONSISTENCY_TAG_SUMMARY> FGIP_CONSISTENCY_TAG_SUMMARY { get; set; }
+        public DbSet<FGIP_TAG_CONSISTENCY_DETAILS> FGIP_TAG_CONSISTENCY_DETAILS { get; set; }
+        public DbSet<FGIP_TAG_CONSISTENCY_SUMMARY> FGIP_TAG_CONSISTENCY_SUMMARY { get; set; }
+        public DbSet<FGIP_TAG_COMPLETENESS_DETAILS> FGIP_TAG_COMPLETENESS_DETAILS { get; set; }
+        public DbSet<FGIP_TAG_COMPLETENESS_SUMMARY> FGIP_TAG_COMPLETENESS_SUMMARY { get; set; }
         public DbSet<ConsistencyTagDocRel> ConsistencyTagDocRel { get; set; }
     }
 }

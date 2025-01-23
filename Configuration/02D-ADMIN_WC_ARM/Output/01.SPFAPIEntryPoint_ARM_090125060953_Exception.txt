@@ -1,0 +1,8 @@
+Object:  
+Object Type: IObject
+Exception: <LoadResult><ObjectXml><IObject OBID="001U77A" UID="SAEG_DASH" UniqueKey="SAEG_DASH" Name="DASH" Msg="The Relationship already exists" RelUID="SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints" /></ObjectXml><ObjectException><Exception xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" num="1567" msg="An Error occurred whilst committing the object, OBID 001U77A UID SAEG_DASH UniqueKey SAEG_DASH Name DASH Msg The Relationship already exists RelUID SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints " site=""><Parameters><Parameter v="OBID 001U77A UID SAEG_DASH UniqueKey SAEG_DASH Name DASH Msg The Relationship already exists RelUID SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints " /></Parameters><StackTrace /></Exception></ObjectException></LoadResult>
+
+Object:  
+Object Type: IObject
+Exception: <LoadResult><ObjectXml><IObject OBID="001U77A" UID="SAEG_DASH" UniqueKey="SAEG_DASH" Name="DASH" Msg="The Relationship already exists" RelUID="SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints" /></ObjectXml><ObjectException><Exception xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" num="1567" msg="An Error occurred whilst committing the object, OBID 001U77A UID SAEG_DASH UniqueKey SAEG_DASH Name DASH Msg The Relationship already exists RelUID SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints " site=""><Parameters><Parameter v="OBID 001U77A UID SAEG_DASH UniqueKey SAEG_DASH Name DASH Msg The Relationship already exists RelUID SAEG_DASH.SAEP_ARMSP3DDocumentEntryPoints " /></Parameters><StackTrace /></Exception></ObjectException></LoadResult>
+

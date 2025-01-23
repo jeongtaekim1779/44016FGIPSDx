@@ -1,0 +1,135 @@
+<Container>
+	<SDADiscipline>
+		<IObject UID="DC_Architectural" Name="Architectural" Description="Architectural"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Architectural"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Civil" Name="Civil" Description="Civil"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Civil"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_data_model" Name="data model" Description="data model"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="data model"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Drilling" Name="Drilling" Description="Drilling"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Drilling"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Electrical" Name="Electrical" Description="Electrical"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Electrical"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Facilities" Name="Facilities" Description="Facilities"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Facilities"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_HSE" Name="HSE" Description="HSE"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="HSE"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_HVAC" Name="HVAC" Description="HVAC"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="HVAC"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Instrumentation" Name="Instrumentation" Description="Instrumentation"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Instrumentation"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_IT" Name="IT" Description="IT"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="IT"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Marine" Name="Marine" Description="Marine"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Marine"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Mechanical" Name="Mechanical" Description="Mechanical"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Mechanical"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Mechanical_Handling" Name="Mechanical Handling" Description="Mechanical Handling"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Mechanical Handling"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Piping" Name="Piping" Description="Piping"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Piping"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Process" Name="Process" Description="Process"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Process"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Rotating_Equipment" Name="Rotating Equipment" Description="Rotating Equipment"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Rotating Equipment"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Static_Equipment" Name="Static Equipment" Description="Static Equipment"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Static Equipment"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Structural" Name="Structural" Description="Structural"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Structural"/>
+	</SDADiscipline>
+	<SDADiscipline>
+		<IObject UID="DC_Subsea" Name="Subsea" Description="Subsea"/>
+		<ISPFSubscribableItem/>
+		<ISDADiscipline/>
+		<ISPFSupportItem/>
+		<ICFIHOSDetails CFIHOSLongDescription="Subsea"/>
+	</SDADiscipline>
+</Container>

@@ -73,3 +73,7 @@ D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\obj\D
 D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\obj\Debug\net8.0\ARMCustomAPI.genruntimeconfig.cache
 D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\obj\Debug\net8.0\ref\ARMCustomAPI.dll
 D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\bin\Debug\net8.0\Microsoft.PowerBI.Api.dll
+D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\bin\Debug\net8.0\Microsoft.Rest.ClientRuntime.dll
+D:\Repository\44017 FGIP SDx Digital Twin Project Samsung ENA\ARMCustomAPI\bin\Debug\net8.0\Newtonsoft.Json.dll

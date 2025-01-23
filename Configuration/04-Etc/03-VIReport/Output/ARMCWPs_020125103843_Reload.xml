@@ -1,0 +1,60 @@
+<Containers>
+  <Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="FDW.General_Data" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <SPFAdhocReport>
+      <IObject UID="AHR_Tags_by_ARM_CWPs" Name="Tags by ARM CWPs" Description="Visual Intelligence Report - ARM CWPs" />
+      <ISPFSupportItem />
+      <ISPFAdhocReport SPFShowLatestValuesOnly="False" SPFIsIgnoreConfigReport="False" SPFDownloadFiles="False" SPFContextObjectRequired="False" SPFReportOutputTo="LISTVIEW" SPFIsTerminatedWorkflowsReport="False" SPFReportSelectedTemplate="" SPFDownloadFilePath="" SPFCompressFiles="False" SPFApplyTopDownReduction="False" RunInBackground="False" />
+      <ISPFWorkflowItem />
+      <ISPFSubscribableItem />
+      <ISPFOwnedObj />
+    </SPFAdhocReport>
+    <Rel>
+      <IObject UID="AHR_Tags_by_ARM_CWPs.DAG_OPEN_TO_ALL" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFItemOwningGroup" UID2="DAG_OPEN_TO_ALL" OrderValue="1" />
+    </Rel>
+    <Rel>
+      <IObject UID="AHR_Tags_by_ARM_CWPs.VD_VIR_FDWTagsAnd4DEquipments" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFAdhocReportViewDef" UID2="VD_VIR_ARMCWPs" />
+    </Rel>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_CWPs.CWPs.ARMCWPConstructionStatus" Name="Tags by ARM CWPs.CWPs.ARMCWPConstructionStatus" />
+      <ISPFReportDetail SPFRptDetDisplayAs="CWPs Construction Status" SPFRptDetSortOrder="1" SPFRptDetSortAscending="True" SPFRptDetName="ARMCWPConstructionStatus" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IARMCWP" SPFRptDetDownloadFile="False" SPFRptDetEdge="CWPs" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="4" SPFRptDetCriteria="greater than|0||or" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_CWPs.TagDocMaster.UID" Name="Tags by ARM CWPs.TagDocMaster.UID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="DocID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="True" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocMaster" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="3" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_CWPs.+IFDWTaggedItem.Name" Name="Tags by ARM CWPs.+IFDWTaggedItem.Name" />
+      <ISPFReportDetail SPFRptDetDisplayAs="Name" SPFRptDetSortOrder="2" SPFRptDetSortAscending="True" SPFRptDetName="Name" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="+IFDWTaggedItem" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="1" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_CWPs.TagDocumentRev.UID" Name="Tags by ARM CWPs.TagDocumentRev.UID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="DocRevID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="False" SPFRptDetOutput="False" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocumentRev" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="2" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_CWPs.FDWDrawingRepresentation.FDWGraphicOID" Name="Tags by ARM CWPs.FDWDrawingRepresentation.FDWGraphicOID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="GOID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="FDWGraphicOID" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IFDWDrawingRepresentation" SPFRptDetDownloadFile="False" SPFRptDetEdge="FDWDrawingRepresentation" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="5" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <Rel>
+      <IObject UID="c56e43d0-9cbf-49d2-9588-c4e65f4d54bd" Name="" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_CWPs.FDWDrawingRepresentation.FDWGraphicOID" />
+    </Rel>
+    <Rel>
+      <IObject UID="42e00fe6-9e82-4010-9ba2-8494e2c419dc" Name="" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_CWPs.CWPs.ARMCWPConstructionStatus" />
+    </Rel>
+    <Rel>
+      <IObject UID="c2881cde-e3f0-4e29-9635-2db33ddaa03f" Name="" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_CWPs.TagDocumentRev.UID" />
+    </Rel>
+    <Rel>
+      <IObject UID="2bd32874-8542-4c94-9bde-e19cdabfe80a" Name="" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_CWPs.+IFDWTaggedItem.Name" />
+    </Rel>
+    <Rel>
+      <IObject UID="dfb03593-0da4-4808-a5e0-20efef1618cd" Name="" />
+      <IRel UID1="AHR_Tags_by_ARM_CWPs" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_CWPs.TagDocMaster.UID" />
+    </Rel>
+  </Container>
+</Containers>

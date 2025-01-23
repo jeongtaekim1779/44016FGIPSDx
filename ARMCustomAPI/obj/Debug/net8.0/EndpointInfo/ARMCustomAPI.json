@@ -5,7 +5,31 @@
     "version": "1.0"
   },
   "paths": {
+    "/secure-data": {
+      "get": {
+        "tags": [
+          "ARMCustomAPI"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/ConsistencyDataBatchUpdate": {
+      "post": {
+        "tags": [
+          "ConsistencyDataBatchUpdate"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/ConsistencyDataBatchUpdate/public": {
       "post": {
         "tags": [
           "ConsistencyDataBatchUpdate"
@@ -142,6 +166,82 @@
                   "items": {
                     "$ref": "#/components/schemas/FGIP_CONSISTENCY_TAG_SUMMARY"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/EmbedInfo": {
+      "get": {
+        "tags": [
+          "EmbedInfo"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/EmbedInfo/{workspaceId}/{reportId}": {
+      "get": {
+        "tags": [
+          "EmbedInfo"
+        ],
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }

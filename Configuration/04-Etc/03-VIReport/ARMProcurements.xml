@@ -1,0 +1,58 @@
+<Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="FDW.General_Data" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" >
+  <SPFAdhocReport>
+    <IObject UID="AHR_Tags_by_ARM_Procurements" Name="Tags by ARM Procurements" Description="Visual Intelligence Report - ARM Procurements" />
+    <ISPFSupportItem />
+    <ISPFAdhocReport SPFShowLatestValuesOnly="False" SPFIsIgnoreConfigReport="False" SPFDownloadFiles="False" SPFContextObjectRequired="False" SPFReportOutputTo="LISTVIEW" SPFIsTerminatedWorkflowsReport="False" SPFReportSelectedTemplate="" SPFDownloadFilePath="" SPFCompressFiles="False" SPFApplyTopDownReduction="False" RunInBackground="False" />
+    <ISPFWorkflowItem />
+    <ISPFSubscribableItem />
+    <ISPFOwnedObj />
+  </SPFAdhocReport>
+  <Rel>
+    <IObject UID="AHR_Tags_by_ARM_Procurements.DAG_OPEN_TO_ALL" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFItemOwningGroup" UID2="DAG_OPEN_TO_ALL" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="AHR_Tags_by_ARM_Procurements.VD_VIR_FDWTagsAnd4DEquipments" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFAdhocReportViewDef" UID2="VD_VIR_ARMProcurements" />
+  </Rel>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_Procurements.TagDocumentRev.UID" Name="Tags by ARM Procurements.TagDocumentRev.UID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="DocRevID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="False" SPFRptDetOutput="False" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocumentRev" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="2" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_Procurements.+IFDWTaggedItem.Name" Name="Tags by ARM Procurements.+IFDWTaggedItem.Name" />
+    <ISPFReportDetail SPFRptDetDisplayAs="Name" SPFRptDetSortOrder="2" SPFRptDetSortAscending="True" SPFRptDetName="Name" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="+IFDWTaggedItem" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="1" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_Procurements.FDWDrawingRepresentation.FDWGraphicOID" Name="Tags by ARM Procurements.FDWDrawingRepresentation.FDWGraphicOID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="GOID" SPFRptDetSortOrder="1" SPFRptDetSortAscending="True" SPFRptDetName="FDWGraphicOID" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IFDWDrawingRepresentation" SPFRptDetDownloadFile="False" SPFRptDetEdge="FDWDrawingRepresentation" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="5" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_Procurements.TagDocMaster.UID" Name="Tags by ARM Procurements.TagDocMaster.UID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="DocID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="True" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocMaster" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="3" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_Procurements.Procurements.ARMProcurementActualStatus" Name="Tags by ARM Procurements.Procurements.ARMProcurementActualStatus" />
+    <ISPFReportDetail SPFRptDetDisplayAs="Procurements Actual Status" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="ARMProcurementActualStatus" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IARMProcurement" SPFRptDetDownloadFile="False" SPFRptDetEdge="Procurements" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="4" SPFRptDetCriteria="greater than|0||or" />
+  </SPFReportDetail>
+  <Rel>
+    <IObject UID="d6f132de-78c4-4eab-910b-49201b3a7084" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Procurements.Procurements.ARMProcurementActualStatus" />
+  </Rel>
+  <Rel>
+    <IObject UID="afe4a115-039e-4366-90c8-f3f65a6c74d2" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Procurements.+IFDWTaggedItem.Name" />
+  </Rel>
+  <Rel>
+    <IObject UID="96ae042b-5ca4-47be-a605-589fb574e7f1" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Procurements.TagDocMaster.UID" />
+  </Rel>
+  <Rel>
+    <IObject UID="5c81dcff-fca4-4227-a664-37bf2b39edf1" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Procurements.TagDocumentRev.UID" />
+  </Rel>
+  <Rel>
+    <IObject UID="d8c2d36d-6b19-4620-9338-b41f5bcb7fea" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_Procurements" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Procurements.FDWDrawingRepresentation.FDWGraphicOID" />
+  </Rel>
+</Container>

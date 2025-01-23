@@ -1,0 +1,633 @@
+<Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" >
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSPFFileComposition" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="b3a4a7af-4a6b-4b41-bfc3-f1c66856e194" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1" OrderValue="6" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name.Name" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name" DefUID="VTLPropertyValidationRulePropertyDef" UID2="Name" />
+  </Rel>
+  <Rel>
+    <IObject UID="LDRC_ARMDocuments.SDVJD_ARM_DOCUMENT" Name="Classification" ContainerID="ARM.ADMIN" />
+    <IRel UID1="LDRC_ARMDocuments" DefUID="SPFObjClassToSDVJobDetails" UID2="SDVJD_ARM_DOCUMENT" />
+  </Rel>
+  <Rel>
+    <IObject UID="2642b247-3416-4226-83ef-5697c265ab24" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentRevision" OrderValue="19" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSPFDocumentRevisions" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="706b56d1-88a7-453d-9f1b-5778c5d1c9ce" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision" OrderValue="24" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1.HEXSDADocRevOriginatingOrg" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSDADocRevOriginatingOrg" />
+  </Rel>
+  <Rel>
+    <IObject UID="baeb7527-7381-488c-b9e4-d9680e02f93c" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber" OrderValue="3" />
+  </Rel>
+  <Rel>
+    <IObject UID="637001c2-107f-4baf-9268-cb042ace84b6" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="8e552511-b7af-4b92-9aa5-f4479379bb86" Name="WorkflowTemplate" ContainerID="" />
+    <IRel UID1="5cd3ec1a-9725-41d8-8986-b3cd19b52589" DefUID="VTLJobDefinitionWorkflowTemplate" UID2="WD_HEX_ImportValidateExport" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSPFDocRevisionRevisionScheme" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentMaster" Name="HEX Check Properties Against Schema-HEX v1.4 250 8.1 DocumentHEXFDWDocumentMaster" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLPropertySchemaValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Property Is Not valid against the target system schema" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="124eb532-68da-412e-9480-619a0f7657f4" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1" OrderValue="1" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDADocumentClassification" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSDADocumentClassification" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName.HEXSPFLocalFileName" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSPFLocalFileName" />
+  </Rel>
+  <Rel>
+    <IObject UID="89068d22-cc85-4213-9571-fb9373e5b490" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentMaster" OrderValue="29" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDASecurityCode" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSDASecurityCode" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name" Name="HEX Check Maximum number of characters for HEXFDWDocumentMaster-docmaster-Name" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document number has been exceeded - Maximum characters Is 40" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="40" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="16737773-5ca8-431f-8db7-402481b6bdeb" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1" OrderValue="12" />
+  </Rel>
+  <Rel>
+    <IObject UID="0bb7694d-c7e5-4558-a2f4-041cc7aa64b8" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev" OrderValue="11" />
+  </Rel>
+  <Rel>
+    <IObject UID="74cb5364-133b-4d93-b8b0-7d369e489a38" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionphysicalstoragelocation-docrev-master-HEXSDAPhysicalStorageLocation" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDAOrganization.HEXSDAOrganization" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSDAOrganization" DefUID="VTLValidationRuleClassDef" UID2="HEXSDAOrganization" />
+  </Rel>
+  <Rel>
+    <IObject UID="7f10f4ab-0f44-409f-9b00-2152c9f49773" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionphysicalstoragelocation-docrev-master-HEXSDAPhysicalStorageLocation" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAPhysicalStorageLocation" />
+  </Rel>
+  <Rel>
+    <IObject UID="85fb7017-d90c-48dc-8b60-fad5750b3aff" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName" OrderValue="14" />
+  </Rel>
+  <Rel>
+    <IObject UID="a92ec6d8-55f1-4ff0-adcb-ca6796b47287" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSPFDataAccessGroup" OrderValue="30" />
+  </Rel>
+  <Rel>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentRevision.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentRevision" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="60da74aa-361c-443e-9c40-0396487df9ba" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description" OrderValue="28" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber.HEXSDAOriginatorsXMTLNumber" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAOriginatorsXMTLNumber" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision.HEXSPFExternalRevision" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSPFExternalRevision" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDARecipient" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision recipient has been exceeded - Maximum characters Is 70" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="70" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEX3SPFPrimaryClassification" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd2" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1.HEXSPFDesignFile" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1" DefUID="VTLValidationRuleClassDef" UID2="HEXSPFDesignFile" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1.HEXSPFFileComposition" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFFileComposition_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSPFFileComposition" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1.HEXSPFDocumentRevisions" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSPFDocumentRevisions" />
+  </Rel>
+  <Rel>
+    <IObject UID="d1505a2d-aa33-4c01-80f5-095e708cfc12" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1" OrderValue="18" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSDADocOriginatingOrg" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDASecurityCode.HEXSDASecurityCode" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSDASecurityCode" DefUID="VTLValidationRuleClassDef" UID2="HEXSDASecurityCode" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXSPFDesignFile" Name="HEX Check Properties Against Schema-HEX v1.4 250 8.1 DocumentHEXSPFDesignFile" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLPropertySchemaValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Property Is Not valid against the target system schema" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="5735a9f3-7158-4f00-9761-557f02803625" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1" OrderValue="25" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1.HEXSPFDocRevisionRevisionScheme" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSPFDocRevisionRevisionScheme" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDADiscipline" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSDADiscipline" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="76ace7e5-ec5a-4c9d-92e3-7e8c43cf5708" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSPFRevisionScheme" OrderValue="10" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev.HEXSDAOriginatorsDocRev" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAOriginatorsDocRev" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName" Name="HEX-Check File Exists-HEXSPFLocalFileName-docrev-file-HEXSPFDesignFile" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckFileExistsValidationRule />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="File does not exist at specified location" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="b9dd4393-f66e-447c-bba7-d9740f2f14f6" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient" OrderValue="15" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="3a6880a6-e1ac-45df-9cb8-02da6a3829d2" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocumentRevisions_1" OrderValue="26" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient.HEXSDARecipient" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionrecipient-docrev-master-HEXSDARecipient" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDARecipient" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDADocRevAuthor" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision author has been exceeded - Maximum characters Is 70" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="70" />
+  </VTLValidationRule>
+  <SDALoaderClassification>
+    <IObject UID="LDRC_ARMDocuments" Name="ARMDocuments" Description="ARM Documents Loader" ContainerID="ARM.ADMIN" />
+    <ISDALoaderClass />
+    <ISPFObjClass />
+    <ISDALoaderClassification />
+  </SDALoaderClassification>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAReviewedByUser" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision approver has been exceeded - Maximum characters Is 50" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="50" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="a8727139-4118-4cbf-8f6f-34ce2f16b6b3" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor" OrderValue="13" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSPFDataAccessGroup" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSPFDataAccessGroup" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser.HEXSDAReviewedByUser" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAReviewedByUser" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments.HEXSDADocComments" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDADocComments" />
+  </Rel>
+  <Rel>
+    <IObject UID="db587b7d-1cbb-4a21-bb29-dd446af223c7" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSDADiscipline" OrderValue="2" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAOriginatorsXMTLNumber" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for transmittal number has been exceeded - Maximum characters Is 100" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="100" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-Description" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document title has been exceeded - Maximum characters Is 255" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="255" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="d40594a0-559a-4a62-bab5-89be4d515538" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COP-HEX_v1.4_250_8.1_DocumentHEXSPFDesignFile" OrderValue="27" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="dd44c0b7-5b02-47d5-815b-2970a44b04cf" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSDASecurityCode" OrderValue="20" />
+  </Rel>
+  <Rel>
+    <IObject UID="1314460c-8c0a-4ebc-b3eb-c522a53f2030" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1" OrderValue="8" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1.HEXSDADocOriginatingOrg" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSDADocOriginatingOrg" />
+  </Rel>
+  <Rel>
+    <IObject UID="8d9292d4-eeaa-4e10-9ac3-7f5f56dfcdd9" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2" OrderValue="17" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSDADocMasterDiscipline" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="5ad9cc04-5477-47cc-8aea-081053e03bf2" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSDADocumentClassification" OrderValue="9" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDADocumentClassification.HEXSDADocumentClassification" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSDADocumentClassification" DefUID="VTLValidationRuleClassDef" UID2="HEXSDADocumentClassification" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2.HEX3SPFPrimaryClassification" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX3SPFPrimaryClassification_2" DefUID="VTLCardinalityRuleRelDef" UID2="HEX3SPFPrimaryClassification" />
+  </Rel>
+  <SPFWorkflow>
+    <IObject UID="WD_HEX_ImportValidateExport" Name="HEX Import Validate Export" ContainerID="" />
+    <ISPFAdminItem />
+    <ISPFWorkflowTemplate />
+    <ISPFWorkflowPrimary />
+    <ISPFWorkflow />
+    <ISPFSubscribableItem />
+  </SPFWorkflow>
+  <Rel>
+    <IObject UID="9b1f9be5-8b0f-4a47-8332-e9bf66975e42" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName" OrderValue="7" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1.HEXSPFItemOwningGroup" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSPFItemOwningGroup" />
+  </Rel>
+  <Rel>
+    <IObject UID="4b38869f-a586-4905-9736-d06df2d429ff" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName" OrderValue="22" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocRevOriginatingOrg_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSDADocRevOriginatingOrg" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocOriginatingOrg_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1.HEX1SDAItemSecurityCode" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEX1SDAItemSecurityCode" />
+  </Rel>
+  <Rel>
+    <IObject UID="9d818a15-b8ac-4273-b0de-8920800ac704" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionapprover-docrev-master-HEXSDAReviewedByUser" OrderValue="16" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName.HEXSDAOriginatorsDocName" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAOriginatorsDocName" />
+  </Rel>
+  <Rel>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXSPFDesignFile.HEXSPFDesignFile" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COP-HEX_v1.4_250_8.1_DocumentHEXSPFDesignFile" DefUID="VTLValidationRuleClassDef" UID2="HEXSPFDesignFile" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFItemOwningGroup_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEXSPFItemOwningGroup" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDADiscipline.HEXSDADiscipline" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSDADiscipline" DefUID="VTLValidationRuleClassDef" UID2="HEXSDADiscipline" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAOriginatorsFileName" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for originator file name has been exceeded - Maximum characters Is 255" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="255" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName.HEXSPFDesignFile" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CSF-HEX-HEX v1.4 250 8.1 DocumentCOMP_SPFLocalFileName-docrev-file-HEXSPFLocalFileName" DefUID="VTLValidationRuleClassDef" UID2="HEXSPFDesignFile" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description.Description" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumenttitle-docrev-master-Description" DefUID="VTLPropertyValidationRulePropertyDef" UID2="Description" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionphysicalstoragelocation-docrev-master-HEXSDAPhysicalStorageLocation" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAPhysicalStorageLocation" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision physical storage location has been exceeded - Maximum characters Is 40" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="40" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSDAOrganization" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSDAOrganization" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSPFRevisionScheme.HEXSPFRevisionScheme" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSPFRevisionScheme" DefUID="VTLValidationRuleClassDef" UID2="HEXSPFRevisionScheme" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor.HEXSDADocRevAuthor" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionauthor-docrev-master-HEXSDADocRevAuthor" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDADocRevAuthor" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentRevision" Name="HEX Check Properties Against Schema-HEX v1.4 250 8.1 DocumentHEXFDWDocumentRevision" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLPropertySchemaValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Property Is Not valid against the target system schema" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentnumber-docrev-master-HEXSDAOriginatorsDocName" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAOriginatorsDocName" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for originator document number has been exceeded - Maximum characters Is 40" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="40" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSPFDataAccessGroup.HEXSPFDataAccessGroup" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COE-HEX_v1.4_250_8.1_DocumentHEXSPFDataAccessGroup" DefUID="VTLValidationRuleClassDef" UID2="HEXSPFDataAccessGroup" />
+  </Rel>
+  <Rel>
+    <IObject UID="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentMaster.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="COP-HEX_v1.4_250_8.1_DocumentHEXFDWDocumentMaster" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDADocComments" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision comment has been exceeded - Maximum characters Is 255" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="255" />
+  </VTLValidationRule>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncode-docrev-master-HEXSPFExternalRevision" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSPFExternalRevision" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for document revision code has been exceeded - Maximum characters Is 3" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="3" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSPFDocRevisionRevisionScheme_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber.HEXFDWDocumentRevision" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documenttransmittalnumber-docrev-master-HEXSDAOriginatorsXMTLNumber" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentRevision" />
+  </Rel>
+  <Rel>
+    <IObject UID="95c63804-2775-4e5d-8dd4-4233ce958636" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentnumber-docmaster-Name" OrderValue="5" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEX1SDAItemSecurityCode_1" Name="HEX Target System Cardinality-HEX v1.4 250 8.1 DocumentHEX1SDAItemSecurityCode" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLRelationshipValidationRule VTLSelectedClassDefEnd="e1IsEnd1" />
+    <IVTLValidationRulePI />
+    <IVTLTargetSystemCardinalityValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Relationship cardinality Is Not between specified limits" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName.HEXSDAOriginatorsFileName" Name="RulePropertyDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatorfilename-docrev-master-HEXSDAOriginatorsFileName" DefUID="VTLPropertyValidationRulePropertyDef" UID2="HEXSDAOriginatorsFileName" />
+  </Rel>
+  <Rel>
+    <IObject UID="d47acf10-76c6-48e4-bb44-051c6e5a56fa" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisionphysicalstoragelocation-docrev-master-HEXSDAPhysicalStorageLocation" OrderValue="23" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="COE-HEX_v1.4_250_8.1_DocumentHEXSPFRevisionScheme" Name="HEX Check Object Exists-HEX v1.4 250 8.1 DocumentHEXSPFRevisionScheme" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLValidationRulePI />
+    <IVTLCheckObjectExistsValidationRule />
+    <IVTLValidationRule VTLValidationRuleErrorMessage="Object does Not exist in target system" VTLValidationRuleSeverityLevel="e1RuleError" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1.HEXFDWDocumentMaster" Name="RuleClassDef" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1" DefUID="VTLValidationRuleClassDef" UID2="HEXFDWDocumentMaster" />
+  </Rel>
+  <Rel>
+    <IObject UID="f8884359-e877-43c1-b292-4f3d5a1838ac" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="COE-HEX_v1.4_250_8.1_DocumentHEXSDAOrganization" OrderValue="21" />
+  </Rel>
+  <Rel>
+    <IObject UID="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1.HEXSDADocMasterDiscipline" Name="RelDefs" ContainerID="DVMappings.HEXCFIHOS14" />
+    <ISchemaObj />
+    <IRel UID1="VRRD-HEX_HEX_v1.4_250_8.1_DocumentHEXSDADocMasterDiscipline_1" DefUID="VTLCardinalityRuleRelDef" UID2="HEXSDADocMasterDiscipline" />
+  </Rel>
+  <VTLValidationRule>
+    <IObject UID="CMNC-HEX-HEX v1.4 250 8.1 Documentoriginatordocumentrevisioncode-docrev-master-HEXSDAOriginatorsDocRev" Name="HEX Check Maximum number of characters for HEXFDWDocumentRevision-docrev-master-HEXSDAOriginatorsDocRev" Description="" ContainerID="DVMappings.HEXCFIHOS14" />
+    <IVTLNullablePropertyValidationRule VTLAllowBlankValues="False" />
+    <IVTLPropertyValidationRule />
+    <IVTLValidationRulePI />
+    <IVTLValidationRule VTLIsRelAttributeRule="False" VTLTurnValidationRuleOff="False" VTLValidationRuleErrorMessage="Check Maximum number of characters allowed for originator document revision code has been exceeded - Maximum characters Is 5" VTLValidationRuleSeverityLevel="e1RuleError" />
+    <IVTLStringLengthValidationRule VTLStringValidationMinLength="0" VTLStringValidationMaxLength="5" />
+  </VTLValidationRule>
+  <Rel>
+    <IObject UID="7c9673a0-809c-4ac0-8292-d9f529f7983f" Name="Rules" ContainerID="" />
+    <IRel UID1="VRS_ARM_HEX_v1.4_250_8.1_Document" DefUID="VTLValidationRuleSetRule" UID2="CMNC-HEX-HEX v1.4 250 8.1 Documentdocumentrevisioncomment-docrev-master-HEXSDADocComments" OrderValue="4" />
+  </Rel>
+</Container>

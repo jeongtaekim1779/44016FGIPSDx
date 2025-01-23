@@ -45,11 +45,13 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public selectedProjectList: any[] = [];
   public currentCreateConfigUID: string = "";
 
-  public consistencyTagSummary: any[] = [];
+  public consistencySummary: any[] = [];
   public consistencyGridData: any[] = [];
-  public consistencyTagDetails: any[] = [];
+  public consistencyDetails: any[] = [];
   public consistencyChartData: any[] = [];
-  public inconsistencyDialogOpened: boolean = false;
+  public originalConsistencyDetails: any[] = [];
+  public consistencyDetailsForm: FormGroup;
+  public openConsistencyDialog: boolean = false;
 
   public completenessAlreadyLoaded: boolean = false;
 
@@ -58,15 +60,10 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public completenessGridData: any[] = [];
   public completenessGridDataDetail: any[] = [];
   public completenessChartData: any[] = [];
-
-  public currentProjectUID: string = "";
-  public currentDiscipline: string = "";
+  public openCompletenessDialog: boolean = false;
 
   public isAdministrator: boolean = false;
-  public isModalEditMode: boolean = false;
-
-  public originalConsistencyTagDetails: any[] = [];
-  public consistencyTagDetailsForm: FormGroup;
+  public isConsistencyModalEditMode: boolean = false;
 
   public seriesLabels: SeriesLabels = {
     visible: true,
@@ -198,7 +195,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
     try {
       const result = await firstValueFrom(this.getConsistencyTagSummary());
       if (result) {
-        this.consistencyTagSummary = result;
+        this.consistencySummary = result;
       }
     } catch (error) {
       console.error('Error:', error);
@@ -240,7 +237,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   // Inconsistency Report functions
   public buildGridInconsistencyData(): void {
-    const consistencyTagSummaryByConfig = this.consistencyTagSummary.reduce((acc, item) => {
+    const consistencyTagSummaryByConfig = this.consistencySummary.reduce((acc, item) => {
       if (!acc[item.CONFIG]) {
         acc[item.CONFIG] = [];
       }
@@ -259,11 +256,10 @@ export class ARMInconsistencyReportComponent implements OnInit {
       _rawToInsert["projectDescription"] = this.selectedProjectList[idx].Description;
       _rawToInsert["projectDate"] = consistencyTagSummaryByConfig[currentConfig][0]["SUMMARY_DATE"];
 
-      for (const rowByDiscipline of consistencyTagSummaryByConfig[currentConfig]) {
-        const currentDiscipline = rowByDiscipline["DISCIPLINE"];
-
-        let QtyConsistency: number = rowByDiscipline["EXT_Y_COUNT"];
-        let QtyAll: number = rowByDiscipline["TOTAL_COUNT"];
+      for (const currentDiscipline of this.settingsInconsistencyReport.disciplineList) {
+        const rowByDiscipline = consistencyTagSummaryByConfig[currentConfig].find(item => item.DISCIPLINE === currentDiscipline);
+        let QtyConsistency: number = rowByDiscipline? rowByDiscipline["EXT_Y_COUNT"] : 0;
+        let QtyAll: number = rowByDiscipline? rowByDiscipline["TOTAL_COUNT"] : 0;
         let QtyToString: string = `${QtyConsistency}/${QtyAll}`;
         let Ratio: number = QtyAll === 0? 0 : Math.floor((QtyConsistency/QtyAll) * 100);
         let RatioColor: string = this.getColorByRatioValue(Ratio);
@@ -274,13 +270,20 @@ export class ARMInconsistencyReportComponent implements OnInit {
         _rawToInsert[currentDiscipline + "Ratio"] = Ratio
         _rawToInsert[currentDiscipline + "RatioColor"] = RatioColor;
       }
-      this.consistencyGridData.push(_rawToInsert);    }
+
+      this.consistencyGridData.push(_rawToInsert);
+    }
   }
 
   public getConsistencySeriesItems(): any[] {
     let seriesItems: any[] = [];
 
     this.selectedProjectList.forEach(projectObject => {
+      const idx = this.consistencyGridData.findIndex(raw => raw.projectUID == projectObject.UID);
+      if (idx == -1) {
+        return;
+      }
+
       const projectDescription = projectObject.Description;
       const chartData: any[] = [];
 
@@ -306,17 +309,15 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   // Inconsistency Report modal
   public async showConsistencyDetailModal(projectUID: string, discipline: string) {
-    this.currentProjectUID = projectUID;
-    this.currentDiscipline = discipline;
-    this.inconsistencyDialogOpened = true;
-    this.consistencyTagDetails = [];
+    this.openConsistencyDialog = true;
+    this.consistencyDetails = [];
     this.clientCommunicationService.showLoadingIndicator(true);
 
     try {
       const result = await firstValueFrom(this.getConsistencyTagDetails(projectUID, discipline));
       if (result) {
-        this.consistencyTagDetails = result;
-        this.consistencyTagDetailsForm = this.formBuilder.group({
+        this.consistencyDetails = result;
+        this.consistencyDetailsForm = this.formBuilder.group({
           formArray: new FormArray([])
         });
       }
@@ -328,12 +329,12 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public getConsistencyTagSummary(): Observable<any[]> {
-    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyTagSummary`;
+    const url = `${this.settingsService.settings.customApiUrl}/ConsistencySummary`;
     return this.httpClient.get<any[]>(url);
   }
 
   public getConsistencyTagDetails(configUID: string, discipline: string): Observable<any[]> {
-    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyTagDetails/${configUID}/${discipline}`;
+    const url = `${this.settingsService.settings.customApiUrl}/ConsistencyDetails/${configUID}/${discipline}`;
     return this.httpClient.get<any[]>(url);
   }
 
@@ -431,31 +432,36 @@ export class ARMInconsistencyReportComponent implements OnInit {
   // Completeness modal
 
   /* Model Button Events */
+  public closeConsistencyDialog() {
+    this.openConsistencyDialog = false;
+    this.isConsistencyModalEditMode = false
+  }
+
   public toggleModalEditMode() {
-    this.isModalEditMode = !this.isModalEditMode;
+    this.isConsistencyModalEditMode = !this.isConsistencyModalEditMode;
     this.clientCommunicationService.showLoadingIndicator(true);
-    if (this.isModalEditMode) {
-      this.originalConsistencyTagDetails = [...this.consistencyTagDetails];
+    if (this.isConsistencyModalEditMode) {
+      this.originalConsistencyDetails = [...this.consistencyDetails];
       this.resetForm();
       this.editAllRows();
     } else {
       this.closeAllRows();
-      this.consistencyTagDetails = this.originalConsistencyTagDetails;
+      this.consistencyDetails = this.originalConsistencyDetails;
     }
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
-  public async onModalSave() {
-    if (this.consistencyTagDetailsForm.invalid) {
+  public async onConsistencyModalSave() {
+    if (this.consistencyDetailsForm.invalid) {
       alert('Please correct the errors in the form.');
       return;
     }
 
     this.clientCommunicationService.showLoadingIndicator(true);
-    const updatedRows = this.consistencyTagDetailsForm.value.formArray.filter((row, index) => {
+    const updatedRows = this.consistencyDetailsForm.value.formArray.filter((row, index) => {
       if (
-        row.IGNORE_YN === this.originalConsistencyTagDetails[index].IGNORE_YN &&
-        row.IGNORE_COMMENT === this.originalConsistencyTagDetails[index].IGNORE_COMMENT
+        row.IGNORE_YN === this.originalConsistencyDetails[index].IGNORE_YN &&
+        row.IGNORE_COMMENT === this.originalConsistencyDetails[index].IGNORE_COMMENT
       ) {
         return false;
       }
@@ -480,17 +486,17 @@ export class ARMInconsistencyReportComponent implements OnInit {
     }
     alert(`${updatedRows.length} tags were updated successfully`);
     this.clientCommunicationService.showLoadingIndicator(false);
-    this.isModalEditMode = !this.isModalEditMode;
+    this.isConsistencyModalEditMode = !this.isConsistencyModalEditMode;
     this.closeAllRows();
   }
 
-  get f() { return this.consistencyTagDetailsForm.controls; }
+  get f() { return this.consistencyDetailsForm.controls; }
   get fa() { return this.f["formArray"] as FormArray; }
 
   private resetForm() {
     // clear form array and create a new form group for each product
     this.fa.clear();
-    this.consistencyTagDetails.forEach((x, i) => {
+    this.consistencyDetails.forEach((x, i) => {
         this.fa.push(this.createFormGroup(x));
     });
   }
@@ -511,21 +517,21 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   private editAllRows() {
     // set all rows to edit mode to display form fields
-    this.consistencyTagDetails.forEach((x, i) => {
+    this.consistencyDetails.forEach((x, i) => {
         this.gridConsistencyDetails.editRow(i, this.fa.controls[i]);
     });
   }
 
   private closeAllRows() {
     // close all rows to display readonly view of data
-    this.consistencyTagDetails.forEach((x, i) => {
+    this.consistencyDetails.forEach((x, i) => {
         this.gridConsistencyDetails.closeRow(i);
     });
   }
 
   public allData(): ExcelExportData {
     const result: ExcelExportData = {
-      data: process(this.consistencyTagDetails, {}).data
+      data: process(this.consistencyDetails, {}).data
     };
 
     return result;

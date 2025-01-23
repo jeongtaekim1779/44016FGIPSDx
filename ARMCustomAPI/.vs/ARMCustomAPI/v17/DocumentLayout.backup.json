@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\services\\consistencydataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:services\\consistencydataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\controllers\\consistencysummarycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:controllers\\consistencysummarycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\controllers\\consistencydatabatchupdatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:controllers\\consistencydatabatchupdatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\services\\completenessdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:services\\completenessdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|d:\\repository\\44017 fgip sdx digital twin project samsung ena\\armcustomapi\\services\\consistencydataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4FCB9F3F-4C5D-4FAA-BF41-3247AE13D460}|ARMCustomAPI.csproj|solutionrelative:services\\consistencydataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,40 +54,65 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ConsistencySummaryController.cs",
+              "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Controllers\\ConsistencySummaryController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ConsistencySummaryController.cs",
+              "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Controllers\\ConsistencySummaryController.cs",
+              "RelativeToolTip": "Controllers\\ConsistencySummaryController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-22T00:24:49.835Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
               "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\appsettings.json",
               "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-01-16T08:48:48.287Z"
+              "WhenOpened": "2025-01-21T07:46:35.497Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "ConsistencyDataBatchUpdateController.cs",
-              "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Controllers\\ConsistencyDataBatchUpdateController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ConsistencyDataBatchUpdateController.cs",
-              "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Controllers\\ConsistencyDataBatchUpdateController.cs",
-              "RelativeToolTip": "Controllers\\ConsistencyDataBatchUpdateController.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACMAAABfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-16T06:26:13.032Z"
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-01-21T07:46:34.946Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "CompletenessDataService.cs",
+              "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Services\\CompletenessDataService.cs",
+              "RelativeDocumentMoniker": "Services\\CompletenessDataService.cs",
+              "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Services\\CompletenessDataService.cs",
+              "RelativeToolTip": "Services\\CompletenessDataService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-21T06:55:15.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "ConsistencyDataService.cs",
               "DocumentMoniker": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Services\\ConsistencyDataService.cs",
               "RelativeDocumentMoniker": "Services\\ConsistencyDataService.cs",
               "ToolTip": "D:\\Repository\\44017 FGIP SDx Digital Twin Project Samsung ENA\\ARMCustomAPI\\Services\\ConsistencyDataService.cs",
               "RelativeToolTip": "Services\\ConsistencyDataService.cs",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAADYAAABGAAAAAAAAAA==",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAFgAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-16T06:26:09.233Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-21T06:55:15.116Z"
             }
           ]
         }

@@ -1,0 +1,1454 @@
+<Containers>
+  <Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDocumentNumber" Name="ARMDocumentNumber" Description="ARM Document Number" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="Name" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDocumentTitle" Name="ARMDocumentTitle" Description="ARM Document Title" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="Description" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMRevision" Name="ARMRevision" Description="ARM Versions parent revision number" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="SPFExternalRevision" SPFCIEdgeDefUID="-SPFRevisionVersions" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDocumentTypeLevel1" Name="ARMDocumentTypeLevel1" Description="ARM Document Type Level1" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="Name" SPFCIEdgeDefUID="EDG_ARMVersionMasterDocTypeLevel1" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDocumentTypeName" Name="ARMDocumentTypeName" Description="ARM Document Type Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="Name" SPFCIEdgeDefUID="EDG_ARMVersionMasterDocTypeName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDocumentTypeNameCFIHOS" Name="ARMDocumentTypeNameCFIHOS" Description="ARM Document Type Name CFIHOS" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="CFIHOSNumber" SPFCIEdgeDefUID="EDG_ARMVersionMasterDocTypeName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMRevCreationDate" Name="ARMRevCreationDate" Description="ARM Revision creation date" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="CreationDate" SPFCIEdgeDefUID="-SPFRevisionVersions" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMRevCreateUser" Name="ARMRevCreateUser" Description="ARM Revision creation user" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="CreationUser" SPFCIEdgeDefUID="-SPFRevisionVersions" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMLastUpdateDate" Name="ARMLastUpdateDate" Description="ARM Last Updated" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="LastUpdatedDate" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMIgnoreInconsistency" Name="ARMIgnoreInconsistency" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagIgnoreInconsistency" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMSENADiscipline" Name="ARMSENADiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMSENADiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagCommonSource" Name="ARMTagCommonSource" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagCommonSource" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagDeleted" Name="ARMTagDeleted" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagDeleted" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCommissioningUnitCode" Name="ARMCommissioningUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCommissioningUnitCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMConstructionAssemblyCode" Name="ARMConstructionAssemblyCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMConstructionAssemblyCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCorrosionLoopCode" Name="ARMCorrosionLoopCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCorrosionLoopCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDescription" Name="ARMDescription" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMDescription" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMDesignedByCompanyName" Name="ARMDesignedByCompanyName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMDesignedByCompanyName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMFunctionalTagNumber" Name="ARMFunctionalTagNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMFunctionalTagNumber" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMMaintenanceSystemCode" Name="ARMMaintenanceSystemCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMMaintenanceSystemCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMMaintenanceUnitCode" Name="ARMMaintenanceUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMMaintenanceUnitCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPackageTagName" Name="ARMPackageTagName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPackageTagName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMParentTagName" Name="ARMParentTagName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMParentTagName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_FDWTagProdCritical" Name="FDWTagProdCritical" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="FDWTagProdCritical" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_FDWTagRequisitionCode" Name="FDWTagRequisitionCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="FDWTagRequisitionCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_FDWTagSCIG" Name="FDWTagSCIG" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="FDWTagSCIG" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_FDWTagSCIGReasonAwarded" Name="FDWTagSCIGReasonAwarded" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="FDWTagSCIGReasonAwarded" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagMaturity" Name="ARMTagMaturity" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagMaturity" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagNumber" Name="ARMTagNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagNumber" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagState" Name="ARMTagState" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagState" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_SPF_remarks" Name="SPF_remarks" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="SPF_remarks" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWorkPackageCode" Name="ARMWorkPackageCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagWorkPackageCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMAreaCode" Name="ARMAreaCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMAreaCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPlantCode" Name="ARMPlantCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagPlantCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcessUnitCode" Name="ARMProcessUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcessUnitCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMTagDiscipline" Name="ARMTagDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMTagDiscipline" SPFCIEdgeDefUID="-SPFPrimaryClassification" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPDiscipline" Name="ARMCWPDiscipline" Description="Discipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPDiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPCWPBoundary" Name="ARMCWPCWPBoundary" Description="CWP Boundary" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPCWPBoundary" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPCWPCode" Name="ARMCWPCWPCode" Description="CWP Code" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPCWPCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPWorkCategory" Name="ARMCWPWorkCategory" Description="Work Category" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPWorkCategory" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPItemNo" Name="ARMCWPItemNo" Description="Item No./Book/Block" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPItemNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPConstructionStatus" Name="ARMCWPConstructionStatus" Description="Construction Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPConstructionStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPScheduleTargetPlanStart" Name="ARMCWPScheduleTargetPlanStart" Description="Schedule_Target Plan (Start)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPScheduleTargetPlanStart" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPScheduleTargetPlanFinish" Name="ARMCWPScheduleTargetPlanFinish" Description="Schedule_Target Plan (Finish)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPScheduleTargetPlanFinish" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPScheduleActualStart" Name="ARMCWPScheduleActualStart" Description="Schedule_Actual (Start)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPScheduleActualStart" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPScheduleActualFinish" Name="ARMCWPScheduleActualFinish" Description="Schedule_Actual (Finish)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPScheduleActualFinish" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPWorkFrontStatus" Name="ARMCWPWorkFrontStatus" Description="Work Front Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPWorkFrontStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPUoM" Name="ARMCWPUoM" Description="UoM" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPUoM" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPTotalQty" Name="ARMCWPTotalQty" Description="Total Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPTotalQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPTargetQty" Name="ARMCWPTargetQty" Description="Target Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPTargetQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPWFQty" Name="ARMCWPWFQty" Description="W/F Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPWFQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMCWPActualQty" Name="ARMCWPActualQty" Description="Actual Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMCWPActualQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementMRNo" Name="ARMProcurementMRNo" Description="M/R No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementMRNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementMRName" Name="ARMProcurementMRName" Description="M/R Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementMRName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementOrigin" Name="ARMProcurementOrigin" Description="Origin" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementOrigin" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementPONo" Name="ARMProcurementPONo" Description="P/O No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementPONo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementPODesc" Name="ARMProcurementPODesc" Description="P/O Desc." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementPODesc" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementSchedueStatus" Name="ARMProcurementSchedueStatus" Description="Schedue Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementSchedueStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastStatus" Name="ARMProcurementForecastStatus" Description="Forecast Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualStatus" Name="ARMProcurementActualStatus" Description="Actual Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleMRIssued" Name="ARMProcurementScheduleMRIssued" Description="Schedule_M/R Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleMRIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleTBEIssued" Name="ARMProcurementScheduleTBEIssued" Description="Schedule_TBE Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleTBEIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementSchedulePOIssued" Name="ARMProcurementSchedulePOIssued" Description="Schedule_P/O Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementSchedulePOIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleFabricationStart" Name="ARMProcurementScheduleFabricationStart" Description="Schedule_Fabrication Start" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleFabricationStart" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleFinalInspection" Name="ARMProcurementScheduleFinalInspection" Description="Schedule_Final Inspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleFinalInspection" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleShipmentFOB" Name="ARMProcurementScheduleShipmentFOB" Description="Schedule_Shipment (FOB)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleShipmentFOB" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementScheduleDeliveryatSiteLast" Name="ARMProcurementScheduleDeliveryatSiteLast" Description="Schedule_Delivery at Site (Last)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementScheduleDeliveryatSiteLast" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastMRIssued" Name="ARMProcurementForecastMRIssued" Description="Forecast_M/R Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastMRIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastTBEIssued" Name="ARMProcurementForecastTBEIssued" Description="Forecast_TBE Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastTBEIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastPOIssued" Name="ARMProcurementForecastPOIssued" Description="Forecast_P/O Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastPOIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastFabricationStart" Name="ARMProcurementForecastFabricationStart" Description="Forecast_Fabrication Start" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastFabricationStart" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastFinalInspection" Name="ARMProcurementForecastFinalInspection" Description="Forecast_Final Inspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastFinalInspection" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastShipmentFOB" Name="ARMProcurementForecastShipmentFOB" Description="Forecast_Shipment (FOB)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastShipmentFOB" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementForecastDeliveryatSiteLast" Name="ARMProcurementForecastDeliveryatSiteLast" Description="Forecast_Delivery at Site (Last)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementForecastDeliveryatSiteLast" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualMRIssued" Name="ARMProcurementActualMRIssued" Description="Actual_M/R Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualMRIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualTBEIssued" Name="ARMProcurementActualTBEIssued" Description="Actual_TBE Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualTBEIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualPOIssued" Name="ARMProcurementActualPOIssued" Description="Actual_P/O Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualPOIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualFabricationStart" Name="ARMProcurementActualFabricationStart" Description="Actual_Fabrication Start" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualFabricationStart" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualFinalInspection" Name="ARMProcurementActualFinalInspection" Description="Actual_Final Inspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualFinalInspection" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualShipmentFOB" Name="ARMProcurementActualShipmentFOB" Description="Actual_Shipment (FOB)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualShipmentFOB" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMProcurementActualDeliveryatSiteLast" Name="ARMProcurementActualDeliveryatSiteLast" Description="Actual_Delivery at Site (Last)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMProcurementActualDeliveryatSiteLast" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualDiscipline" Name="ARMWarehouseManualDiscipline" Description="Discipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualDiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualShipmentNo" Name="ARMWarehouseManualShipmentNo" Description="Shipment No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualShipmentNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualShippingMode" Name="ARMWarehouseManualShippingMode" Description="Shipping Mode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualShippingMode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualPONo" Name="ARMWarehouseManualPONo" Description="P/O No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualPONo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualVendorName" Name="ARMWarehouseManualVendorName" Description="Vendor Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualVendorName" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualPackageNo" Name="ARMWarehouseManualPackageNo" Description="Package No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualPackageNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualShippingStatus" Name="ARMWarehouseManualShippingStatus" Description="Shipping Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualShippingStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualArrivalDate" Name="ARMWarehouseManualArrivalDate" Description="Arrival Date" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualArrivalDate" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualItemCategory" Name="ARMWarehouseManualItemCategory" Description="Item Category" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualItemCategory" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualMaterialCode" Name="ARMWarehouseManualMaterialCode" Description="Material Code" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualMaterialCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualItemNo" Name="ARMWarehouseManualItemNo" Description="Item No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualItemNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualPartNo" Name="ARMWarehouseManualPartNo" Description="Part No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualPartNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualMaterialDescription" Name="ARMWarehouseManualMaterialDescription" Description="Material Description" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualMaterialDescription" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualMainSize" Name="ARMWarehouseManualMainSize" Description="Main Size" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualMainSize" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualSubSize" Name="ARMWarehouseManualSubSize" Description="Sub Size" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualSubSize" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualRefInfoDWGNoHeatNo" Name="ARMWarehouseManualRefInfoDWGNoHeatNo" Description="Ref. Info. (DWG No. / Heat No.)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualRefInfoDWGNoHeatNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualUnit" Name="ARMWarehouseManualUnit" Description="Unit" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualUnit" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualStorageLocation" Name="ARMWarehouseManualStorageLocation" Description="Storage Location" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualStorageLocation" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualPLQty" Name="ARMWarehouseManualPLQty" Description="P/L Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualPLQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualESDRQty" Name="ARMWarehouseManualESDRQty" Description="ESDR Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualESDRQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualMRRQty" Name="ARMWarehouseManualMRRQty" Description="MRR Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualMRRQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualRFIQty" Name="ARMWarehouseManualRFIQty" Description="RFI Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualRFIQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualApproveQty" Name="ARMWarehouseManualApproveQty" Description="Approve Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualApproveQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueQty" Name="ARMWarehouseManualIssueQty" Description="Issue Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnQty" Name="ARMWarehouseManualReturnQty" Description="Return Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualStockQty" Name="ARMWarehouseManualStockQty" Description="Stock Q'ty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualStockQty" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueTotal" Name="ARMWarehouseManualIssueTotal" Description="Issue_Total" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueTotal" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueASubcon" Name="ARMWarehouseManualIssueASubcon" Description="Issue_A Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueASubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueBSubcon" Name="ARMWarehouseManualIssueBSubcon" Description="Issue_B Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueBSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueCSubcon" Name="ARMWarehouseManualIssueCSubcon" Description="Issue_C Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueCSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualIssueDSubcon" Name="ARMWarehouseManualIssueDSubcon" Description="Issue_D Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualIssueDSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnTotal" Name="ARMWarehouseManualReturnTotal" Description="Return_Total" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnTotal" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnASubcon" Name="ARMWarehouseManualReturnASubcon" Description="Return_A Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnASubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnBSubcon" Name="ARMWarehouseManualReturnBSubcon" Description="Return_B Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnBSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnCSubcon" Name="ARMWarehouseManualReturnCSubcon" Description="Return_C Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnCSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMWarehouseManualReturnDSubcon" Name="ARMWarehouseManualReturnDSubcon" Description="Return_D Subcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMWarehouseManualReturnDSubcon" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentDiscipline" Name="ARMPOComponentDiscipline" Description="Discipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentDiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentTagNo" Name="ARMPOComponentTagNo" Description="Tag No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentTagNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentDesc" Name="ARMPOComponentDesc" Description="Desc" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentDesc" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentTagTypeClass" Name="ARMPOComponentTagTypeClass" Description="Tag Type (Class)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentTagTypeClass" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentCommodityCode" Name="ARMPOComponentCommodityCode" Description="Commodity Code" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentCommodityCode" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentMRNo" Name="ARMPOComponentMRNo" Description="M/R No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentMRNo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARMPOComponentPONo" Name="ARMPOComponentPONo" Description="P/O No." ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARMPOComponentPONo" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineDiscipline" Name="ARM4DPipelineDiscipline" Description="Discipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineDiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipeline4DType" Name="ARM4DPipeline4DType" Description="4D_Type" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipeline4DType" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipeline4DNumber" Name="ARM4DPipeline4DNumber" Description="4D_Number" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipeline4DNumber" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipeline4DStatus" Name="ARM4DPipeline4DStatus" Description="4D_Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipeline4DStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineISODrawingIssued" Name="ARM4DPipelineISODrawingIssued" Description="ISO Drawing Issued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineISODrawingIssued" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineSpoolWeldCompleted" Name="ARM4DPipelineSpoolWeldCompleted" Description="Spool Weld Completed" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineSpoolWeldCompleted" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineErectionWeldCompleted" Name="ARM4DPipelineErectionWeldCompleted" Description="Erection Weld Completed" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineErectionWeldCompleted" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineHydroTestCompleted" Name="ARM4DPipelineHydroTestCompleted" Description="Hydro Test Completed" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineHydroTestCompleted" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineWeldDate" Name="ARM4DPipelineWeldDate" Description="Weld Date" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineWeldDate" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DPipelineSupportErectionStatus" Name="ARM4DPipelineSupportErectionStatus" Description="Support Erection Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DPipelineSupportErectionStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipmentDiscipline" Name="ARM4DEquipmentDiscipline" Description="Discipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipmentDiscipline" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipment4DType" Name="ARM4DEquipment4DType" Description="4D_Type" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipment4DType" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipment4DNumber" Name="ARM4DEquipment4DNumber" Description="4D_Number" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipment4DNumber" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipment4DStatus" Name="ARM4DEquipment4DStatus" Description="4D_Status" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipment4DStatus" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipmentMaterialNotYetArrivedPurchaseOrdered" Name="ARM4DEquipmentMaterialNotYetArrivedPurchaseOrdered" Description="Material Not Yet Arrived(Purchase Ordered)" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipmentMaterialNotYetArrivedPurchaseOrdered" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipmentMaterialAtSite" Name="ARM4DEquipmentMaterialAtSite" Description="Material At Site" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipmentMaterialAtSite" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipmentEquipmentInstalled" Name="ARM4DEquipmentEquipmentInstalled" Description="Equipment Installed" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipmentEquipmentInstalled" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <SPFColumnItem>
+      <IObject UID="CI_ARM4DEquipmentAlignmentDone" Name="ARM4DEquipmentAlignmentDone" Description="Alignment Done" ContainerID="ARM.ADMIN" />
+      <ISPFColumnItem SPFCIPropertyDefUID="ARM4DEquipmentAlignmentDone" />
+      <ISPFAdminItem />
+    </SPFColumnItem>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMDocumentNumber" OrderValue="10" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMDocumentNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="35" SPFColumnDisplayAs="Document Number" SPFSortSequence="1" SPFSortOrder="e1SortAscending" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMDocumentTitle" OrderValue="20" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMDocumentTitle" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="40" SPFColumnDisplayAs="Document Title" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMRevision" OrderValue="30" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMRevision" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Revision" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMDocumentTypeLevel1" OrderValue="40" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMDocumentTypeLevel1" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="30" SPFColumnDisplayAs="Document Category" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMDocumentTypeName" OrderValue="50" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMDocumentTypeName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="30" SPFColumnDisplayAs="Document Type Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMDocumentTypeNameCFIHOS" OrderValue="55" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMDocumentTypeNameCFIHOS" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="35" SPFColumnDisplayAs="Document Type Name CFIHOS" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMRevCreationDate" OrderValue="340" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMRevCreationDate" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Rev Creation Date" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMRevCreateUser" OrderValue="350" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMRevCreateUser" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Rev Create User" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMDocumentVersion" UID2="CI_ARMLastUpdateDate" OrderValue="360" />
+      <IObject UID="CS_ARMDocumentVersion.CI_ARMLastUpdateDate" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Last Update Date" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_Name" OrderValue="10" />
+      <IObject UID="CS_ARMTagCommon.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Tag Number" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_Description" OrderValue="30" />
+      <IObject UID="CS_ARMTagCommon.CI_Description" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Description" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_SDAItemClassification" OrderValue="50" />
+      <IObject UID="CS_ARMTagCommon.CI_SDAItemClassification" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Tag Class Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMTagDiscipline" OrderValue="60" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMTagDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMCommissioningUnitCode" OrderValue="70" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMCommissioningUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Commissioning Unit Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMConstructionAssemblyCode" OrderValue="80" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMConstructionAssemblyCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Construction Assembly Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMCorrosionLoopCode" OrderValue="90" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMCorrosionLoopCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Corrosion Loop Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMDesignedByCompanyName" OrderValue="100" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMDesignedByCompanyName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Designed By Company Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMFunctionalTagNumber" OrderValue="110" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMFunctionalTagNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Functional Tag Number" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMMaintenanceSystemCode" OrderValue="120" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMMaintenanceSystemCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Maintenance System Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMMaintenanceUnitCode" OrderValue="130" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMMaintenanceUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Maintenance Unit Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMPackageTagName" OrderValue="140" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMPackageTagName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Package Tag Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMParentTagName" OrderValue="150" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMParentTagName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Parent Tag Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagProdCritical" OrderValue="160" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagProdCritical" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Production Critical Item Indicator" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagRequisitionCode" OrderValue="170" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagRequisitionCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Requisition Number" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagSCIG" OrderValue="180" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagSCIG" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Safety Critical Item Group Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagSafetyCritical" OrderValue="190" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagSafetyCritical" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Safety Critical Item Indicator" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagSCIGReasonAwarded" OrderValue="200" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagSCIGReasonAwarded" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Safety Critical Item Reason Awarded" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMTagMaturity" OrderValue="210" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMTagMaturity" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Tag Maturity" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMTagState" OrderValue="220" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMTagState" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Tag State" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_FDWTagStatus" OrderValue="230" />
+      <IObject UID="CS_ARMTagCommon.CI_FDWTagStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Tag Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_SPF_remarks" OrderValue="240" />
+      <IObject UID="CS_ARMTagCommon.CI_SPF_remarks" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Notes" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMWorkPackageCode" OrderValue="250" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMWorkPackageCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Work Package Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMAreaCode" OrderValue="260" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMAreaCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Area Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMPlantCode" OrderValue="270" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMPlantCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Plant Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMProcessUnitCode" OrderValue="280" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMProcessUnitCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Process Unit Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMTagCommon" UID2="CI_ARMIgnoreInconsistency" OrderValue="300" />
+      <IObject UID="CS_ARMTagCommon.CI_ARMIgnoreInconsistency" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="25" SPFColumnDisplayAs="Ignore inconsistency" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARMCWP.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPDiscipline" OrderValue="10" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPCWPBoundary" OrderValue="20" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPCWPBoundary" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="CWP Boundary" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPCWPCode" OrderValue="30" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPCWPCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="CWP Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPWorkCategory" OrderValue="40" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPWorkCategory" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Work Category" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPItemNo" OrderValue="45" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPItemNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Item No./Book/Block" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPConstructionStatus" OrderValue="50" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPConstructionStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Construction Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPScheduleTargetPlanStart" OrderValue="60" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPScheduleTargetPlanStart" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Target Plan (Start)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPScheduleTargetPlanFinish" OrderValue="70" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPScheduleTargetPlanFinish" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Target Plan (Finish)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPScheduleActualStart" OrderValue="80" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPScheduleActualStart" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Actual (Start)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPScheduleActualFinish" OrderValue="90" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPScheduleActualFinish" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Actual (Finish)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPWorkFrontStatus" OrderValue="100" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPWorkFrontStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Work Front Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPUoM" OrderValue="110" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPUoM" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="UoM" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPTotalQty" OrderValue="120" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPTotalQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Total Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPTargetQty" OrderValue="130" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPTargetQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Target Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPWFQty" OrderValue="140" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPWFQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="W/F Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMCWP" UID2="CI_ARMCWPActualQty" OrderValue="150" />
+      <IObject UID="CS_ARMCWP.CI_ARMCWPActualQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARMProcurement.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementMRNo" OrderValue="10" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementMRNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="M/R No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementMRName" OrderValue="20" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementMRName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="M/R Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementOrigin" OrderValue="30" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementOrigin" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Origin" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementPONo" OrderValue="40" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementPONo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="P/O No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementPODesc" OrderValue="50" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementPODesc" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="P/O Desc." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementSchedueStatus" OrderValue="60" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementSchedueStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedue Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastStatus" OrderValue="70" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualStatus" OrderValue="80" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleMRIssued" OrderValue="90" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleMRIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_M/R Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleTBEIssued" OrderValue="100" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleTBEIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_TBE Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementSchedulePOIssued" OrderValue="110" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementSchedulePOIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_P/O Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleFabricationStart" OrderValue="120" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleFabricationStart" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Fabrication Start" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleFinalInspection" OrderValue="130" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleFinalInspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Final Inspection" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleShipmentFOB" OrderValue="140" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleShipmentFOB" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Shipment (FOB)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementScheduleDeliveryatSiteLast" OrderValue="150" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementScheduleDeliveryatSiteLast" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Schedule_Delivery at Site (Last)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastMRIssued" OrderValue="160" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastMRIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_M/R Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastTBEIssued" OrderValue="170" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastTBEIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_TBE Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastPOIssued" OrderValue="180" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastPOIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_P/O Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastFabricationStart" OrderValue="190" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastFabricationStart" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_Fabrication Start" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastFinalInspection" OrderValue="200" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastFinalInspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_Final Inspection" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastShipmentFOB" OrderValue="210" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastShipmentFOB" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_Shipment (FOB)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementForecastDeliveryatSiteLast" OrderValue="220" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementForecastDeliveryatSiteLast" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Forecast_Delivery at Site (Last)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualMRIssued" OrderValue="230" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualMRIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_M/R Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualTBEIssued" OrderValue="240" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualTBEIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_TBE Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualPOIssued" OrderValue="250" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualPOIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_P/O Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualFabricationStart" OrderValue="260" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualFabricationStart" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_Fabrication Start" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualFinalInspection" OrderValue="270" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualFinalInspection" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_Final Inspection" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualShipmentFOB" OrderValue="280" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualShipmentFOB" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_Shipment (FOB)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMProcurement" UID2="CI_ARMProcurementActualDeliveryatSiteLast" OrderValue="290" />
+      <IObject UID="CS_ARMProcurement.CI_ARMProcurementActualDeliveryatSiteLast" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Actual_Delivery at Site (Last)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARMWarehouseManual.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualDiscipline" OrderValue="10" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualShipmentNo" OrderValue="20" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualShipmentNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Shipment No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualShippingMode" OrderValue="30" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualShippingMode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Shipping Mode" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualPONo" OrderValue="40" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualPONo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="P/O No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualVendorName" OrderValue="50" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualVendorName" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Vendor Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualPackageNo" OrderValue="60" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualPackageNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Package No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualShippingStatus" OrderValue="70" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualShippingStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Shipping Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualArrivalDate" OrderValue="80" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualArrivalDate" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Arrival Date" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualItemCategory" OrderValue="90" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualItemCategory" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Item Category" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualMaterialCode" OrderValue="100" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualMaterialCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Material Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualItemNo" OrderValue="110" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualItemNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Item No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualPartNo" OrderValue="120" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualPartNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Part No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualMaterialDescription" OrderValue="130" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualMaterialDescription" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Material Description" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualMainSize" OrderValue="140" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualMainSize" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Main Size" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualSubSize" OrderValue="150" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualSubSize" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Sub Size" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualRefInfoDWGNoHeatNo" OrderValue="160" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualRefInfoDWGNoHeatNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Ref. Info. (DWG No. / Heat No.)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualUnit" OrderValue="170" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualUnit" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Unit" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualStorageLocation" OrderValue="180" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualStorageLocation" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Storage Location" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualPLQty" OrderValue="190" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualPLQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="P/L Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualESDRQty" OrderValue="200" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualESDRQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="ESDR Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualMRRQty" OrderValue="210" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualMRRQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="MRR Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualRFIQty" OrderValue="220" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualRFIQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="RFI Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualApproveQty" OrderValue="230" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualApproveQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Approve Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueQty" OrderValue="240" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnQty" OrderValue="250" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualStockQty" OrderValue="260" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualStockQty" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Stock Q'ty" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueTotal" OrderValue="270" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueTotal" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue_Total" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueASubcon" OrderValue="280" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueASubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue_A Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueBSubcon" OrderValue="290" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueBSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue_B Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueCSubcon" OrderValue="300" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueCSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue_C Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualIssueDSubcon" OrderValue="310" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualIssueDSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Issue_D Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnTotal" OrderValue="320" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnTotal" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return_Total" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnASubcon" OrderValue="330" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnASubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return_A Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnBSubcon" OrderValue="340" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnBSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return_B Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnCSubcon" OrderValue="350" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnCSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return_C Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMWarehouseManual" UID2="CI_ARMWarehouseManualReturnDSubcon" OrderValue="360" />
+      <IObject UID="CS_ARMWarehouseManual.CI_ARMWarehouseManualReturnDSubcon" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Return_D Subcon" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARMPOComponent.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentDiscipline" OrderValue="10" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentTagNo" OrderValue="20" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentTagNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Tag No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentDesc" OrderValue="30" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentDesc" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Desc" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentTagTypeClass" OrderValue="40" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentTagTypeClass" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Tag Type (Class)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentCommodityCode" OrderValue="50" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentCommodityCode" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Commodity Code" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentMRNo" OrderValue="60" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentMRNo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="M/R No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARMPOComponent" UID2="CI_ARMPOComponentPONo" OrderValue="70" />
+      <IObject UID="CS_ARMPOComponent.CI_ARMPOComponentPONo" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="P/O No." />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARM4DPipeline.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineDiscipline" OrderValue="10" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipeline4DType" OrderValue="20" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipeline4DType" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Type" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipeline4DNumber" OrderValue="30" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipeline4DNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Number" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipeline4DStatus" OrderValue="40" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipeline4DStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineISODrawingIssued" OrderValue="50" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineISODrawingIssued" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="ISO Drawing Issued" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineSpoolWeldCompleted" OrderValue="60" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineSpoolWeldCompleted" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Spool Weld Completed" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineErectionWeldCompleted" OrderValue="70" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineErectionWeldCompleted" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Erection Weld Completed" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineHydroTestCompleted" OrderValue="80" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineHydroTestCompleted" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Hydro Test Completed" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineWeldDate" OrderValue="90" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineWeldDate" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Weld Date" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DPipeline" UID2="CI_ARM4DPipelineSupportErectionStatus" OrderValue="100" />
+      <IObject UID="CS_ARM4DPipeline.CI_ARM4DPipelineSupportErectionStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Support Erection Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_Name" OrderValue="5" />
+      <IObject UID="CS_ARM4DEquipment.CI_Name" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Name" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipmentDiscipline" OrderValue="10" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipmentDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Discipline" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipment4DType" OrderValue="20" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipment4DType" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Type" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipment4DNumber" OrderValue="30" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipment4DNumber" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Number" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipment4DStatus" OrderValue="40" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipment4DStatus" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="4D_Status" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipmentMaterialNotYetArrivedPurchaseOrdered" OrderValue="50" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipmentMaterialNotYetArrivedPurchaseOrdered" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Material Not Yet Arrived(Purchase Ordered)" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipmentMaterialAtSite" OrderValue="60" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipmentMaterialAtSite" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Material At Site" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipmentEquipmentInstalled" OrderValue="70" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipmentEquipmentInstalled" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Equipment Installed" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFColumnSetColumnItem" UID1="CS_ARM4DEquipment" UID2="CI_ARM4DEquipmentAlignmentDone" OrderValue="80" />
+      <IObject UID="CS_ARM4DEquipment.CI_ARM4DEquipmentAlignmentDone" ContainerID="ARM.ADMIN" />
+      <ISPFColumnSetColumnItem SPFColumnSize="15" SPFColumnDisplayAs="Alignment Done" />
+    </Rel>
+  </Container>
+</Containers>

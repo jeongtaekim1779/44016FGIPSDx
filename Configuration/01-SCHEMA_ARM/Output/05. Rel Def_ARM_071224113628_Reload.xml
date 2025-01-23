@@ -1,0 +1,76 @@
+<Containers>
+  <Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" CompSchema="MetaSchema" Scope="Schema">
+    <RelDef>
+      <IObject UID="SPFPrimaryClassification" Name="SPFPrimaryClassification" Description="An item's primary classification" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="ISPFObjClass" UID2="ISPFClassifiedItem" />
+      <IRelDef SpecOfUID="SPFItemClassification" Role1="Primary Classification" Role1DisplayName="Classification" Min1="0" Max1="1" End1Locality="AcrossComponent" Role2="Primary Classified Item" Role2DisplayName="Classified Item" Min2="0" Max2="*" End2Locality="AcrossComponent" />
+      <IRelDef2 End2PropertyForEnd1Name="ARMTagClassName" />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARMVIReportObjectFDWTag" Name="ARMVIReportObjectFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARMVIReportObject" UID2="IFDWTag" />
+      <IRelDef Role1="VI Object" Role1DisplayName="VI Object" Min1="0" Max1="*" End1Locality="AcrossComponent" Role2="Tag" Role2DisplayName="Tag" Min2="0" Max2="*" End2Locality="AcrossComponent" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="SDADisciplineDocumentClass" Name="SDADisciplineDocumentClass" Description="Identifies the Discipline to which the Document Classification belongs to" ContainerID="ARM2.SCHEMA" />
+      <IRel UID1="ISDADiscipline" UID2="ISDADocumentClassification" />
+      <IRelDef Role1="SDADiscipline" Role1DisplayName="Originating Discipline(s)" Min1="0" Max1="*" End1Locality="Container" Role2="SDADocumentClassification" Role2DisplayName="Originates Document Class(es)" Min2="0" Max2="*" End2Locality="Container" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARMCWPFDWTag" Name="ARMCWPFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARMCWP" UID2="IFDWTag" />
+      <IRelDef Role1="CWPs" Role1DisplayName="CWPs" Min1="0" Max1="*" End1Locality="Across" Role2="Tags" Role2DisplayName="Tags" Min2="0" Max2="*" End2Locality="Across" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARMProcurementFDWTag" Name="ARMProcurementFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARMProcurement" UID2="IFDWTag" />
+      <IRelDef Role1="Procurements" Role1DisplayName="Procurements" Min1="0" Max1="*" End1Locality="Across" Role2="Tags" Role2DisplayName="Tags" Min2="0" Max2="*" End2Locality="Across" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARMWarehouseManualFDWTag" Name="ARMWarehouseManualFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARMWarehouseManual" UID2="IFDWTag" />
+      <IRelDef Role1="Warehouse Manuals" Role1DisplayName="Warehouse Manuals" Min1="0" Max1="*" End1Locality="Across" Role2="Tags" Role2DisplayName="Tags" Min2="0" Max2="*" End2Locality="Across" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARM4DPipelineFDWTag" Name="ARM4DPipelineFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARM4DPipeline" UID2="IFDWTag" />
+      <IRelDef Role1="4D Pipelines" Role1DisplayName="4D Pipelines" Min1="0" Max1="*" End1Locality="Across" Role2="Tags" Role2DisplayName="Tags" Min2="0" Max2="*" End2Locality="Across" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARM4DEquipmentFDWTag" Name="ARM4DEquipmentFDWTag" Description="VI Object to FDWTag" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="IARM4DEquipment" UID2="IFDWTag" />
+      <IRelDef Role1="4D Equipments" Role1DisplayName="4D Equipments" Min1="0" Max1="*" End1Locality="Across" Role2="Tags" Role2DisplayName="Tags" Min2="0" Max2="*" End2Locality="Across" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+    <RelDef>
+      <IObject UID="ARMSPFMarkupSnapshotAction" Name="ARMSPFMarkupSnapshotAction" Description="Relationship between a Markup Snapshot and Actions" ContainerID="ARM.SCHEMA" />
+      <IRel UID1="ISPFMarkupSnapshot" UID2="ISCLBAction" />
+      <IRelDef Role1="MarkupSnapshots" Role1DisplayName="Markup Snapshots" Min1="0" Max1="*" End1Locality="AcrossComponent" Role2="Actions" Role2DisplayName="Actions" Min2="0" Max2="*" End2Locality="AcrossComponent" />
+      <IRelDef2 />
+      <ISchemaObj ByCust="True" />
+      <ISPFRelDefExt />
+    </RelDef>
+  </Container>
+</Containers>

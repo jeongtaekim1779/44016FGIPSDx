@@ -1,5 +1,6 @@
 
 using ARMCustomAPI.Data;
+using ARMCustomAPI.Models;
 using ARMCustomAPI.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,24 +13,82 @@ namespace ARMCustomAPI
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            // DbContext 설정
-            //builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            //    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            // token validator start
+            var environment = builder.Environment.EnvironmentName;
+
+            // JWT 인증 추가 (프로덕션 환경에서만 활성화)
+            var jwtSettings = builder.Configuration.GetSection("JwtSettings");
+            if (environment != "Development") // 디버깅 환경이 아니면
+            {
+                builder.Services.AddAuthentication("Bearer").AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = jwtSettings["Authority"];
+                    options.Audience = jwtSettings["Audience"];
+                    options.RequireHttpsMetadata = false;
+
+                    options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.Zero,
+                        ValidIssuer = jwtSettings["Authority"],
+                        ValidAudience = jwtSettings["Audience"]
+                    };
+                });
+            }
+
+            builder.Services.AddAuthorization();
+            // token validator end
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True"));
             // 서비스 주입
-            builder.Services.AddScoped<IConsistencyDataService, ConsistencyDataService>();
+            builder.Services.AddScoped<ConsistencyDataService>();   
+            builder.Services.AddScoped<CompletenessDataService>();   
+            builder.Services.AddScoped<AadService>();
+            builder.Services.AddScoped<PbiEmbedService>();
 
             builder.Services.AddControllers().AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.PropertyNamingPolicy = null;
             });
+            builder.Services.Configure<AzureAd>(builder.Configuration.GetSection("AzureAd"));
+            builder.Services.Configure<PowerBI>(builder.Configuration.GetSection("PowerBI"));
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            // token validator start
+            // 개발 환경에서는 토큰 검증 비활성화
+            if (environment == "Development")
+            {
+                app.Use(async (context, next) =>
+                {
+                    // 토큰 검증 없이 디버깅 시 통과
+                    context.User = new System.Security.Claims.ClaimsPrincipal();
+                    await next();
+                });
+            }
+            else
+            {
+                // 프로덕션 환경에서는 JWT 검증 미들웨어 활성화
+                app.UseAuthentication();
+                app.UseAuthorization();
+            }
+            // 엔드포인트 등록
+            app.MapGet("/secure-data", (HttpContext httpContext) =>
+            {
+                if (!httpContext.User.Identity?.IsAuthenticated ?? false)
+                {
+                    return Results.Unauthorized();
+                }
+
+                return Results.Ok("This is secure data!");
+            });
+            // token validator end
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -39,8 +98,6 @@ namespace ARMCustomAPI
             }
 
             app.UseHttpsRedirection();
-
-            app.UseAuthorization();
 
 
             app.MapControllers();

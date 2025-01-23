@@ -1,0 +1,42 @@
+<Containers>
+  <Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <SPFRole>
+      <IObject UID="RL_SENA" Name="SENA" ContainerID="ARM.ADMIN" />
+      <ISPFRole />
+      <ISPFParticipant />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+    </SPFRole>
+    <Rel>
+      <IRel DefUID="SPFManagesRoles" UID1="RL_Super_User" UID2="RL_SENA" />
+      <IObject UID="RL_Super_User.RL_SENA" />
+    </Rel>
+    <SPFRole>
+      <IObject UID="RL_Client" Name="Client" ContainerID="ARM.ADMIN" />
+      <ISPFRole />
+      <ISPFParticipant />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+    </SPFRole>
+    <Rel>
+      <IRel DefUID="SPFManagesRoles" UID1="RL_Super_User" UID2="RL_Client" />
+      <IObject UID="RL_Super_User.RL_Client" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFRoleAccessGroup" UID1="RL_SENA" UID2="MAG_SENAAdmin" />
+      <IObject UID="RL_SENA.MAG_SENAAdmin" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFRoleAccessGroup" UID1="RL_Client" UID2="MAG_ClientAdmin" />
+      <IObject UID="RL_Client.MAG_ClientAdmin" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFRoleAccessGroupDomain" UID1="RL_SENA" UID2="FDW" />
+      <IObject UID="RL_SENA.FDW" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFRoleAccessGroupDomain" UID1="RL_Client" UID2="FDW" />
+      <IObject UID="RL_Client.FDW" ContainerID="ARM.ADMIN" />
+    </Rel>
+  </Container>
+</Containers>

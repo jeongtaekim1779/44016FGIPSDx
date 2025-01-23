@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ARMCustomAPI.Services
 {
-    public class ConsistencyDataService : IConsistencyDataService
+    public class ConsistencyDataService
     {
         private readonly ApplicationDbContext _dbContext;
 
@@ -17,7 +17,7 @@ namespace ARMCustomAPI.Services
             _dbContext = dbContext;
         }
 
-        #region Implemented Methods (Interface Methods)
+        #region Implemented Methods
         public async Task RefreshConsistencyDataAsync()
         {
             using var transaction = await _dbContext.Database.BeginTransactionAsync();
@@ -36,22 +36,22 @@ namespace ARMCustomAPI.Services
             }
         }
 
-        public async Task<List<FGIP_CONSISTENCY_TAG_SUMMARY>> GetConsistencyTagSummary()
+        public async Task<List<FGIP_TAG_CONSISTENCY_SUMMARY>> GetConsistencySummary()
         {
-            return await _dbContext.FGIP_CONSISTENCY_TAG_SUMMARY
-                .Where(x => x.SUMMARY_DATE == _dbContext.FGIP_CONSISTENCY_TAG_SUMMARY.Max(y => y.SUMMARY_DATE))
+            return await _dbContext.FGIP_TAG_CONSISTENCY_SUMMARY
+                .Where(x => x.SUMMARY_DATE == _dbContext.FGIP_TAG_CONSISTENCY_SUMMARY.Max(y => y.SUMMARY_DATE))
                 .OrderBy(x => x.CONFIG)
                 .ToListAsync();
         }
 
-        public async Task<List<FGIP_CONSISTENCY_TAG_DETAILS>> GetConsistencyTagDetails()
+        public async Task<List<FGIP_TAG_CONSISTENCY_DETAILS>> GetConsistencyDetails()
         {
-            return await _dbContext.FGIP_CONSISTENCY_TAG_DETAILS.ToListAsync();
+            return await _dbContext.FGIP_TAG_CONSISTENCY_DETAILS.ToListAsync();
         }
 
-        public async Task<List<FGIP_CONSISTENCY_TAG_DETAILS>> GetConsistencyTagDetailsByConfigAndDiscipline(string config, string discipline)
+        public async Task<List<FGIP_TAG_CONSISTENCY_DETAILS>> GetConsistencyDetailsByConfigAndDiscipline(string config, string discipline)
         {
-            return await _dbContext.FGIP_CONSISTENCY_TAG_DETAILS
+            return await _dbContext.FGIP_TAG_CONSISTENCY_DETAILS
                                    .Where(x => x.CONFIG == config && x.DISCIPLINE == discipline)
                                    .OrderBy(x => x.NAME)
                                    .ToListAsync();
@@ -59,24 +59,22 @@ namespace ARMCustomAPI.Services
         #endregion
 
         #region Private Methods
-        // 1. 데이터 조회
-        public async Task<IEnumerable<FGIP_CONSISTENCY_TAG_DETAILS>> GetAllDataAsync()
+        public async Task<IEnumerable<FGIP_TAG_CONSISTENCY_DETAILS>> GetAllDataAsync()
         {
-            return await _dbContext.FGIP_CONSISTENCY_TAG_DETAILS.ToListAsync();  // 테이블 TABLEA의 모든 데이터를 비동기적으로 조회
+            return await _dbContext.FGIP_TAG_CONSISTENCY_DETAILS.ToListAsync();
         }
 
-        // 2. 데이터 삭제
         public async Task DeleteAllConsistencyDetailsDataAsync()
         {
-            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_CONSISTENCY_TAG_DETAILS");
+            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_TAG_CONSISTENCY_DETAILS");
         }
 
         public async Task DeleteConsistencySummaryDataAsync()
         {
             DateTime now = DateTime.Now;
-            var removeData = _dbContext.FGIP_CONSISTENCY_TAG_SUMMARY
+            var removeData = _dbContext.FGIP_TAG_CONSISTENCY_SUMMARY
                 .Where(x => x.SUMMARY_DATE == now.ToString("yyyy-MM-dd"));
-            _dbContext.FGIP_CONSISTENCY_TAG_SUMMARY.RemoveRange(removeData);
+            _dbContext.FGIP_TAG_CONSISTENCY_SUMMARY.RemoveRange(removeData);
         }
 
         // 3. 더미 데이터 삽입
@@ -84,7 +82,7 @@ namespace ARMCustomAPI.Services
         {
             // 1. Master Tag 기준 데이터
             var consistencyRawData = await _dbContext
-                .FGIP_CONSISTENCY_TAG_DETAILS
+                .FGIP_TAG_CONSISTENCY_DETAILS
                 .FromSqlRaw(@"
                     SELECT TAGOBJ.OBID AS OBID
                         , TAGOBJ.OBJUID AS UID
@@ -243,13 +241,13 @@ namespace ARMCustomAPI.Services
             }
 
             // FGIP_CONSISTENCY_TAG_DETAILS
-            await _dbContext.FGIP_CONSISTENCY_TAG_DETAILS.AddRangeAsync(consistencyRawData);  // 더미 데이터 삽입
+            await _dbContext.FGIP_TAG_CONSISTENCY_DETAILS.AddRangeAsync(consistencyRawData);  // 더미 데이터 삽입
 
             // FGIP_CONSISTENCY_TAG_SUMMARY
             DateTime now = DateTime.Now;
             var groupedConsistencyRawData = consistencyRawData
                 .GroupBy(r => new { r.CONFIG, r.DISCIPLINE })
-                .Select(g => new FGIP_CONSISTENCY_TAG_SUMMARY
+                .Select(g => new FGIP_TAG_CONSISTENCY_SUMMARY
                  {
                     SUMMARY_DATE = now.ToString("yyyy-MM-dd"),
                     CONFIG = g.Key.CONFIG,
@@ -260,7 +258,7 @@ namespace ARMCustomAPI.Services
                 })
                 .ToList();
 
-            _dbContext.FGIP_CONSISTENCY_TAG_SUMMARY.AddRange(groupedConsistencyRawData);
+            _dbContext.FGIP_TAG_CONSISTENCY_SUMMARY.AddRange(groupedConsistencyRawData);
             _dbContext.SaveChanges();
 
             await _dbContext.SaveChangesAsync();  // 변경 사항 저장
