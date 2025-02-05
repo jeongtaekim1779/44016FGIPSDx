@@ -39,6 +39,8 @@
     "@progress/kendo-svg-icons": "^3.0.0",
     "@progress/kendo-theme-bootstrap": "^9.0.0",
     "@progress/kendo-theme-default": "^8.2.1",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
     "font-awesome": "4.7.0",
     "post-robot": "8.0.26",
     "powerbi-client": "^2.23.1",

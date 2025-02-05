@@ -113,7 +113,7 @@ namespace ARMCustomAPI.Services
                             AND TAGDISCIPLINEOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                     WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
                         AND TAGDISCIPLINEOBJ.OBJNAME IN ('Piping', 'Electrical', 'Instrument', 'Civil', 'Architecture', 'Machinery', 'Stationary', 'Fire Fighting')
-                ").ToListAsync();
+                ").AsNoTracking().ToListAsync();
 
             var queryTagSPPIDRels = @"
                     SELECT DOCREV.CONFIG AS CONFIG
@@ -153,6 +153,7 @@ namespace ARMCustomAPI.Services
             var resultTagSPPIDRels = await _dbContext
                 .ConsistencyTagDocRel
                 .FromSqlRaw(queryTagSPPIDRels)
+                .AsNoTracking()
                 .ToListAsync();
 
             var queryTagSP3DRels = @"
@@ -199,6 +200,7 @@ namespace ARMCustomAPI.Services
             var resultTagSP3DRels = await _dbContext
                 .ConsistencyTagDocRel
                 .FromSqlRaw(queryTagSP3DRels)
+                .AsNoTracking()
                 .ToListAsync();
 
             var dictionaryTagSPPIDRels = resultTagSPPIDRels
