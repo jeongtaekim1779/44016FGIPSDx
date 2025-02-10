@@ -1,14 +1,14 @@
 <div style="display: flex; flex-direction: column; height: 100%; overflow: none;">
-    <div style="height: 40px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center; background: #0d6efd;">
-        <button kendoButton themeColor="primary" (click)="importTemplate()" [svgIcon]="uploadSVG" style="height: 30px; margin-left: 10px; font-size: 14px; border-color: white;" [disabled]="isImportTemplateButtonDisabled">
+    <div style="margin: 6px 0px; height: 28px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center;">
+        <button kendoButton class="arm-button" themeColor="primary" (click)="importTemplate()" [svgIcon]="uploadSVG" style="margin-left: 6px;" [disabled]="isImportTemplateButtonDisabled" [rounded]="'none'">
             IMPORT TEMPLATE...
         </button>
         <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
-        <button kendoButton themeColor="primary" (click)="reset()" [svgIcon]="arrowRotateCcwIconSVG" style="height: 30px; margin-left: 10px; font-size: 14px; border-color: white;">
+        <button kendoButton class="arm-button" themeColor="primary" (click)="reset()" [svgIcon]="arrowRotateCcwIconSVG" style="margin-left: 3px;" [rounded]="'none'">
             RESET
         </button>
     </div>
-    <div style="height: calc(100vh - 100px);">
+    <div style="height: calc(100vh - 82px);">
         <kendo-grid #grid="kendoGrid"
             [style.height.%]="100"
             [size]="'small'"

@@ -1,10 +1,5 @@
 ﻿using ARMCustomAPI.Data;
-using ARMCustomAPI.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ARMCustomAPI.Services
 {
@@ -26,6 +21,7 @@ namespace ARMCustomAPI.Services
             {
                 await DeleteAllCompletenessDetailsDataAsync();
                 await DeleteCompletenessSummaryDataAsync();
+                await DeleteAllCompletenessPropertyDataAsync();
                 await InsertDummyDataAsync();
                 await transaction.CommitAsync();
             }
@@ -48,6 +44,24 @@ namespace ARMCustomAPI.Services
         {
             return await _dbContext.FGIP_TAG_COMPLETENESS_DETAILS.ToListAsync();
         }
+
+        public async Task<List<FGIP_TAG_COMPLETENESS_DETAILS>> GetCompletenessDetailsByConfigAndDiscipline(string config, string discipline)
+        {
+            return await _dbContext.FGIP_TAG_COMPLETENESS_DETAILS
+                                   .Where(x => x.CONFIG == config && x.DISCIPLINE == discipline)
+                                   .OrderBy(x => x.NAME)
+                                   .ToListAsync();
+        }
+
+        public async Task<List<FGIP_TAG_COMPLETENESS_PROPERTY>> GetAllProperty()
+        {
+            return await _dbContext.FGIP_TAG_COMPLETENESS_PROPERTY.ToListAsync();
+        }
+
+        public async Task<List<FGIP_TAG_COMPLETENESS_PROPERTY>> GetMandatoryProperty()
+        {
+            return await _dbContext.FGIP_TAG_COMPLETENESS_PROPERTY.Where(x => x.IS_MANDATORY == "Y").ToListAsync();
+        }
         #endregion
 
         #region Private Methods
@@ -61,6 +75,11 @@ namespace ARMCustomAPI.Services
             await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_TAG_COMPLETENESS_DETAILS");
         }
 
+        public async Task DeleteAllCompletenessPropertyDataAsync()
+        {
+            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_TAG_COMPLETENESS_PROPERTY");
+        }
+
         public async Task DeleteCompletenessSummaryDataAsync()
         {
             DateTime now = DateTime.Now;
@@ -71,8 +90,135 @@ namespace ARMCustomAPI.Services
 
         public async Task InsertDummyDataAsync()
         {
+            // 1. Mandatory 속성 리스트
+            var allPropertyList = await _dbContext
+                .FGIP_TAG_COMPLETENESS_PROPERTY
+                .FromSqlRaw(@"
+                SELECT CLASS.OBJUID AS CLASS_UID
+                    , CLASS.OBJNAME AS CLASS_NAME
+                   	, PROPERTYOBJ.OBJUID AS PROPERTY_UID
+                	, PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME
+                   	, PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION
+                   	, CASE CIMANDATORY.STRVALUE WHEN 'True' Then 'Y' Else 'N' END AS IS_MANDATORY
+                   	FROM DATAOBJ AS CLASS
+                   	INNER JOIN SCHEMAREL AS CSOBJ
+                      		ON CSOBJ.UID2 = CLASS.OBJUID
+                      		AND CSOBJ.DEFUID = 'SPFColumnSetObjClass'
+                      		AND CSOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	INNER JOIN SCHEMAREL AS CSCIREL
+                      		ON CSOBJ.UID1 = CSCIREL.UID1
+                      		AND CSCIREL.DEFUID = 'SPFColumnSetColumnItem'
+                      		AND CSCIREL.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	LEFT OUTER JOIN SCHEMAOBJPR AS CIMANDATORY
+                      		ON CSCIREL.OBID = CIMANDATORY.OBJOBID
+                      		AND CIMANDATORY.PROPERTYDEFUID = 'SPFCellMandatoryInd'
+                      		AND CIMANDATORY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	INNER JOIN SCHEMAOBJ AS CIOBJ
+                      		ON CSCIREL.UID2 = CIOBJ.OBJUID
+                      		AND CIOBJ.OBJDEFUID = 'SPFColumnItem'
+                      		AND CIOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	INNER JOIN SCHEMAOBJPR AS PROPERTYNAME
+                      		ON CIOBJ.OBID = PROPERTYNAME.OBJOBID
+                      		AND PROPERTYNAME.PROPERTYDEFUID = 'SPFCIPropertyDefUID'
+                      		AND PROPERTYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	INNER JOIN SCHEMAOBJ AS PROPERTYOBJ
+                      		ON PROPERTYNAME.STRVALUE = PROPERTYOBJ.OBJUID
+                      		AND PROPERTYOBJ.OBJDEFUID = 'PropertyDef'
+                      		AND PROPERTYOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	INNER JOIN SCHEMAOBJPR AS PROPERTYDISPLAYNAME
+                      		ON PROPERTYOBJ.OBID = PROPERTYDISPLAYNAME.OBJOBID
+                      		AND PROPERTYDISPLAYNAME.PROPERTYDEFUID = 'DisplayName'
+                      		AND PROPERTYDISPLAYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	WHERE 1=1
+                      		AND CLASS.OBJDEFUID = 'FDWTagClassification'
+                      		AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                ").AsNoTracking().ToListAsync();
 
+            // 2. 태그 입력 클래스 속성 리스트
+            var tagClassPropertyAndValueList = await _dbContext
+                .FGIP_TAG_COMPLETENESS_DETAILS
+                .FromSqlRaw(@"
+                SELECT TAGOBJ.OBID AS OBID
+                    , TAGOBJ.OBJUID AS UID
+                    , TAGOBJ.OBJNAME AS NAME
+                    , TAGOBJ.CONFIG AS CONFIG
+                    , TAGDISCIPLINEOBJ.OBJNAME AS DISCIPLINE
+                	, CLASS.STRVALUE AS CLASS_NAME
+                	, TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID
+                	, CASE 
+                        WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME
+                        ELSE TAGPROPERTY.STRVALUE
+                    END AS PROPERTY_VALUE
+                	, PROPERTYUOM.OBJNAME AS PROPERTY_UOM
+                	FROM DATAOBJ AS TAGOBJ
+                		INNER JOIN DATAOBJPR AS CLASS
+                		    ON TAGOBJ.OBID = CLASS.OBJOBID
+                		    AND CLASS.PROPERTYDEFUID = 'ARMTagClassName'
+                		    AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAOBJPR AS TAGDISCIPLINE
+                		    ON TAGOBJ.OBID = TAGDISCIPLINE.OBJOBID
+                		    AND TAGDISCIPLINE.PROPERTYDEFUID = 'ARMSENADiscipline'
+                		    AND TAGDISCIPLINE.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN SCHEMAOBJ AS TAGDISCIPLINEOBJ
+                		    ON TAGDISCIPLINE.STRVALUE = TAGDISCIPLINEOBJ.OBJUID
+                		    AND TAGDISCIPLINEOBJ.OBJDEFUID = 'EnumEnum'
+                		    AND TAGDISCIPLINEOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY
+                		    ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID
+                		    AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM
+                			ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID
+                			AND PROPERTYUOM.OBJDEFUID ='UoMEnum'
+                			AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM
+                			ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID
+                			AND PROPERTYENUM.OBJDEFUID ='EnumEnum'
+                			AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                	WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
+                		AND TAGDISCIPLINEOBJ.OBJNAME IN ('Piping', 'Electrical', 'Instrument', 'Civil', 'Architecture', 'Machinery', 'Stationary', 'Fire Fighting')
+                        AND TAGPROPERTY.STRVALUE != ''
+                ").AsNoTracking().ToListAsync();
+            
+            if (tagClassPropertyAndValueList.Any())
+            {
+                // FGIP_TAG_COMPLETENESS_PROPERTY
+                _dbContext.FGIP_TAG_COMPLETENESS_PROPERTY.AddRange(allPropertyList);
 
+                // FGIP_TAG_COMPLETENESS_SUMMARY
+                DateTime now = DateTime.Now;
+                var mandatoryPropertySet = new HashSet<(string CLASS_NAME, string PROPERTY_UID)>(
+                    allPropertyList
+                        .Where(m => m.IS_MANDATORY == "Y")
+                        .Select(m => (m.CLASS_NAME, m.PROPERTY_UID))
+                );
+
+                var groupedCompletenessRawData = tagClassPropertyAndValueList
+                    .GroupBy(r => new { r.CONFIG, r.DISCIPLINE, r.CLASS_NAME })
+                    .Select(g => new FGIP_TAG_COMPLETENESS_SUMMARY
+                    {
+                        SUMMARY_DATE = now.ToString("yyyy-MM-dd"),
+                        CONFIG = g.Key.CONFIG,
+                        DISCIPLINE = g.Key.DISCIPLINE,
+                        CLASS_NAME = g.Key.CLASS_NAME,
+                        COMPLETENESS_COUNT = g.Count(x => mandatoryPropertySet.Contains((g.Key.CLASS_NAME, x.PROPERTY_UID))),
+                        TOTAL_COUNT = g.Count(x => x.PROPERTY_UID == "Name") * mandatoryPropertySet.Count(m => m.CLASS_NAME == g.Key.CLASS_NAME),
+                    })
+                    .ToList();
+
+                _dbContext.FGIP_TAG_COMPLETENESS_SUMMARY.AddRange(groupedCompletenessRawData);
+
+                var filteredList = tagClassPropertyAndValueList
+                    .Where(x => (mandatoryPropertySet.Contains((x.CLASS_NAME, x.PROPERTY_UID)) || x.PROPERTY_UID == "Name"))
+                    .ToList();
+
+                await _dbContext.FGIP_TAG_COMPLETENESS_DETAILS.AddRangeAsync(filteredList);
+
+                _dbContext.SaveChanges();
+            }
+            else
+            {
+                return;
+            }
         }
         #endregion
     }

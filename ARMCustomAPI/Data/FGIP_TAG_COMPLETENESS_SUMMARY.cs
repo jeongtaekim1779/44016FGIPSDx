@@ -11,9 +11,8 @@ namespace ARMCustomAPI.Data
         [Key] public string? SUMMARY_DATE { get; set; }
         [Key] public string? CONFIG { get; set; }
         [Key] public string? DISCIPLINE { get; set; }
-        [Key] public string? TAGCLASS { get; set; }
-        public int? COMPLETENESS_Y_COUNT { get; set; }
-        public int? COMPLETENESS_N_COUNT { get; set; }
+        [Key] public string? CLASS_NAME { get; set; }
+        public int? COMPLETENESS_COUNT { get; set; }
         public int? TOTAL_COUNT { get; set; }
     }
 }

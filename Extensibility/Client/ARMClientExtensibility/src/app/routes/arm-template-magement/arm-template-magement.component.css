@@ -1,13 +1,27 @@
-.payload {
-  color: blue;
-}
-
-.raw {
-  color: darkgreen;
-}
-
 .break-word {
   display: inline-block;
   white-space: normal;
   word-wrap: break-word;
+}
+
+/* treeview */
+.k-treeview-leaf {
+  padding: 1px !important;
+}
+
+.k-treeview-leaf.k-selected > .k-treeview-leaf-text > span {
+  color: white !important;
+}
+
+.k-svg-i-caret-alt-down, .k-svg-i-caret-alt-right {
+  width: 15px;
+}
+
+/* grid */
+th, td {
+  font-size: 12px;
+}
+
+tr.highlight {
+  background-color: #fde40d4a !important;
 }

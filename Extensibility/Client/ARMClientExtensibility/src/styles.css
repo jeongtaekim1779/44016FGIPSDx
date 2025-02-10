@@ -33,3 +33,13 @@ p-toastitem > div > div > span, p-toastitem > div > div > button {
   background-color: red;
   color: white;
 }
+
+/* button */
+.arm-button {
+  font-size: 12px;
+  height: 28px;
+}
+
+.k-button-text {
+  font-size: 12px;
+}
