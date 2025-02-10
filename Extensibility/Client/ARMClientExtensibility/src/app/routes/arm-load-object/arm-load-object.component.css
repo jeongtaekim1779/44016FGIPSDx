@@ -1,0 +1,13 @@
+.payload {
+  color: blue;
+}
+
+.raw {
+  color: darkgreen;
+}
+
+.break-word {
+  display: inline-block;
+  white-space: normal;
+  word-wrap: break-word;
+}
