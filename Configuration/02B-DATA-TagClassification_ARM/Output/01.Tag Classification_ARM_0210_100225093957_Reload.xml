@@ -1,0 +1,15 @@
+<Containers>
+  <Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <FDWTagClassification>
+      <IObject Name="TBD - Tag" UID="FTC_TBD_-_TAG_1" Description="Tag Classification that are not available from current CFIHOS Classification. New CFIHOS Number shall be added later." ContainerID="ARM.DATA" />
+      <IFDWTagClass />
+      <ISPFObjClass SPFClassificationOccurance="1" />
+      <IFDWTagClassification />
+      <ICFIHOSDetails CFIHOSNumber="ARM-90000001" />
+    </FDWTagClassification>
+    <Rel>
+      <IObject UID="FTC_TAG_1.FTC_TBD_-_TAG_1" />
+      <IRel DefUID="SPFClassMember" UID1="FTC_TAG_1" UID2="FTC_TBD_-_TAG_1" />
+    </Rel>
+  </Container>
+</Containers>

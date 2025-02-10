@@ -14,9 +14,10 @@ namespace ARMCustomAPI.Data
         public string? NAME { get; set; }
         public string? CONFIG { get; set; }
         public string? DISCIPLINE { get; set; }
-        public string? TAGCLASS { get; set; }
+        public string? CLASS_NAME { get; set; }
+        [Key]
         public string? PROPERTY_UID { get; set; }
         public string? PROPERTY_VALUE { get; set; }
-        public string? IS_MANDATORY { get; set; }
+        public string? PROPERTY_UOM { get; set; }
     }
 }

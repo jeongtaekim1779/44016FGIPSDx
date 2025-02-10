@@ -1,7 +1,4 @@
 .title-span {
-    /* font-size: 13px;
-    font-weight: bold;
-    color: #333333; */
     margin-bottom: 10px;
     display: inline-block;
     font-weight: 500;
@@ -12,9 +9,12 @@
 
 /* grid */
 .tag-grid {
-    /* margin-left: 20px; */
     overflow-y: hidden;
     max-height: 300px;
+}
+
+th, td {
+    font-size: 12px;
 }
 
 .tag-grid-header-nocolor {
@@ -62,4 +62,8 @@
 
 .k-dialog-content {
     padding: 0px !important;
+}
+
+.k-svg-i-check {
+    color: #39FF14;
 }

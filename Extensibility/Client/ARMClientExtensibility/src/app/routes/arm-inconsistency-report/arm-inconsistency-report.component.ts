@@ -7,7 +7,7 @@ import { ClientCommunicationService } from "../../services/client-communication.
 import { SettingsService } from "../../services/settings.service";
 import { Observable, firstValueFrom } from "rxjs";
 import { SeriesLabels } from "@progress/kendo-angular-charts";
-import { SVGIcon, fileExcelIcon, cancelIcon, pencilIcon, saveIcon} from "@progress/kendo-svg-icons";
+import { SVGIcon, fileExcelIcon, cancelIcon, pencilIcon, saveIcon, checkIcon} from "@progress/kendo-svg-icons";
 
 import { GridClipboardItem, GridComponent } from "@progress/kendo-angular-grid";
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
@@ -44,6 +44,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public editIcon: SVGIcon = pencilIcon;
   public saveIcon: SVGIcon = saveIcon;
   public cancelIcon: SVGIcon = cancelIcon;
+  public checkIcon: SVGIcon = checkIcon;
 
   public settingsInconsistencyReport: any;
 
@@ -143,13 +144,13 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public refreshConsistencyReportData() {
-    const userConfirmed = window.confirm('Would you like to proceed with updating the report data? It will take no more than 5 minutes.');
+    const userConfirmed = window.confirm('Updating the report data will take about a minute. Do you want to continue?');
 
     if (userConfirmed) {
       this.clientCommunicationService.showLoadingIndicator(true);
       this.refreshConsistencyData().subscribe({
         next: (response) => {
-          alert("The request has been successfully completed. Click OK to refresh current screen.");
+          alert("The request was completed successfully. Click OK to refresh the current screen.");
           this.clientCommunicationService.showLoadingIndicator(false);
           this.reset();
         },
@@ -163,13 +164,13 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public refreshCompletenessReportData() {
-    const userConfirmed = window.confirm('Would you like to proceed with updating the report data? It will take no more than 5 minutes.');
+    const userConfirmed = window.confirm('Updating the report data will take about a minute. Do you want to continue?');
 
     if (userConfirmed) {
       this.clientCommunicationService.showLoadingIndicator(true);
       this.refreshCompletenessData().subscribe({
         next: (response) => {
-          alert("The request has been successfully completed. Click OK to refresh current screen.");
+          alert("The request was completed successfully. Click OK to refresh the current screen.");
           this.clientCommunicationService.showLoadingIndicator(false);
           this.reset();
         },
@@ -399,7 +400,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public getCompletenessTagProperty(): Observable<any[]> {
-    const url = `${this.settingsService.settings.customApiUrl}/CompletenessProperty`;
+    const url = `${this.settingsService.settings.customApiUrl}/CompletenessProperty?mandatory=Y`;
     return this.httpClient.get<any[]>(url);
   }
 
@@ -496,13 +497,13 @@ export class ARMInconsistencyReportComponent implements OnInit {
         if (_completenessTagDetails.length > 0) {
           const _result: any[] = [];
           const uniqueClassList: string[] = [
-            ...new Set(_completenessTagDetails.map(item => item.CLASS))
+            ...new Set(_completenessTagDetails.map(item => item.CLASS_NAME))
           ];
 
           let uniqueMandatoryPropertyList: any[] = [];
           for (const tagClass of uniqueClassList) {
             for (const item of this.completenessMandatoryTagPropertyList) {
-              if (item.CLASS === tagClass) {
+              if (item.CLASS_NAME === tagClass) {
                 uniqueMandatoryPropertyList.push(item);
               }
             }
@@ -513,7 +514,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
             let entry = _result.find(e => e.NAME === item.NAME);
             if (!entry) {
-              entry = { NAME: item.NAME, DISCIPLINE: item.DISCIPLINE, CLASS: item.CLASS };
+              entry = { NAME: item.NAME, DISCIPLINE: item.DISCIPLINE, CLASS_NAME: item.CLASS_NAME };
               _result.push(entry);
             }
 
@@ -522,10 +523,10 @@ export class ARMInconsistencyReportComponent implements OnInit {
           }
 
           for (const entry of _result) {
-            const uniquePropsByClass = uniqueMandatoryPropertyList.filter(item => item.CLASS === entry.CLASS);
+            const uniquePropsByClass = uniqueMandatoryPropertyList.filter(item => item.CLASS_NAME === entry.CLASS_NAME);
 
             for (const prop of uniqueMandatoryPropertyList) {
-              entry[prop.PROPERTY_UID] = uniquePropsByClass.some(p => p.PROPERTY_UID === prop.PROPERTY_UID) ? entry[prop.PROPERTY_UID] || "" : "N/A";
+              entry[prop.PROPERTY_DISPLAYNAME] = uniquePropsByClass.some(p => p.PROPERTY_UID === prop.PROPERTY_UID) ? entry[prop.PROPERTY_UID] || "" : "N/A";
             }
           }
 
@@ -547,7 +548,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
                   _title = "Discipline";
                   _width = 150;
                   break;
-                case "CLASS":
+                case "CLASS_NAME":
                   _title = "CFIHOS Tag Classification";
                   _width = 200;
                   break;
@@ -676,6 +677,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public allData(): ExcelExportData {
+    this.clientCommunicationService.showLoadingIndicator(true);
     let dataToExport = [];
     if (this.selectedFeatureIdx == 0) {
       dataToExport = this.consistencyDetails;
@@ -686,7 +688,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
     const result: ExcelExportData = {
       data: process(dataToExport, {}).data
     };
-
+    this.clientCommunicationService.showLoadingIndicator(false);
     return result;
   }
 

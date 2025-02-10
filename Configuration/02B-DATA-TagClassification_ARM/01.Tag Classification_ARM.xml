@@ -5729,4 +5729,11 @@
 <IFDWTagClassification ARMTagDiscipline="e1Tag_Disciplines_Instrumentation"/>
 <ICFIHOSDetails CFIHOSNumber="CFIHOS-30000474"/></FDWTagClassification><Rel>
 <IObject UID="FTC_SELF_OPERATING_VALVE_1.FTC_TEMPERATURE_REGULATOR_1"/>
-<IRel DefUID="SPFClassMember" UID1="FTC_SELF_OPERATING_VALVE_1" UID2="FTC_TEMPERATURE_REGULATOR_1"/></Rel></Container>
+<IRel DefUID="SPFClassMember" UID1="FTC_SELF_OPERATING_VALVE_1" UID2="FTC_TEMPERATURE_REGULATOR_1"/></Rel><FDWTagClassification>
+<IObject Name="TBD - Tag" UID="FTC_TBD_-_TAG_1" Description="Tag Classification that are not available from current CFIHOS Classification. New CFIHOS Number shall be added later." ContainerID="ARM.DATA"/>
+<IFDWTagClass/>
+<ISPFObjClass SPFClassificationOccurance="1"/>
+<IFDWTagClassification/>
+<ICFIHOSDetails CFIHOSNumber="ARM-90000001"/></FDWTagClassification><Rel>
+<IObject UID="FTC_TAG_1.FTC_TBD_-_TAG_1"/>
+<IRel DefUID="SPFClassMember" UID1="FTC_TAG_1" UID2="FTC_TBD_-_TAG_1"/></Rel></Container>

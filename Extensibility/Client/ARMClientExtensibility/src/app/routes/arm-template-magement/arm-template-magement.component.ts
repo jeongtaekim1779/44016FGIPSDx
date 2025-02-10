@@ -1,19 +1,23 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ViewEncapsulation } from "@angular/core";
 import { MessageService } from "primeng/api";
 
 import { IContextInfo } from "../../interfaces/icontext-info";
 import { ClientCommunicationService } from "../../services/client-communication.service";
 import { SettingsService } from "../../services/settings.service";
 import { Observable, of } from "rxjs";
-import { SVGIcon, fileCsvIcon, downloadIcon } from "@progress/kendo-svg-icons";
+import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon } from "@progress/kendo-svg-icons";
 import { FileRestrictions } from "@progress/kendo-angular-upload";
 import * as XLSX from 'xlsx';
-
+import { TreeItem } from "@progress/kendo-angular-treeview";
+import { RowClassArgs } from "@progress/kendo-angular-grid";
+import * as ExcelJS from 'exceljs';
+import { saveAs } from 'file-saver';
 @Component({
   selector: "app-arm-template-magement",
   templateUrl: "arm-template-magement.component.html",
-  styleUrls: ["arm-template-magement.component.css"]
+  styleUrls: ["arm-template-magement.component.css"],
+  encapsulation: ViewEncapsulation.None
 })
 export class ARMTemplateManagementComponent implements OnInit {
   public contextInfo: string;
@@ -21,6 +25,12 @@ export class ARMTemplateManagementComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   /* added */
+  public fileCsvSVG: SVGIcon = fileCsvIcon;
+  public downloadSVG: SVGIcon = downloadIcon;
+  public excelSVG: SVGIcon = fileExcelIcon;
+
+  public classPropertyList: any[] = [];
+  public selectedClassPropertyList: any[] = [];
   public tagClassification: any[] = [];
   public tagClassificationLevel3List: string[] = [];
   public expandedKeys: any[] = [];
@@ -34,8 +44,7 @@ export class ARMTemplateManagementComponent implements OnInit {
   public allowedExtensions: string[] = [".xlsx", ".xls"];
   public uploadValidationMessage: string = "";
 
-  public fileCsvSVG: SVGIcon = fileCsvIcon;
-  public downloadSVG: SVGIcon = downloadIcon;
+  public propertyGridData: any[] = [];
 
   constructor(
     private clientCommunicationService: ClientCommunicationService,
@@ -47,8 +56,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // get the context information about the object selected in the web client
-    // Multiple items are supported.
     this.clientCommunicationService.getContextInformation().subscribe(
       (contextInfo: IContextInfo) => {
         this.contextInfoResponse = contextInfo;
@@ -79,12 +86,23 @@ export class ARMTemplateManagementComponent implements OnInit {
         this.clientCommunicationService.showLoadingIndicator(false);
       }
     );
+
+    this.getCompletenessTagProperty().subscribe(
+      (response) => {
+        this.classPropertyList = response;
+      },
+      (error) => {
+        console.error('Error:', error);
+        this.clientCommunicationService.showLoadingIndicator(false);
+      }
+    );
   }
 
   private GetClassificationTree(): Observable<any> {
     this.clientCommunicationService.showLoadingIndicator(true);
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/GetClassificationTree`;
-    const headers = { Classification: "FTC_Tag_Types", FilterInterfaces: ["IFDWTagClass"], PropertyComparisonForExpansionEdge: "IObject~UID~=~ENV.TAGCLASSIFICATIONSINCREATECONFIG_OR_ALL" };
+
+    const headers = { Classification: "FTC_TAG_1", FilterInterfaces: ["IFDWTagClass"], PropertyComparisonForExpansionEdge: "IObject~UID~=~ENV.TAGCLASSIFICATIONSINCREATECONFIG_OR_ALL" };
 
     return this.httpClient
     .post<any>(
@@ -101,15 +119,25 @@ export class ARMTemplateManagementComponent implements OnInit {
 
   public onButtonClick(): void {
     if (this.selectedKeys.length == 0) {
-      this.clientCommunicationService.showMessage("Please select a tag classification level 3 to export template.");
+      alert("Please select a tag classification level 3.");
     } else {
       if (this.tagClassificationLevel3List.includes(this.selectedKeys[0])) {
         console.log(this.tagClassificationLevel3List.toString());
-        this.clientCommunicationService.showMessage("SUCCESS: classifiation level 3");
+        this.downloadTemplate();
       } else {
-        this.clientCommunicationService.showMessage("Please select a tag classification level 3 to export template.");
+        alert("Please select a tag classification level 3.");
       }
     }
+  }
+
+  private downloadTemplate() {
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('My Sheet');
+
+    workbook.xlsx.writeBuffer().then((buffer: any) => {
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      saveAs(blob, `test.xlsx`);
+    });
   }
 
   public getInitialExpandedKeyByClassificationLevel2(classification: any): string[] {
@@ -142,6 +170,63 @@ export class ARMTemplateManagementComponent implements OnInit {
     });
 
     return uids;
+  }
+
+  public onSelectionChange(event: TreeItem): void {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    this.selectedClassPropertyList = [];
+    let _selectedClassPropertyList = [];
+
+    const expandedClassList: any[] = this.getExpandedItems(event.dataItem);
+    _selectedClassPropertyList = this.classPropertyList.filter(item =>
+      expandedClassList.some(expandedItem => expandedItem.UID === item.CLASS_UID)
+    );
+
+    for (const classProperty of _selectedClassPropertyList) {
+      classProperty["CLASS_LEVEL"] = expandedClassList.filter(item => item.UID === classProperty.CLASS_UID).map(item => item.Level).toString();
+    }
+
+    _selectedClassPropertyList.sort((a, b) => {
+      if (a.CLASS_LEVEL !== b.CLASS_LEVEL) {
+        return a.CLASS_LEVEL - b.CLASS_LEVEL;
+      }
+
+      if (b.CLASS_NAME !== a.CLASS_NAME) {
+        return b.CLASS_NAME.localeCompare(a.CLASS_NAME);
+      }
+
+      return b.PROPERTY_UID.localeCompare(a.PROPERTY_UID);
+    });
+
+    this.selectedClassPropertyList = _selectedClassPropertyList;
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  private getExpandedItems(item: any): any[] {
+    let result: any[] = [];
+
+    result.push({ UID: item.UID, Name: item.Name, Level: item.Level });
+
+    if (item.ClassificationExpansions) {
+      item.ClassificationExpansions.forEach(subItem => {
+        result = result.concat(this.getExpandedItems(subItem));
+      });
+    }
+
+    return result;
+  }
+
+  public rowCallback = (context: RowClassArgs) => {
+    if (context.dataItem.IS_MANDATORY === "Y") {
+      return { highlight: true };
+    } else {
+      return {};
+    }
+  };
+
+  public getCompletenessTagProperty(): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/CompletenessProperty`;
+    return this.httpClient.get<any[]>(url);
   }
 
   /* File dialog */
