@@ -1,0 +1,21 @@
+// Place your settings in this file to overwrite default and user settings.
+{
+  "files.trimTrailingWhitespace": true,
+  "files.associations": {
+    "*.stylelintrc": "json"
+  },
+  "search.exclude": {
+    "**/*.git": true,
+    "coverage": true,
+    "node_modules": true
+  },
+  "html.format.wrapAttributes": "force-aligned",
+  "prettier.printWidth": 150,
+  "typescriptHero.imports.stringQuoteStyle": "\"",
+  "typescriptHero.imports.multiLineTrailingComma": false,
+  "typescriptHero.imports.multiLineWrapThreshold": 150,
+  "typescriptHero.imports.organizeOnSave": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "typescript.tsdk": "node_modules\\typescript\\lib"
+}
