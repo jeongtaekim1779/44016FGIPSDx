@@ -1,0 +1,60 @@
+<Containers>
+  <Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="FDW.General_Data" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <SPFAdhocReport>
+      <IObject UID="AHR_Tags_by_4D_ARM_Warehouse_Manuals" Name="Tags by ARM Warehouse Manuals" Description="Visual Intelligence Report - ARM Warehouse Manuals" />
+      <ISPFSupportItem />
+      <ISPFAdhocReport SPFShowLatestValuesOnly="False" SPFIsIgnoreConfigReport="False" SPFDownloadFiles="False" SPFContextObjectRequired="False" SPFReportOutputTo="LISTVIEW" SPFIsTerminatedWorkflowsReport="False" SPFReportSelectedTemplate="" SPFDownloadFilePath="" SPFCompressFiles="False" SPFApplyTopDownReduction="False" RunInBackground="False" />
+      <ISPFWorkflowItem />
+      <ISPFSubscribableItem />
+      <ISPFOwnedObj />
+    </SPFAdhocReport>
+    <Rel>
+      <IObject UID="AHR_Tags_by_4D_ARM_Warehouse_Manuals.VD_VIR_FDWTagsAnd4DEquipments" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFAdhocReportViewDef" UID2="VD_VIR_ARMWarehouseManuals" />
+    </Rel>
+    <Rel>
+      <IObject UID="AHR_Tags_by_4D_ARM_Warehouse_Manuals.DAG_OPEN_TO_ALL" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFItemOwningGroup" UID2="DAG_OPEN_TO_ALL" OrderValue="1" />
+    </Rel>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_Warehouse_Manuals.FDWDrawingRepresentation.FDWGraphicOID" Name="Tags by ARM Warehouse Manuals.FDWDrawingRepresentation.FDWGraphicOID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="GOID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="FDWGraphicOID" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IFDWDrawingRepresentation" SPFRptDetDownloadFile="False" SPFRptDetEdge="FDWDrawingRepresentation" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="5" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_Warehouse_Manuals.Warehouse_Manuals.ARMWarehouseManualShippingStatus" Name="Tags by ARM Warehouse Manuals.Warehouse Manuals.ARMWarehouseManualShippingStatus" />
+      <ISPFReportDetail SPFRptDetDisplayAs="Warehouse Manuals Shipping Status" SPFRptDetSortOrder="1" SPFRptDetSortAscending="True" SPFRptDetName="ARMWarehouseManualShippingStatus" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IARMWarehouseManual" SPFRptDetDownloadFile="False" SPFRptDetEdge="Warehouse Manuals" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="4" SPFRptDetCriteria="greater than|0||or" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_Warehouse_Manuals.TagDocumentRev.UID" Name="Tags by ARM Warehouse Manuals.TagDocumentRev.UID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="DocRevID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="False" SPFRptDetOutput="False" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocumentRev" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="2" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_Warehouse_Manuals.TagDocMaster.UID" Name="Tags by ARM Warehouse Manuals.TagDocMaster.UID" />
+      <ISPFReportDetail SPFRptDetDisplayAs="DocID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="True" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocMaster" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="3" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <SPFReportDetail>
+      <IObject UID="REPD_Tags_by_ARM_Warehouse_Manuals.+IFDWTaggedItem.Name" Name="Tags by ARM Warehouse Manuals.+IFDWTaggedItem.Name" />
+      <ISPFReportDetail SPFRptDetDisplayAs="Name" SPFRptDetSortOrder="2" SPFRptDetSortAscending="True" SPFRptDetName="Name" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="+IFDWTaggedItem" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="1" SPFRptDetCriteria="" />
+    </SPFReportDetail>
+    <Rel>
+      <IObject UID="c3f3297e-6eb9-43a9-9554-175da0586463" Name="" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Warehouse_Manuals.Warehouse_Manuals.ARMWarehouseManualShippingStatus" />
+    </Rel>
+    <Rel>
+      <IObject UID="d0557fcd-984a-46c2-910d-c58fb1d0a5b9" Name="" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Warehouse_Manuals.+IFDWTaggedItem.Name" />
+    </Rel>
+    <Rel>
+      <IObject UID="d5e27e5d-38c8-43f0-95de-0517581bde72" Name="" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Warehouse_Manuals.FDWDrawingRepresentation.FDWGraphicOID" />
+    </Rel>
+    <Rel>
+      <IObject UID="40eaa4aa-f275-4c5e-8884-d7ae5d4627a4" Name="" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Warehouse_Manuals.TagDocMaster.UID" />
+    </Rel>
+    <Rel>
+      <IObject UID="256bc3c4-da61-4818-9ced-251cfd3b62f8" Name="" />
+      <IRel UID1="AHR_Tags_by_4D_ARM_Warehouse_Manuals" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_Warehouse_Manuals.TagDocumentRev.UID" />
+    </Rel>
+  </Container>
+</Containers>

@@ -1,0 +1,198 @@
+<Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="ARM.WC.ADMIN" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" >
+  <SPFFeatureSet>
+    <IObject UID="FS_FDWTags" Name="FDWTags" Description="FDW Tag Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="100" SPFFeatureSetImageURL="Tags" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Master Tag" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_FDWDocuments" Name="FDWDocuments" Description="FDW Document Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="101" SPFFeatureSetImageURL="Documents" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Master Document" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_ARMPowerBIDashboards" Name="ARMPowerBIDashboards" Description="Power BI Dashboards" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="102" SPFFeatureSetImageURL="dashboard" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="FGIP Dashboard" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_ARMProcessSimulation" Name="ARMProcessSimulation" Description="Process Simulation" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="103" SPFFeatureSetImageURL="swap" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Process Simulation" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_ARMSmartSiteSafetySolution" Name="ARMSmartSiteSafetySolution" Description="Smart Site Safety Solution" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="104" SPFFeatureSetImageURL="model" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Smart Site Safety Solution" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_ARMVIReportObjects" Name="ARMVIReportObjects" Description="VI Report Objects" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="105" SPFFeatureSetImageURL="graphic_chart" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="VI Report Objects" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SOPSChangeManagement" Name="SOPSChangeManagement" Description="Feature set for company or contractor user for their internal change management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="106" SPFFeatureSetImageURL="CHANGE_MANAGEMENT" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Change Management" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_DataExport" Name="DataExport" Description="Data Export" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="107" SPFFeatureSetImageURL="data-export" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Data Export" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_Data_Validator" Name="Data Validator" Description="Data Validator Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="108" SPFFeatureSetImageURL="Data_Validator" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Data Validator" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_LoaderOptions" Name="LoaderOptions" Description="Loader Options Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="109" SPFFeatureSetImageURL="Loader_Options" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Load Manager" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_PlantBreakdownStructure" Name="PlantBreakdownStructure" Description="Plant Breakdown Structure" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="110" SPFFeatureSetImageURL="Plant_Breakdown_Structure" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Plant Breakdown Structure" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAWorkflowManagement" Name="SDAWorkflowManagement" Description="Workflow management feature set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="111" SPFFeatureSetImageURL="workflow-management" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Workflow Management" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SCLBReviewPlans" Name="SCLBReviewPlans" Description="SCLB Review Plan Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="112" SPFFeatureSetImageURL="REVIEW_PLANS" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Review Distribution" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SPFBusinessAdministration" Name="SPFBusinessAdministration" Description="Business administration feature set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="113" SPFFeatureSetImageURL="Business_Administration" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Business Administration" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_System_Administration" Name="System Administration" Description="System Administration Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="114" SPFFeatureSetImageURL="SystemAdmin" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="System Administration" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAInternalProjComs" Name="SDAInternalProjComs" Description="Feature set for company or contractor user for their internal project communication management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="115" SPFFeatureSetImageURL="COMMUNICATION_BETWEEN" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Internal Communication" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAIncomingProjComs" Name="SDAIncomingProjComs" Description="Feature set for company user for their incoming project communication management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="116" SPFFeatureSetImageURL="COMMUNICATION_IN" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Incoming Communication" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAContractorIncomingProjComs" Name="SDAContractorIncomingProjComs" Description="Feature set for contractor user for their incoming project communication management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="117" SPFFeatureSetImageURL="COMMUNICATION_IN" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Incoming Communication" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAOutgoingProjComs" Name="SDAOutgoingProjComs" Description="Feature set for company user for their outgoing project communication management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="118" SPFFeatureSetImageURL="COMMUNICATION_OUT" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Outgoing Communication" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAContractorOutgoingProjComs" Name="SDAContractorOutgoingProjComs" Description="Feature set for contractor user for their outgoing project communication management" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="119" SPFFeatureSetImageURL="COMMUNICATION_OUT" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Outgoing Communication" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SCLBSubmittals" Name="SCLBSubmittals" Description="SCLBSubmittals Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="120" SPFFeatureSetImageURL="SUBMITTAL" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Submittals" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_Reports" Name="Reports" Description="Feature Set to group reports relevant to the user" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="121" SPFFeatureSetImageURL="files-o" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Reports" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDADataCapture" Name="SDADataCapture" Description="Data Capture Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="122" SPFFeatureSetImageURL="DataCapture" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="DataCapture" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_DataBooks" Name="DataBooks" Description="Data Books feature set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="123" SPFFeatureSetImageURL="DataBooks" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Data Books" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_Dashboards" Name="Dashboards" Description="Dashboards Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="124" SPFFeatureSetImageURL="graphic_dashboards" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Dashboards" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_LaserScans" Name="LaserScans" Description="Laser Scan Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="125" SPFFeatureSetImageURL="Laser Scans" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Laser Scans" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_SDAWorkPackages" Name="SDAWorkPackages" Description="SDAWorkPackages Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="126" SPFFeatureSetImageURL="WORK_PACKAGE" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Work Packages" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+  <SPFFeatureSet>
+    <IObject UID="FS_Data_Model_Administration" Name="Data Model Administration" Description="Data Model Administration Feature Set" />
+    <ISPFFeatureSet SPFFeatureSetSortOrder="127" SPFFeatureSetImageURL="DATA_MODEL_ADMINISTRATION" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Data Model Administration" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFFeatureSet>
+</Container>
