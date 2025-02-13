@@ -23,9 +23,24 @@
 <Rel>
 <IRel DefUID="SPFMethodCondition" UID1="MTH_ARMSDALoad_Tags" UID2="CND_IsCreateConfigLevel1Or2"/>
 <IObject UID="MTH_ARMSDALoad_Tags.CND_IsCreateConfigLevel1Or2"/></Rel>
+<SPFMethod>
+<IObject UID="MTH_ARMSDALoad_Tags_Ignore_Update" Name="ARMSDALoad_Tags_Ignore_Update" Description="ARM Load Tags Ignore Update" ContainerID="ARM.ADMIN"/>
+<ISPFMethod SPFAvailableinDesktop="True" SPFCascadeName="FSGroup31" SPFArgument1="SDALoaderClassificationClassDef" SPFArgument2="True" SPFArgument3="LDRC_ARMTagsIgnoreUpdate" SPFArgument4="ISDALoaderClass" SPFArgument5="ARM Tag Ignore Update Loader" SPFArgument6="SPFDesignFile~SPFFileComposition~PROMPT" SPFArgument8="HEX Loader Workflow" SPFArgument12="1" SPFArgument13="False" SPFArgument14="False"/>
+<ISPFGUIDisplay SPFGUIDisplayAs="ARM Tag Ignore Update Load"/>
+<ISPFAdminItem/>
+<ISPFSubscribableItem/></SPFMethod>
+<Rel>
+<IRel DefUID="SPFClientAPIMethods" UID1="C_CreateClassObjAndLoad" UID2="MTH_ARMSDALoad_Tags_Ignore_Update"/>
+<IObject UID="C_CreateClassObjAndLoad.MTH_ARMSDALoad_Tags_Ignore_Update"/></Rel>
+<Rel>
+<IRel DefUID="SPFMethodCondition" UID1="MTH_ARMSDALoad_Tags_Ignore_Update" UID2="CND_IsCreateConfigLevel1Or2"/>
+<IObject UID="MTH_ARMSDALoad_Tags_Ignore_Update.CND_IsCreateConfigLevel1Or2"/></Rel>
 <Rel>
 <IRel DefUID="SPFAccessGroupMethod" UID1="MAG_SDxAdministrator" UID2="MTH_ARMSDALoad_Documents"/>
 <IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Documents" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
 <IRel DefUID="SPFAccessGroupMethod" UID1="MAG_SDxAdministrator" UID2="MTH_ARMSDALoad_Tags"/>
-<IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Tags" ContainerID="ARM.ADMIN"/></Rel></Container>
+<IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Tags" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAccessGroupMethod" UID1="MAG_SDxAdministrator" UID2="MTH_ARMSDALoad_Tags_Ignore_Update"/>
+<IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Tags_Ignore_Update" ContainerID="ARM.ADMIN"/></Rel></Container>

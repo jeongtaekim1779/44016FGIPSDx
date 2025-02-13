@@ -7,12 +7,12 @@ import { ClientCommunicationService } from "../../services/client-communication.
 import { SettingsService } from "../../services/settings.service";
 import { Observable, of } from "rxjs";
 import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon } from "@progress/kendo-svg-icons";
-import { FileRestrictions } from "@progress/kendo-angular-upload";
 import * as XLSX from 'xlsx';
 import { TreeItem } from "@progress/kendo-angular-treeview";
 import { RowClassArgs } from "@progress/kendo-angular-grid";
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { DatePipe } from "@angular/common";
 @Component({
   selector: "app-arm-template-magement",
   templateUrl: "arm-template-magement.component.html",
@@ -39,7 +39,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   public children = (dataitem: any): Observable<any[]> => of(dataitem.ClassificationExpansions);
   public hasChildren = (dataitem: any): boolean => !!dataitem.ClassificationExpansions;
 
-  public dialogOpened = false;
   public files: Array<File>;
   public allowedExtensions: string[] = [".xlsx", ".xls"];
   public uploadValidationMessage: string = "";
@@ -117,28 +116,53 @@ export class ARMTemplateManagementComponent implements OnInit {
     );
   }
 
-  public onButtonClick(): void {
+  public onButtonClick(event: Event): void {
+    // Validation
     if (this.selectedKeys.length == 0) {
       alert("Please select a tag classification level 3.");
     } else {
       if (this.tagClassificationLevel3List.includes(this.selectedKeys[0])) {
         console.log(this.tagClassificationLevel3List.toString());
-        this.downloadTemplate();
       } else {
         alert("Please select a tag classification level 3.");
       }
     }
+
+    // Begin logic
+    console.log(event);
+
+    if (event.toString() === "Export mandatory properties only") {
+      this.downloadTemplateMandatoryProperty();
+    } else {
+      // this.downloadTemplateAllProperty();
+    }
   }
 
-  private downloadTemplate() {
+  private downloadTemplateMandatoryProperty() {
     const workbook = new ExcelJS.Workbook();
-    const worksheet = workbook.addWorksheet('My Sheet');
+    const worksheet = workbook.addWorksheet('Template');
 
     workbook.xlsx.writeBuffer().then((buffer: any) => {
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      saveAs(blob, `test.xlsx`);
+
+      const datePipe = new DatePipe('en-US');
+      const formattedDate = datePipe.transform(new Date(), 'yyyyMMdd-HHmmss');
+
+      const classificationObject = this.tagClassificationLevel3List.find(item => item["UID"] === this.selectedKeys);
+      const classificationName = classificationObject? classificationObject["Name"] : "N/A";
+      saveAs(blob, `Tag_Template_${classificationName}_${formattedDate}.xlsx`);
     });
   }
+
+  // private downloadTemplateAllProperty() {
+  //   const workbook = new ExcelJS.Workbook();
+  //   const worksheet = workbook.addWorksheet('Template');
+
+  //   workbook.xlsx.writeBuffer().then((buffer: any) => {
+  //     const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  //     saveAs(blob, `Tag_Template_${this.selectedKeys}.xlsx`);
+  //   });
+  // }
 
   public getInitialExpandedKeyByClassificationLevel2(classification: any): string[] {
     let uids: string[] = [];
@@ -230,23 +254,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   }
 
   /* File dialog */
-  public dialogClose(status: string): void {
-    if (status === "yes") {
-      if (this.isFileSelectionValid()) {
-        this.dialogOpened = false;
-        this.convertToCSV();
-      }
-    } else {
-      this.dialogOpened = false;
-    }
-  }
-
-  public dialogOpen(): void {
-    this.dialogOpened = true;
-    this.uploadValidationMessage = "";
-    this.files = null;
-  }
-
   public isFileSelectionValid(): boolean {
     this.uploadValidationMessage = "";
 

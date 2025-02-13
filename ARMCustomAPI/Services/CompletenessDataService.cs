@@ -60,7 +60,11 @@ namespace ARMCustomAPI.Services
 
         public async Task<List<FGIP_TAG_COMPLETENESS_PROPERTY>> GetMandatoryProperty()
         {
-            return await _dbContext.FGIP_TAG_COMPLETENESS_PROPERTY.Where(x => x.IS_MANDATORY == "Y").ToListAsync();
+            return await _dbContext.FGIP_TAG_COMPLETENESS_PROPERTY
+                .Where(x => x.IS_MANDATORY == "Y")
+                .OrderBy(x => x.CLASS_UID)
+                .ThenBy(x => x.PROPERTY_DISPLAYNAME)
+                .ToListAsync();
         }
         #endregion
 
@@ -94,44 +98,89 @@ namespace ARMCustomAPI.Services
             var allPropertyList = await _dbContext
                 .FGIP_TAG_COMPLETENESS_PROPERTY
                 .FromSqlRaw(@"
-                SELECT CLASS.OBJUID AS CLASS_UID
-                    , CLASS.OBJNAME AS CLASS_NAME
-                   	, PROPERTYOBJ.OBJUID AS PROPERTY_UID
-                	, PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME
-                   	, PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION
-                   	, CASE CIMANDATORY.STRVALUE WHEN 'True' Then 'Y' Else 'N' END AS IS_MANDATORY
-                   	FROM DATAOBJ AS CLASS
-                   	INNER JOIN SCHEMAREL AS CSOBJ
-                      		ON CSOBJ.UID2 = CLASS.OBJUID
-                      		AND CSOBJ.DEFUID = 'SPFColumnSetObjClass'
-                      		AND CSOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	INNER JOIN SCHEMAREL AS CSCIREL
-                      		ON CSOBJ.UID1 = CSCIREL.UID1
-                      		AND CSCIREL.DEFUID = 'SPFColumnSetColumnItem'
-                      		AND CSCIREL.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	LEFT OUTER JOIN SCHEMAOBJPR AS CIMANDATORY
-                      		ON CSCIREL.OBID = CIMANDATORY.OBJOBID
-                      		AND CIMANDATORY.PROPERTYDEFUID = 'SPFCellMandatoryInd'
-                      		AND CIMANDATORY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	INNER JOIN SCHEMAOBJ AS CIOBJ
-                      		ON CSCIREL.UID2 = CIOBJ.OBJUID
-                      		AND CIOBJ.OBJDEFUID = 'SPFColumnItem'
-                      		AND CIOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	INNER JOIN SCHEMAOBJPR AS PROPERTYNAME
-                      		ON CIOBJ.OBID = PROPERTYNAME.OBJOBID
-                      		AND PROPERTYNAME.PROPERTYDEFUID = 'SPFCIPropertyDefUID'
-                      		AND PROPERTYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	INNER JOIN SCHEMAOBJ AS PROPERTYOBJ
-                      		ON PROPERTYNAME.STRVALUE = PROPERTYOBJ.OBJUID
-                      		AND PROPERTYOBJ.OBJDEFUID = 'PropertyDef'
-                      		AND PROPERTYOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	INNER JOIN SCHEMAOBJPR AS PROPERTYDISPLAYNAME
-                      		ON PROPERTYOBJ.OBID = PROPERTYDISPLAYNAME.OBJOBID
-                      		AND PROPERTYDISPLAYNAME.PROPERTYDEFUID = 'DisplayName'
-                      		AND PROPERTYDISPLAYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	WHERE 1=1
-                      		AND CLASS.OBJDEFUID = 'FDWTagClassification'
-                      		AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                SELECT CLASS_UID, CLASS_NAME, PROPERTY_UID, PROPERTY_DISPLAYNAME, PROPERTY_DESCRIPTION, IS_MANDATORY
+                    FROM (
+                        SELECT 
+                            '' AS CLASS_UID,
+                            '' AS CLASS_NAME,
+                            PROPERTYOBJ.OBJUID AS PROPERTY_UID,
+                            PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME,
+                            PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION,
+                            'Y' AS IS_MANDATORY,
+                            CAST(DIORDER.STRVALUE AS INT) AS SORT_ORDER
+                        FROM SCHEMAREL AS SECTION
+                        INNER JOIN SCHEMAOBJPR AS DIMANDATORY
+                            ON SECTION.OBID = DIMANDATORY.OBJOBID
+                            AND DIMANDATORY.PROPERTYDEFUID = 'SPFMandatoryInd'
+                            AND DIMANDATORY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJPR AS DIORDER
+                            ON SECTION.OBID = DIORDER.OBJOBID
+                            AND DIORDER.PROPERTYDEFUID = 'OrderValue'
+                            AND DIORDER.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAREL AS DIPROPERTY
+                            ON SECTION.UID2 = DIPROPERTY.UID1
+                            AND DIPROPERTY.DEFUID = 'SPFDisplayItemPropertyDef'
+                            AND DIPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJ AS PROPERTYOBJ
+                            ON DIPROPERTY.UID2 = PROPERTYOBJ.OBJUID
+                            AND PROPERTYOBJ.OBJDEFUID = 'PropertyDef'
+                            AND PROPERTYOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJPR AS PROPERTYDISPLAYNAME
+                            ON PROPERTYOBJ.OBID = PROPERTYDISPLAYNAME.OBJOBID
+                            AND PROPERTYDISPLAYNAME.PROPERTYDEFUID = 'DisplayName'
+                            AND PROPERTYDISPLAYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        WHERE SECTION.UID1 = 'SCT_ARMFDWTagCommon_C-Section'
+                            AND SECTION.DEFUID = 'SPFSectionDisplayItem'
+                            AND SECTION.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                            AND DIMANDATORY.STRVALUE = 'True'
+                    
+                        UNION ALL 
+                    
+                        SELECT 
+                            CLASS.OBJUID AS CLASS_UID,
+                            CLASS.OBJNAME AS CLASS_NAME,
+                            PROPERTYOBJ.OBJUID AS PROPERTY_UID,
+                            PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME,
+                            PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION,
+                            CASE CIMANDATORY.STRVALUE WHEN 'True' THEN 'Y' ELSE 'N' END AS IS_MANDATORY,
+                            CAST(NULLIF('', '') AS INT) AS SORT_ORDER
+                        FROM DATAOBJ AS CLASS
+                        INNER JOIN SCHEMAREL AS CSOBJ
+                            ON CSOBJ.UID2 = CLASS.OBJUID
+                            AND CSOBJ.DEFUID = 'SPFColumnSetObjClass'
+                            AND CSOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAREL AS CSCIREL
+                            ON CSOBJ.UID1 = CSCIREL.UID1
+                            AND CSCIREL.DEFUID = 'SPFColumnSetColumnItem'
+                            AND CSCIREL.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        LEFT OUTER JOIN SCHEMAOBJPR AS CIMANDATORY
+                            ON CSCIREL.OBID = CIMANDATORY.OBJOBID
+                            AND CIMANDATORY.PROPERTYDEFUID = 'SPFCellMandatoryInd'
+                            AND CIMANDATORY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJ AS CIOBJ
+                            ON CSCIREL.UID2 = CIOBJ.OBJUID
+                            AND CIOBJ.OBJDEFUID = 'SPFColumnItem'
+                            AND CIOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJPR AS PROPERTYNAME
+                            ON CIOBJ.OBID = PROPERTYNAME.OBJOBID
+                            AND PROPERTYNAME.PROPERTYDEFUID = 'SPFCIPropertyDefUID'
+                            AND PROPERTYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJ AS PROPERTYOBJ
+                            ON PROPERTYNAME.STRVALUE = PROPERTYOBJ.OBJUID
+                            AND PROPERTYOBJ.OBJDEFUID = 'PropertyDef'
+                            AND PROPERTYOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAOBJPR AS PROPERTYDISPLAYNAME
+                            ON PROPERTYOBJ.OBID = PROPERTYDISPLAYNAME.OBJOBID
+                            AND PROPERTYDISPLAYNAME.PROPERTYDEFUID = 'DisplayName'
+                            AND PROPERTYDISPLAYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        WHERE CLASS.OBJDEFUID = 'FDWTagClassification'
+                            AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                    ) AS CombinedResults
+                    
+                    ORDER BY 
+                        CASE WHEN SORT_ORDER = 0 OR SORT_ORDER IS NULL THEN 1 ELSE 0 END, 
+                        SORT_ORDER, 
+                        PROPERTY_DISPLAYNAME
                 ").AsNoTracking().ToListAsync();
 
             // 2. 태그 입력 클래스 속성 리스트
@@ -176,7 +225,7 @@ namespace ARMCustomAPI.Services
                 			AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                 	WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
                 		AND TAGDISCIPLINEOBJ.OBJNAME IN ('Piping', 'Electrical', 'Instrument', 'Civil', 'Architecture', 'Machinery', 'Stationary', 'Fire Fighting')
-                        AND TAGPROPERTY.STRVALUE != ''
+                        AND TAGPROPERTY.STRVALUE != ''                    
                 ").AsNoTracking().ToListAsync();
             
             if (tagClassPropertyAndValueList.Any())
@@ -186,9 +235,15 @@ namespace ARMCustomAPI.Services
 
                 // FGIP_TAG_COMPLETENESS_SUMMARY
                 DateTime now = DateTime.Now;
-                var mandatoryPropertySet = new HashSet<(string CLASS_NAME, string PROPERTY_UID)>(
+                var mandatoryClassPropertySet = new HashSet<(string CLASS_NAME, string PROPERTY_UID)>(
                     allPropertyList
                         .Where(m => m.IS_MANDATORY == "Y")
+                        .Select(m => (m.CLASS_NAME, m.PROPERTY_UID))
+                );
+
+                var mandatoryCommonPropertySet = new HashSet<(string CLASS_NAME, string PROPERTY_UID)>(
+                    allPropertyList
+                        .Where(m => m.IS_MANDATORY == "Y" && m.CLASS_UID == "")
                         .Select(m => (m.CLASS_NAME, m.PROPERTY_UID))
                 );
 
@@ -200,15 +255,17 @@ namespace ARMCustomAPI.Services
                         CONFIG = g.Key.CONFIG,
                         DISCIPLINE = g.Key.DISCIPLINE,
                         CLASS_NAME = g.Key.CLASS_NAME,
-                        COMPLETENESS_COUNT = g.Count(x => mandatoryPropertySet.Contains((g.Key.CLASS_NAME, x.PROPERTY_UID))),
-                        TOTAL_COUNT = g.Count(x => x.PROPERTY_UID == "Name") * mandatoryPropertySet.Count(m => m.CLASS_NAME == g.Key.CLASS_NAME),
+                        COMPLETENESS_COUNT = g.Count(x => mandatoryClassPropertySet.Contains((g.Key.CLASS_NAME, x.PROPERTY_UID))) 
+                                        + g.Count(x => mandatoryCommonPropertySet.Contains(("", x.PROPERTY_UID))),
+                        TOTAL_COUNT = g.Count(x => x.PROPERTY_UID == "Name") 
+                                        * (mandatoryClassPropertySet.Count(m => m.CLASS_NAME == g.Key.CLASS_NAME) + mandatoryCommonPropertySet.Count()),
                     })
                     .ToList();
 
                 _dbContext.FGIP_TAG_COMPLETENESS_SUMMARY.AddRange(groupedCompletenessRawData);
 
                 var filteredList = tagClassPropertyAndValueList
-                    .Where(x => (mandatoryPropertySet.Contains((x.CLASS_NAME, x.PROPERTY_UID)) || x.PROPERTY_UID == "Name"))
+                    .Where(x => (mandatoryClassPropertySet.Contains((x.CLASS_NAME, x.PROPERTY_UID)) || mandatoryCommonPropertySet.Contains(("", x.PROPERTY_UID))))
                     .ToList();
 
                 await _dbContext.FGIP_TAG_COMPLETENESS_DETAILS.AddRangeAsync(filteredList);

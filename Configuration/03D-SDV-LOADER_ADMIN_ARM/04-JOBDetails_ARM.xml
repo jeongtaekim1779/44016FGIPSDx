@@ -5,11 +5,17 @@
 <SDVJobDetailsItem>
 <IObject UID="SDVJDI_ARM_TAGJDI" Name="ARM TAGJDI" ContainerID="ARM.ADMIN"/>
 <ISDVJobDetailsItem SDVJDImportDefinitionForCreate="ARM TAG Creation"/></SDVJobDetailsItem>
+<SDVJobDetailsItem>
+<IObject UID="SDVJDI_ARM_TAG_IGNORE_UPDATEJDI" Name="ARM TAG IGNORE UPDATEJDI" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetailsItem SDVJDImportDefinitionForCreate="ARM TAG Ignore update"/></SDVJobDetailsItem>
 <SDVJobDetails>
 <IObject UID="SDVJD_ARM_DOCUMENT" Name="ARM DOCUMENT" ContainerID="ARM.ADMIN"/>
 <ISDVJobDetails SDVJDTargetSystemName="HEX_TS" SDVJDTargetENSBehavior="e1VTLJobDetailsHonorENS"/></SDVJobDetails>
 <SDVJobDetails>
 <IObject UID="SDVJD_ARM_TAG" Name="ARM TAG" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetails SDVJDTargetSystemName="HEX_TS" SDVJDTargetENSBehavior="e1VTLJobDetailsHonorENS"/></SDVJobDetails>
+<SDVJobDetails>
+<IObject UID="SDVJD_ARM_TAG_IGNORE_UPDATE" Name="ARM TAG IGNORE UPDATE" ContainerID="ARM.ADMIN"/>
 <ISDVJobDetails SDVJDTargetSystemName="HEX_TS" SDVJDTargetENSBehavior="e1VTLJobDetailsHonorENS"/></SDVJobDetails>
 <Rel>
 <IRel DefUID="SDVJobDetailsToSDVJobDetailsItem" UID1="SDVJD_ARM_DOCUMENT" UID2="SDVJDI_ARM_DOCUMENTJDI"/>
@@ -18,14 +24,23 @@
 <IRel DefUID="SDVJobDetailsToSDVJobDetailsItem" UID1="SDVJD_ARM_TAG" UID2="SDVJDI_ARM_TAGJDI"/>
 <IObject UID="SDVJD_ARM_TAG.SDVJDI_ARM_TAGJDI" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
+<IRel DefUID="SDVJobDetailsToSDVJobDetailsItem" UID1="SDVJD_ARM_TAG_IGNORE_UPDATE" UID2="SDVJDI_ARM_TAG_IGNORE_UPDATEJDI"/>
+<IObject UID="SDVJD_ARM_TAG_IGNORE_UPDATE.SDVJDI_ARM_TAG_IGNORE_UPDATEJDI" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
 <IRel DefUID="SDVJobDetailsJobDefinition" UID1="SDVJD_ARM_DOCUMENT" UID2="5cd3ec1a-9725-41d8-8986-b3cd19b52589"/>
 <IObject UID="SDVJD_ARM_DOCUMENT.5cd3ec1a-9725-41d8-8986-b3cd19b52589" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
 <IRel DefUID="SDVJobDetailsJobDefinition" UID1="SDVJD_ARM_TAG" UID2="96c2136a-f004-4cdd-a12a-f1a3c8ef0f81"/>
 <IObject UID="SDVJD_ARM_TAG.96c2136a-f004-4cdd-a12a-f1a3c8ef0f81" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
+<IRel DefUID="SDVJobDetailsJobDefinition" UID1="SDVJD_ARM_TAG_IGNORE_UPDATE" UID2="e104d7db-3eeb-4cee-a857-b87ffb98dedb"/>
+<IObject UID="SDVJD_ARM_TAG_IGNORE_UPDATE.e104d7db-3eeb-4cee-a857-b87ffb98dedb" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
 <IRel DefUID="SPFObjClassToSDVJobDetails" UID1="LDRC_ARMDocuments" UID2="SDVJD_ARM_DOCUMENT"/>
 <IObject UID="LDRC_ARMDocuments.SDVJD_ARM_DOCUMENT" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
 <IRel DefUID="SPFObjClassToSDVJobDetails" UID1="LDRC_ARMTags" UID2="SDVJD_ARM_TAG"/>
-<IObject UID="LDRC_ARMTags.SDVJD_ARM_TAG" ContainerID="ARM.ADMIN"/></Rel></Container>
+<IObject UID="LDRC_ARMTags.SDVJD_ARM_TAG" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFObjClassToSDVJobDetails" UID1="LDRC_ARMTagsIgnoreUpdate" UID2="SDVJD_ARM_TAG_IGNORE_UPDATE"/>
+<IObject UID="LDRC_ARMTagsIgnoreUpdate.SDVJD_ARM_TAG_IGNORE_UPDATE" ContainerID="ARM.ADMIN"/></Rel></Container>
