@@ -7,4 +7,7 @@
 <IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Documents" ContainerID="ARM.ADMIN"/></Rel>
 <Rel>
 <IRel DefUID="SPFFeatureSetMethods" UID1="FS_LoaderOptions" UID2="MTH_ARMSDALoad_Tags" OrderValue="10"/>
-<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Tags" ContainerID="ARM.ADMIN"/></Rel></Container>
+<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Tags" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_LoaderOptions" UID2="MTH_ARMSDALoad_Tags_Ignore_Update" OrderValue="15"/>
+<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Tags_Ignore_Update" ContainerID="ARM.ADMIN"/></Rel></Container>

@@ -1,9 +1,10 @@
 <div style="display: flex; flex-direction: column; height: 100vh; overflow: none;">
     <div style="margin: 6px 0px 12px 0px; height: 28px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center;">
-        <button kendoButton themeColor="primary" class="arm-button" (click)="onButtonClick()" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
-            DOWNLOAD TEMPLATE
-        </button>
-        <button kendoButton themeColor="primary" class="arm-button" (click)="dialogOpen()" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
+        <kendo-dropdownbutton themeColor="primary" [size]="'small'" [data]="['Export mandatory properties only', 'Export all properties']"
+            class="arm-button" (itemClick)="onButtonClick($event)" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
+            EXPORT TEMPLATE
+        </kendo-dropdownbutton>
+        <button kendoButton themeColor="primary" class="arm-button" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
             CONVERT TO LOADING TEMPLATE
         </button>
     </div>
@@ -33,8 +34,12 @@
             </kendo-treeview>
         </div>
         <div style="flex: 1; overflow: auto; min-height: 0;" [hidden]="selectedKeys.length === 0">
-            <div style="margin-left: 9px; font-size: 18px; color: #626880; font-weight: 500; margin-bottom: 6px;">
-                Property List
+            <div style="margin-left: 9px; margin-right: 20px; margin-bottom: 6px; display: flex; justify-content: space-between;">
+                <div style="font-size: 18px; color: #626880; font-weight: 500;">Property List</div>
+                <div class="legend-container">
+                    <span class="color-box"></span>
+                    <span class="legend-text">: Required property</span>
+                </div>
             </div>
             <kendo-grid
             style="margin: 0px 10px;"
@@ -70,28 +75,3 @@
         </div>
     </div>
 </div>
-
-<kendo-dialog
-      title="Convert to csv loading template..."
-      *ngIf="dialogOpened"
-      (close)="dialogClose('cancel')"
-      [minWidth]="600"
-      [width]="800"
-    >
-      <p style="margin: 30px;">
-        <kendo-fileselect [(ngModel)]="files"> </kendo-fileselect>
-        <span style="font-size: 13px;">
-            Please upload a file and click OK button to convert it into a CSV format file that can be loaded directly into SDx.
-            <br>*Allowed exntensions are: {{ allowedExtensions.join(', ') }}<br>
-        </span>
-        <span style="font-size: 13px; color:red;">
-            {{ uploadValidationMessage.length > 0? "- " + uploadValidationMessage : ""}}
-        </span>
-      </p>
-      <kendo-dialog-actions>
-        <button kendoButton (click)="dialogClose('no')">No</button>
-        <button kendoButton (click)="dialogClose('yes')" themeColor="primary">
-          Yes
-        </button>
-      </kendo-dialog-actions>
-    </kendo-dialog>

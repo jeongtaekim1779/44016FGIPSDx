@@ -41,7 +41,7 @@ const routes: Routes = [
         loadChildren: () => import("./routes/arm-powerbi-embedded-report/arm-powerbi-embedded-report.module").then((m) => m.ARMPowerbiEmbeddedReportModule)
       },
       {
-        path: "arm-5d-dashboard.module",
+        path: "arm-5d-dashboard",
         loadChildren: () => import("./routes/arm-5d-dashboard/arm-5d-dashboard.module").then((m) => m.ARM5DDashboardModule)
       },
     ]

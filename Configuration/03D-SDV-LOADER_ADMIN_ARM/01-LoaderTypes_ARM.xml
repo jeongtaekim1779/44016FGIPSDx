@@ -14,4 +14,12 @@
 <ISDALoaderClassification/></SDALoaderClassification>
 <Rel>
 <IRel DefUID="SPFClassMember" UID1="LDRC_Loader_Types" UID2="LDRC_ARMTags"/>
-<IObject UID="LDRC_Loader_Types.LDRC_ARMTags"/></Rel></Container>
+<IObject UID="LDRC_Loader_Types.LDRC_ARMTags"/></Rel>
+<SDALoaderClassification>
+<IObject UID="LDRC_ARMTagsIgnoreUpdate" Name="ARMTagsIgnoreUpdate" Description="ARM Tags Ignore Update Loader" ContainerID="ARM.ADMIN"/>
+<ISDALoaderClass/>
+<ISPFObjClass/>
+<ISDALoaderClassification/></SDALoaderClassification>
+<Rel>
+<IRel DefUID="SPFClassMember" UID1="LDRC_Loader_Types" UID2="LDRC_ARMTagsIgnoreUpdate"/>
+<IObject UID="LDRC_Loader_Types.LDRC_ARMTagsIgnoreUpdate"/></Rel></Container>
