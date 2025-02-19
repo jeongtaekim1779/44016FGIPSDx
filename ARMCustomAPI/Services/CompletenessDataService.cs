@@ -1,4 +1,5 @@
 ﻿using ARMCustomAPI.Data;
+using ARMCustomAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace ARMCustomAPI.Services
@@ -51,6 +52,77 @@ namespace ARMCustomAPI.Services
                                    .Where(x => x.CONFIG == config && x.DISCIPLINE == discipline)
                                    .OrderBy(x => x.NAME)
                                    .ToListAsync();
+        }
+
+        public async Task<List<FGIP_TAG_COMPLETENESS_DETAILS>> GetDataByConfigAndClassAndPropertyDef(CompletenessDetailsRequest completenessDetailsRequest)
+        {
+            //var query = _dbContext.FGIP_TAG_COMPLETENESS_DETAILS
+            //                          .Where(x => x.CONFIG == completenessDetailsRequest.config);
+
+            //// classificationName 조건 추가 (배열이 비어있지 않을 때만)
+            //if (completenessDetailsRequest.classificationName != null && completenessDetailsRequest.classificationName.Any())
+            //{
+            //    query = query.Where(x => completenessDetailsRequest.classificationName.Contains(x.CLASS_NAME));
+            //}
+
+            //// propertyUID 조건 추가 (배열이 비어있지 않을 때만)
+            //if (completenessDetailsRequest.propertyUID != null && completenessDetailsRequest.propertyUID.Any())
+            //{
+            //    query = query.Where(x => completenessDetailsRequest.propertyUID.Contains(x.PROPERTY_UID));
+            //}
+
+            //return await query.OrderBy(x => x.NAME).ToListAsync();
+
+            string whereClause = $" AND TAGOBJ.CONFIG = {completenessDetailsRequest.config}";
+
+            // classificationName 조건 추가 (배열이 비어있지 않을 때만)
+            if (completenessDetailsRequest.classificationName != null && completenessDetailsRequest.classificationName.Any())
+            {
+                string classificationNames = string.Join("','", completenessDetailsRequest.classificationName.Select(x => x.Replace("'", "''")));
+                whereClause += $" AND CLASS.STRVALUE IN ('{classificationNames}')";
+            }
+
+            // propertyUID 조건 추가 (배열이 비어있지 않을 때만)
+            if (completenessDetailsRequest.propertyUID != null && completenessDetailsRequest.propertyUID.Any())
+            {
+                string propertyUIDs = string.Join("','", completenessDetailsRequest.propertyUID.Select(x => x.Replace("'", "''")));
+                whereClause += $" AND TAGPROPERTY.PROPERTYDEFUID IN ('{propertyUIDs}')";
+            }
+
+            return await _dbContext
+                           .FGIP_TAG_COMPLETENESS_DETAILS
+                           .FromSqlRaw(@"
+                SELECT TAGOBJ.OBID AS OBID
+                    , TAGOBJ.OBJUID AS UID
+                    , TAGOBJ.OBJNAME AS NAME
+                    , TAGOBJ.CONFIG AS CONFIG
+                   	, CLASS.STRVALUE AS CLASS_NAME
+                   	, TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID
+                   	, CASE 
+                        WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME
+                        ELSE TAGPROPERTY.STRVALUE
+                    END AS PROPERTY_VALUE
+                   	, PROPERTYUOM.OBJNAME AS PROPERTY_UOM
+                   	FROM DATAOBJ AS TAGOBJ
+                      		INNER JOIN DATAOBJPR AS CLASS
+                      		    ON TAGOBJ.OBID = CLASS.OBJOBID
+                      		    AND CLASS.PROPERTYDEFUID = 'ARMTagClassName'
+                      		    AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                      		LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY
+                      		    ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID
+                      		    AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                      		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM
+                         			ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID
+                         			AND PROPERTYUOM.OBJDEFUID ='UoMEnum'
+                         			AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                      		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM
+                         			ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID
+                         			AND PROPERTYENUM.OBJDEFUID ='EnumEnum'
+                         			AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                   	WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
+                      AND TAGPROPERTY.STRVALUE != ''  
+                	  AND TAGOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'             
+                " + whereClause).AsNoTracking().OrderBy(x => x.NAME).ToListAsync();
         }
 
         public async Task<List<FGIP_TAG_COMPLETENESS_PROPERTY>> GetAllProperty()
