@@ -9,12 +9,13 @@ import { ButtonsModule } from "@progress/kendo-angular-buttons";
 import { FormsModule } from "@angular/forms";
 import { DialogsModule } from "@progress/kendo-angular-dialog";
 import { GridModule, ExcelModule } from "@progress/kendo-angular-grid";
+import { SVGIconModule } from '@progress/kendo-angular-icons';
 /**
  * Import the modules that are used for the AreaExampleComponent
  *
  */
 @NgModule({
-  imports: [ARMTemplateManagementRoutingModule, CommonModule, TreeViewModule, ButtonsModule, FormsModule, DialogsModule, GridModule, ExcelModule],
+  imports: [ARMTemplateManagementRoutingModule, CommonModule, TreeViewModule, ButtonsModule, FormsModule, DialogsModule, GridModule, ExcelModule, SVGIconModule],
   declarations: [ARMTemplateManagementComponent]
 })
 export class ARMTemplateManagementModule {}

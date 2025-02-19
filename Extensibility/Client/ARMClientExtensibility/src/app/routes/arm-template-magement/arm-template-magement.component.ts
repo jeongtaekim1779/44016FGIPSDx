@@ -5,14 +5,14 @@ import { MessageService } from "primeng/api";
 import { IContextInfo } from "../../interfaces/icontext-info";
 import { ClientCommunicationService } from "../../services/client-communication.service";
 import { SettingsService } from "../../services/settings.service";
-import { Observable, of } from "rxjs";
-import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon } from "@progress/kendo-svg-icons";
-import * as XLSX from 'xlsx';
+import { Observable, firstValueFrom, of } from "rxjs";
+import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon, checkCircleIcon } from "@progress/kendo-svg-icons";
 import { TreeItem } from "@progress/kendo-angular-treeview";
 import { RowClassArgs } from "@progress/kendo-angular-grid";
-import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { DatePipe } from "@angular/common";
+import * as ExcelJS from 'exceljs';
+
 @Component({
   selector: "app-arm-template-magement",
   templateUrl: "arm-template-magement.component.html",
@@ -21,18 +21,19 @@ import { DatePipe } from "@angular/common";
 })
 export class ARMTemplateManagementComponent implements OnInit {
   public contextInfo: string;
-
   private contextInfoResponse: IContextInfo;
 
   /* added */
   public fileCsvSVG: SVGIcon = fileCsvIcon;
   public downloadSVG: SVGIcon = downloadIcon;
   public excelSVG: SVGIcon = fileExcelIcon;
+  public checkCircleSVG: SVGIcon = checkCircleIcon;
 
+  public createConfigUID: any = "";
   public classPropertyList: any[] = [];
   public selectedClassPropertyList: any[] = [];
   public tagClassification: any[] = [];
-  public tagClassificationLevel3List: string[] = [];
+  public tagClassificationLevel3List: any[] = [];
   public expandedKeys: any[] = [];
   public checkedKeys: any[] = [];
   public selectedKeys: any[] = [];
@@ -68,6 +69,20 @@ export class ARMTemplateManagementComponent implements OnInit {
           detail: error,
           sticky: true
         });
+      }
+    );
+
+    this.getConfigs().subscribe(
+      (response) => {
+        const configList = response["value"];
+        const createScopeSelected: any = configList.find(x => x.CreateSelected == true);
+        if (createScopeSelected) {
+          this.createConfigUID =  createScopeSelected.ConfigUID;
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+        this.clientCommunicationService.showLoadingIndicator(false);
       }
     );
 
@@ -116,53 +131,208 @@ export class ARMTemplateManagementComponent implements OnInit {
     );
   }
 
-  public onButtonClick(event: Event): void {
+  public onExportTemplateButtonClick(event: Event): void {
+    const selectedButtonText: string = event.toString();
+
     // Validation
     if (this.selectedKeys.length == 0) {
       alert("Please select a tag classification level 3.");
+      return;
     } else {
-      if (this.tagClassificationLevel3List.includes(this.selectedKeys[0])) {
-        console.log(this.tagClassificationLevel3List.toString());
-      } else {
+      if (!this.tagClassificationLevel3List.map(x => x["UID"]).includes(this.selectedKeys[0])) {
         alert("Please select a tag classification level 3.");
+        return;
       }
     }
 
-    // Begin logic
-    console.log(event);
+    const includeTagData = window.confirm("Do you want to extract the template including the loaded tags and attributes?");
 
-    if (event.toString() === "Export mandatory properties only") {
-      this.downloadTemplateMandatoryProperty();
-    } else {
-      // this.downloadTemplateAllProperty();
-    }
+    this.createAndExportTemplate(selectedButtonText === "Export mandatory properties only", includeTagData)
   }
 
-  private downloadTemplateMandatoryProperty() {
-    const workbook = new ExcelJS.Workbook();
-    const worksheet = workbook.addWorksheet('Template');
+  private async createAndExportTemplate(mandatoryOnly: boolean, includeTagData: boolean) {
+    let _workbook: ExcelJS.Workbook;
 
-    workbook.xlsx.writeBuffer().then((buffer: any) => {
-      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    // create workbook
+    _workbook = await this.createWorkbook(mandatoryOnly, includeTagData);
 
-      const datePipe = new DatePipe('en-US');
-      const formattedDate = datePipe.transform(new Date(), 'yyyyMMdd-HHmmss');
+    // Set File Name
+    const datePipe = new DatePipe('en-US');
+    const formattedDate = datePipe.transform(new Date(), 'yyyyMMdd-HHmmss');
+    const classificationName = this.getClassNameByUID(this.selectedKeys[0]);
+    const fileName = `Tag_Template_${classificationName}_${formattedDate}.xlsx`;
 
-      const classificationObject = this.tagClassificationLevel3List.find(item => item["UID"] === this.selectedKeys);
-      const classificationName = classificationObject? classificationObject["Name"] : "N/A";
-      saveAs(blob, `Tag_Template_${classificationName}_${formattedDate}.xlsx`);
+    this.exportTemplate(_workbook, fileName);
+  }
+
+  private getUniquePropertyListForClassLevel3(mandatoryOnly: boolean): any[] {
+    return this.selectedClassPropertyList
+      .map(item => ({
+        PROPERTY_UID: item.PROPERTY_UID,
+        PROPERTY_DISPLAYNAME: item.PROPERTY_DISPLAYNAME,
+        IS_MANDATORY: item.IS_MANDATORY
+      }))
+      .filter((value, index, self) => {
+        const isMandatoryMatch = mandatoryOnly ? value.IS_MANDATORY === "Y" : true;
+
+        return index === self.findIndex(t => (
+          t.PROPERTY_UID === value.PROPERTY_UID &&
+          t.PROPERTY_DISPLAYNAME === value.PROPERTY_DISPLAYNAME &&
+          t.IS_MANDATORY === value.IS_MANDATORY
+        )) && isMandatoryMatch;
     });
   }
 
-  // private downloadTemplateAllProperty() {
-  //   const workbook = new ExcelJS.Workbook();
-  //   const worksheet = workbook.addWorksheet('Template');
+  private async createWorkbook(mandatoryOnly: boolean, includeTagData: boolean): Promise<ExcelJS.Workbook> {
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Sheet');
 
-  //   workbook.xlsx.writeBuffer().then((buffer: any) => {
-  //     const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-  //     saveAs(blob, `Tag_Template_${this.selectedKeys}.xlsx`);
-  //   });
-  // }
+    // uniquePropertyList
+    const currentClassLevel3Name = this.getClassNameByUID(this.selectedKeys[0]);
+    const uniquePropertyList: any[] = this.getUniquePropertyListForClassLevel3(mandatoryOnly);
+    console.log(uniquePropertyList);
+
+    // 1. 클래스 참조 필드 지정
+    let classRefData: any[] = [];
+    const uniqueSubClassNameList = [...new Set(this.selectedClassPropertyList.map(item => item.CLASS_NAME))].sort();
+
+    for (const classProperty of uniqueSubClassNameList) {
+      let newRow: any = {};
+      newRow["parentClass"] = currentClassLevel3Name;
+      newRow["class"] = classProperty;
+      for (const propertyObj of uniquePropertyList) {
+        const find = this.selectedClassPropertyList.find(
+          x => x.CLASS_NAME === newRow["class"] && x.PROPERTY_DISPLAYNAME === propertyObj.PROPERTY_DISPLAYNAME && x.IS_MANDATORY === "Y");
+        newRow[propertyObj.PROPERTY_DISPLAYNAME] = find? "R" : "";
+      }
+      classRefData.push(newRow);
+    }
+
+    classRefData.forEach((item) => {
+      const rowData = [
+        item.parentClass,
+        item.class,
+        ...uniquePropertyList.map(propertyObj => item[propertyObj.PROPERTY_DISPLAYNAME] || "")
+      ];
+
+      const row = worksheet.addRow(rowData);
+      row.eachCell((cell) => {
+        cell.alignment = { vertical: 'middle', horizontal: 'center' };
+        cell.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: { argb: 'FFFFE0' }
+        };
+        cell.border = {
+          top: { style: 'thin' },
+          left: { style: 'thin' },
+          bottom: { style: 'thin' },
+          right: { style: 'thin' }
+        };
+      });
+    });
+
+    worksheet.mergeCells(`A1:A${classRefData.length}`);
+
+    // 컬럼 너비 지정
+    const columns: string[]= ["Tag Number", "Type", ...uniquePropertyList.map(x => x.PROPERTY_DISPLAYNAME)];
+    for (let i = 1; i <= uniquePropertyList.length + 2; i++) {
+      worksheet.getColumn(i).width = 25;
+    }
+
+    // 열 설정 및 헤더 스타일 지정
+    const columnRow = worksheet.addRow(columns);
+    columnRow.eachCell((cell) => {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'D3D3D3' }
+      };
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+    });
+
+    // 3. 태그 데이터
+    if (includeTagData) {
+      try {
+        let tagData: any[] = [];
+        const dataResult = await firstValueFrom(this.getCompletenessTagDetails(uniqueSubClassNameList, ["Name", ...uniquePropertyList.map(x => x.PROPERTY_UID)]));
+
+        const uniqueTagData = Array.from(
+          new Map(dataResult.map(item => [`${item.NAME}-${item.CLASS_NAME}`, item])).values()
+        ).map(item => ({
+          NAME: item.NAME,
+          CLASS_NAME: item.CLASS_NAME
+        }));
+
+        const sortedDataResult = uniqueTagData.sort((a, b) => a.NAME.localeCompare(b.NAME));
+
+        for (const tag of sortedDataResult) {
+          let newRow: any = {};
+          newRow["Tag Number"] = tag["NAME"];
+          newRow["Type"] = tag["CLASS_NAME"];
+          for (const propertyObj of uniquePropertyList) {
+            const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObj.PROPERTY_UID);
+            const value = find? find.PROPERTY_UOM? `${find.PROPERTY_VALUE} ${find.PROPERTY_UOM}` : `${find.PROPERTY_VALUE}` : "";
+            newRow[propertyObj.PROPERTY_DISPLAYNAME] = value;
+          }
+          tagData.push(newRow);
+        }
+        console.log(tagData);
+
+        tagData.forEach((item) => {
+          const dataRow = [
+            item["Tag Number"],
+            item["Type"],
+            ...uniquePropertyList.map(propertyObj => item[propertyObj.PROPERTY_DISPLAYNAME] || "")
+          ];
+
+          const row = worksheet.addRow(dataRow);
+          row.eachCell((cell) => {
+            cell.alignment = { vertical: 'middle' };
+            cell.border = {
+              top: { style: 'thin' },
+              left: { style: 'thin' },
+              bottom: { style: 'thin' },
+              right: { style: 'thin' }
+            };
+          });
+        });
+
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    return workbook;
+  }
+
+  private exportTemplate(workbook: ExcelJS.Workbook, fileName: string) {
+    const _workbook = workbook;
+
+    // 파일로 다운로드
+    _workbook.xlsx.writeBuffer().then(buffer => {
+      const blob = new Blob([buffer], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      link.click();
+    });
+
+    // workbook.xlsx.writeBuffer().then((buffer: any) => {
+    //   const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    //   saveAs(blob, `Tag_Template_${this.selectedKeys}.xlsx`);
+    // });
+  }
+
+  private getClassNameByUID(classUid: string): string {
+    return this.tagClassificationLevel3List.find(item => item.UID === classUid)?.Name ?? "N/A";
+  }
 
   public getInitialExpandedKeyByClassificationLevel2(classification: any): string[] {
     let uids: string[] = [];
@@ -180,12 +350,12 @@ export class ARMTemplateManagementComponent implements OnInit {
     return uids;
   }
 
-  public getTagClassificationLevel3List(classification: any): string[] {
+  public getTagClassificationLevel3List(classification: any): any[] {
     let uids: string[] = [];
 
     classification.forEach(item => {
       if (item.Level === 3) {
-        uids.push(item.UID);
+        uids.push(item);
       }
 
       if (item.ClassificationExpansions) {
@@ -196,8 +366,9 @@ export class ARMTemplateManagementComponent implements OnInit {
     return uids;
   }
 
-  public onSelectionChange(event: TreeItem): void {
+  public onSelectionChange(event: TreeItem) {
     this.clientCommunicationService.showLoadingIndicator(true);
+
     this.selectedClassPropertyList = [];
     let _selectedClassPropertyList = [];
 
@@ -253,6 +424,22 @@ export class ARMTemplateManagementComponent implements OnInit {
     return this.httpClient.get<any[]>(url);
   }
 
+  public getCompletenessTagDetails(classList: string[], propertyUIDList: string[]): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/CompletenessDetails`;
+    const body = {
+      "config": this.createConfigUID,
+      "classificationName": classList,
+      "propertyUID": propertyUIDList
+    }
+
+    return this.httpClient.post<any[]>(url, body);
+  }
+
+  public getConfigs(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
+    return this.httpClient.get(url);
+  }
+
   /* File dialog */
   public isFileSelectionValid(): boolean {
     this.uploadValidationMessage = "";
@@ -284,31 +471,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   }
 
   public convertToCSV() {
-    const file = this.files[0];
-    const reader = new FileReader();
 
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      const data = new Uint8Array(e.target.result as ArrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array' });
-
-      const firstSheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[firstSheetName];
-
-      const csvString = XLSX.utils.sheet_to_csv(worksheet);
-
-      const csvBlob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvString], { type: 'text/csv; charset=utf-8' });
-
-      const url = window.URL.createObjectURL(csvBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      const formattedDate = new Date().toISOString().split('T')[0].replace(/-/g, '');
-      // TODO:
-      const classificationName = "todo";
-      a.download = `tag_template_${classificationName}_${formattedDate}.csv`;
-      a.click();
-      window.URL.revokeObjectURL(url);
-    };
-
-    reader.readAsArrayBuffer(file);
   }
 }

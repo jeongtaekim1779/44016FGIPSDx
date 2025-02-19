@@ -1,7 +1,7 @@
 <div style="display: flex; flex-direction: column; height: 100vh; overflow: none;">
     <div style="margin: 6px 0px 12px 0px; height: 28px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center;">
         <kendo-dropdownbutton themeColor="primary" [size]="'small'" [data]="['Export mandatory properties only', 'Export all properties']"
-            class="arm-button" (itemClick)="onButtonClick($event)" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
+            class="arm-button" (itemClick)="onExportTemplateButtonClick($event)" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
             EXPORT TEMPLATE
         </kendo-dropdownbutton>
         <button kendoButton themeColor="primary" class="arm-button" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
@@ -11,7 +11,7 @@
     <div style="height: calc(100vh - 46px); display: flex; margin-left: 10px;">
         <div style="flex: 1; overflow: auto; min-height: 0;">
             <div style="margin-left: 9px; font-size: 18px; color: #626880; font-weight: 500; margin-bottom: 6px;" [hidden]="tagClassification.length === 0">
-                Tag Classification Level 3
+                Tag Classification Level 3 List
             </div>
             <kendo-treeview
             [nodes]="tagClassification"
@@ -69,6 +69,11 @@
             </kendo-grid-column>
             <kendo-grid-column field="IS_MANDATORY" title="Mandatory"
                 [width] = "70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div style="text-align: center; color: #2196F3;">
+                        <kendo-svg-icon *ngIf="dataItem.IS_MANDATORY === 'Y'" [icon]="checkCircleSVG"></kendo-svg-icon>
+                    </div>
+                </ng-template>
             </kendo-grid-column>
             <kendo-grid-excel fileName="PropertyDataDetail.xlsx"></kendo-grid-excel>
         </kendo-grid>
