@@ -4,7 +4,8 @@
   "customApiUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVAPI",
   "_comment1": "****** objects settings for Inconsistency Report ******",
   "inconsistencyReport": {
-    "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"]
+    "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"],
+    "ignoreSPIDDisciplineList": [ "Electrical", "Civil", "Architecture" ]
   },
   "discipline5DObject": {
     "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]

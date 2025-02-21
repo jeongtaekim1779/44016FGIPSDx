@@ -1,4 +1,0 @@
-Object:  
-Object Type: IObject
-Exception: <LoadResult><ObjectXml><IObject OBID="6YLI000A" UID="FTC_TBD_-_TAG_1" UniqueKey="FTC_TBD_-_Tag_1" Name="TBD - Tag" Msg="The Facility tag classification already exists" /></ObjectXml><ObjectException><Exception xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" num="1567" msg="An Error occurred whilst committing the object, OBID 6YLI000A UID FTC_TBD_-_TAG_1 UniqueKey FTC_TBD_-_Tag_1 Name TBD - Tag Msg The Facility tag classification already exists " site=""><Parameters><Parameter v="OBID 6YLI000A UID FTC_TBD_-_TAG_1 UniqueKey FTC_TBD_-_Tag_1 Name TBD - Tag Msg The Facility tag classification already exists " /></Parameters><StackTrace /></Exception></ObjectException></LoadResult>
-

@@ -36,7 +36,7 @@
                 </button>
             </ng-template>
             <kendo-grid-column field="projectDescription" title="Project"
-                [width] = "200"
+                [width] = "160"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-project-cell'">
             </kendo-grid-column>
@@ -88,7 +88,7 @@
                 </button>
             </ng-template>
             <kendo-grid-column field="projectDescription" title="Project"
-                [width] = "200"
+                [width] = "160"
                 [headerClass]= "'tag-grid-header'"
                 [class]="'grid-project-cell'">
             </kendo-grid-column>
@@ -221,59 +221,23 @@
               Export to Excel
             </button>
         </ng-template>
-        <kendo-grid-column field="NAME" title="Item Tag"
-            [width] = "250"
-            [headerClass]= "'tag-grid-header-nocolor'"
-            [class]="'grid-project-cell'">
-        </kendo-grid-column>
-        <kendo-grid-column field="DISCIPLINE" title="Discipline"
-            [width] = "150"
-            [headerClass]= "'tag-grid-header-nocolor'"
-            [class]="'grid-cell'">
-        </kendo-grid-column>
-        <kendo-grid-column field="SPID_YN" title="SPPID"
-            [width] = "100"
-            [headerClass]= "'tag-grid-header'"
-            [class]="'grid-cell'">
+        <kendo-grid-column
+        *ngFor="let column of consistencyColumns"
+            [field]="column.field"
+            [title]="column.title"
+            [width]= column.width
+            [format]="column.format"
+            [headerClass]="column.headerClass"
+            [editable]="column.editable"
+            [editor]="'text'"
+            [class]="column.class">
             <ng-template kendoGridCellTemplate let-dataItem>
-                <div [style.background-color]="dataItem['SPID_YN'] === 'N'? '#e74c3ca3' : ''">
-                  {{ dataItem['SPID_YN'] }}
+                <div [ngStyle]="{
+                    'background-color': (['SPID_YN', 'S3D_YN', 'EXT_YN'].includes(column.field) && dataItem[column.field] === 'N')? '#e74c3ca3' : ''
+                }">
+                  {{ dataItem[column.field] || '&nbsp;' }}
                 </div>
             </ng-template>
-        </kendo-grid-column>
-        <kendo-grid-column field="S3D_YN" title="SP3D"
-            [width] = "100"
-            [headerClass]= "'tag-grid-header'"
-            [class]="'grid-cell'">
-            <ng-template kendoGridCellTemplate let-dataItem>
-                <div [style.background-color]="dataItem['S3D_YN'] === 'N'? '#e74c3ca3' : ''">
-                  {{ dataItem['S3D_YN'] }}
-                </div>
-            </ng-template>
-        </kendo-grid-column>
-        <kendo-grid-column field="EXT_YN" title="EXT_YN"
-            [width] = "100"
-            [headerClass]= "'tag-grid-header'"
-            [class]="'grid-cell'">
-            <ng-template kendoGridCellTemplate let-dataItem>
-                <div [style.background-color]="dataItem['EXT_YN'] === 'N'? '#e74c3ca3' : ''">
-                    {{ dataItem['EXT_YN'] }}
-                </div>
-            </ng-template>
-        </kendo-grid-column>
-        <kendo-grid-column field="IGNORE_YN" title="Ignore"
-            [width] = "100"
-            [editor] = "'text'"
-            [editable]= "true"
-            [headerClass]= "'tag-grid-header'"
-            [class]="'grid-cell'">
-        </kendo-grid-column>
-        <kendo-grid-column field="IGNORE_COMMENT" title="Comment"
-            [width] = "250"
-            [editor] = "'text'"
-            [editable]= "true"
-            [headerClass]= "'tag-grid-header-nocolor'"
-            [class]="'grid-cell'">
         </kendo-grid-column>
         <kendo-grid-excel fileName="ConsistencyReportDataDetail.xlsx" [fetchData]="allData"></kendo-grid-excel>
     </kendo-grid>
@@ -293,7 +257,6 @@
         </button>
     </div>
 
-    <!-- style="width: 100%" -->
     <kendo-grid
         [style.height]="'calc(100% - 40px)'"
         [size]="'small'"
@@ -307,14 +270,15 @@
               Export to Excel
             </button>
         </ng-template>
+
         <kendo-grid-column
         *ngFor="let column of completenessColumns"
             [field]="column.field"
             [title]="column.title"
             [width]= column.width
             [format]="column.format"
-            [headerClass] = "'tag-grid-header-nocolor'"
-            [class]="'grid-cell'">
+            [headerClass]="column.headerClass"
+            [class]="column.class">
             <ng-template kendoGridCellTemplate let-dataItem>
                 <div [ngStyle]="{
                     'background-color': dataItem[column.field] === 'N/A'? '#42424280' : (!dataItem[column.field]? '#e74c3ca3' : '')

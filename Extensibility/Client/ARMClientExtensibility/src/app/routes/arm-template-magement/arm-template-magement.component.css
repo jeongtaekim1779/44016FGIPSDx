@@ -23,5 +23,28 @@ th, td {
 }
 
 tr.highlight {
-  background-color: #fde40d4a !important;
+  background-color: #ffeb3b33 !important;
+}
+
+.legend-container {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #333;
+}
+
+.color-box {
+  width: 32px;
+  height: 16px;
+  background-color: #ffeb3b33;
+  border: 1px solid #ccc;
+  margin-right: 6px;
+}
+
+.k-menu-link-text {
+  font-size: 12px;
+}
+
+.k-menu-popup {
+  border-radius: 0px !important;
 }
