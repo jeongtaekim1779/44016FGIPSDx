@@ -1,0 +1,1413 @@
+<Containers>
+  <Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CN No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNNo" Name="ARMCNNo" Description="ARMCNNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Rev. No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNRevNo" Name="ARMCNRevNo" Description="ARMCNRevNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Issue Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNIssueDate" Name="ARMCNIssueDate" Description="ARMCNIssueDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="To" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNTo" Name="ARMCNTo" Description="ARMCNTo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="ATTN" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNATTN" Name="ARMCNATTN" Description="ARMCNATTN" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Change Title" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNChangeTitle" Name="ARMCNChangeTitle" Description="ARMCNChangeTitle" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Reference TQ / Letter" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNRefTQOrLetter" Name="ARMCNRefTQOrLetter" Description="ARMCNRefTQOrLetter" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Discipline" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNDiscipline" Name="ARMCNDiscipline" Description="ARMCNDiscipline" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Impart Of Project" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNImpartOfProject" Name="ARMCNImpartOfProject" Description="ARMCNImpartOfProject" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Category Of Change" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNCategoryOfChange" Name="ARMCNCategoryOfChange" Description="ARMCNCategoryOfChange" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Reason For Change" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNReasonForChange" Name="ARMCNReasonForChange" Description="ARMCNReasonForChange" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Remarks" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNRemarks" Name="ARMCNRemarks" Description="ARMCNRemarks" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Accept Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCNAccepDate" Name="ARMCNAccepDate" Description="ARMCNAccepDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1RelDef" SPFSizeOfLabel="30" SPFSizeOfField="40" SPFOverrideDisplayType="e1RelationshipFilter" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CN No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORCNNo" Name="ARMCORCNNo" Description="ARMCORCNNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Accept (Yes / No)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORAccept" Name="ARMCORAccept" Description="ARMCORAccept" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="COR No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORNo" Name="ARMCORNo" Description="ARMCORNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Subject" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORSubject" Name="ARMCORSubject" Description="ARMCORSubject" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CONTRACTOR's Reference" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORContractorReference" Name="ARMCORContractorReference" Description="ARMCORContractorReference" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="COMPANY's Reference" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORCompanyReference" Name="ARMCORCompanyReference" Description="ARMCORCompanyReference" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Answer Required (Yes / No)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORAnswerRequired" Name="ARMCORAnswerRequired" Description="ARMCORAnswerRequired" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Attachment (Yes / No)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORAttachment" Name="ARMCORAttachment" Description="ARMCORAttachment" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Due Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORDueDate" Name="ARMCORDueDate" Description="ARMCORDueDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Description" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCORDescription" Name="ARMCORDescription" Description="ARMCORDescription" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1RelDef" SPFSizeOfLabel="30" SPFSizeOfField="40" SPFOverrideDisplayType="e1RelationshipFilter" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="COR No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRCORNo" Name="ARMCRCORNo" Description="ARMCRCORNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Rev. No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRRevNo" Name="ARMCRRevNo" Description="ARMCRRevNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Change Order Title" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCROrderTitle" Name="ARMCROrderTitle" Description="ARMCROrderTitle" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="To" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRTo" Name="ARMCRTo" Description="ARMCRTo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRDate" Name="ARMCRDate" Description="ARMCRDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="BI / JO" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRBIJO" Name="ARMCRBIJO" Description="ARMCRBIJO" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Contract No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRContactNo" Name="ARMCRContactNo" Description="ARMCRContactNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Letter No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRLetterNo" Name="ARMCRLetterNo" Description="ARMCRLetterNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Scope Alignment Meeting (Forecast)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRScopeAlignmentMeetingForcast" Name="ARMCRScopeAlignmentMeetingForcast" Description="ARMCRScopeAlignmentMeetingForcast" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Scope Alignment Meeting (Actual)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRScopeAlignmentMeetingActual" Name="ARMCRScopeAlignmentMeetingActual" Description="ARMCRScopeAlignmentMeetingActual" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Contract Title" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRContactTitle" Name="ARMCRContactTitle" Description="ARMCRContactTitle" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Description of Change" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRDescriptionOfChange" Name="ARMCRDescriptionOfChange" Description="ARMCRDescriptionOfChange" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Justification" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCRJustification" Name="ARMCRJustification" Description="ARMCRJustification" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1RelDef" SPFSizeOfLabel="30" SPFSizeOfField="40" SPFOverrideDisplayType="e1RelationshipFilter" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CN No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCPCNNo" Name="ARMCPCNNo" Description="ARMCPCNNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Subject" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCPSubject" Name="ARMCPSubject" Description="ARMCPSubject" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Reference" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCPReference" Name="ARMCPReference" Description="ARMCPReference" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Reference TP No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCPReferenceTPNo" Name="ARMCPReferenceTPNo" Description="ARMCPReferenceTPNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Change Nego Meeting (Forecast)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCPChangeNegoMeetingForcast" Name="ARMCPChangeNegoMeetingForcast" Description="ARMCPChangeNegoMeetingForcast" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1RelDef" SPFSizeOfLabel="30" SPFSizeOfField="40" SPFOverrideDisplayType="e1RelationshipFilter" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CN No" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCOCNNo" Name="ARMCOCNNo" Description="ARMCOCNNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Contract NO" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCOContactNo" Name="ARMCOContactNo" Description="ARMCOContactNo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="PO NO" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCOPONo" Name="ARMCOPONo" Description="ARMCOPONo" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Endorsed date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCOEndorsedDate" Name="ARMCOEndorsedDate" Description="ARMCOEndorsedDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Change Nego Meeting (Actual)" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMCOChangeNegoMeetingActual" Name="ARMCOChangeNegoMeetingActual" Description="ARMCOChangeNegoMeetingActual" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk #" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskID" Name="ARMRiskID" Description="ARMRiskID" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Type" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskType" Name="ARMRiskType" Description="ARMRiskType" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Status" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskStatus" Name="ARMRiskStatus" Description="ARMRiskStatus" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Owner" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskOwner" Name="ARMRiskOwner" Description="ARMRiskOwner" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Title" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskTitle" Name="ARMRiskTitle" Description="ARMRiskTitle" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Causes" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskCauses" Name="ARMRiskCauses" Description="ARMRiskCauses" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Event" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskEvent" Name="ARMRiskEvent" Description="ARMRiskEvent" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Effects" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskEffects" Name="ARMRiskEffects" Description="ARMRiskEffects" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Impact" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskImpact" Name="ARMRiskImpact" Description="ARMRiskImpact" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="RBS1" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskRBS1" Name="ARMRiskRBS1" Description="ARMRiskRBS1" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="RBS2" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskRBS2" Name="ARMRiskRBS2" Description="ARMRiskRBS2" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Impact Phase" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskImpactPhase" Name="ARMRiskImpactPhase" Description="ARMRiskImpactPhase" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Managed Phase" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskManagedPhase" Name="ARMRiskManagedPhase" Description="ARMRiskManagedPhase" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Comments" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskComments" Name="ARMRiskComments" Description="ARMRiskComments" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Current Scoring Justification" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreCurrentScoringJustification" Name="ARMRiskPreCurrentScoringJustification" Description="ARMRiskPreCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Probability Current" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreProbabilityCurrent" Name="ARMRiskPreProbabilityCurrent" Description="ARMRiskPreProbabilityCurrent" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDefaultUOM="%" SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="%" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreProbabilityCurrentValue" Name="ARMRiskPreProbabilityCurrentValue" Description="ARMRiskPreProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Schedule Impact" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreScheduleImpact" Name="ARMRiskPreScheduleImpact" Description="ARMRiskPreScheduleImpact" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Duration" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreScheduleImpactValue" Name="ARMRiskPreScheduleImpactValue" Description="ARMRiskPreScheduleImpactValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Cost Impact" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreCostImpact" Name="ARMRiskPreCostImpact" Description="ARMRiskPreCostImpact" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="$" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreCostImpactValue" Name="ARMRiskPreCostImpactValue" Description="ARMRiskPreCostImpactValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Score" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreScore" Name="ARMRiskPreScore" Description="ARMRiskPreScore" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Color" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPreColor" Name="ARMRiskPreColor" Description="ARMRiskPreColor" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="CurrentScoringJustification" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostCurrentScoringJustification" Name="ARMRiskPostCurrentScoringJustification" Description="ARMRiskPostCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="ProbabilityCurrent" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostProbabilityCurrent" Name="ARMRiskPostProbabilityCurrent" Description="ARMRiskPostProbabilityCurrent" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDefaultUOM="%" SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="%" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostProbabilityCurrentValue" Name="ARMRiskPostProbabilityCurrentValue" Description="ARMRiskPostProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Schedule Impact" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostScheduleImpact" Name="ARMRiskPostScheduleImpact" Description="ARMRiskPostScheduleImpact" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Duration" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostScheduleImpactValue" Name="ARMRiskPostScheduleImpactValue" Description="ARMRiskPostScheduleImpactValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Cost Impact" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostCostImpact" Name="ARMRiskPostCostImpact" Description="ARMRiskPostCostImpact" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="$" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostCostImpactValue" Name="ARMRiskPostCostImpactValue" Description="ARMRiskPostCostImpactValue" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Score" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostScore" Name="ARMRiskPostScore" Description="ARMRiskPostScore" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk Color" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskPostColor" Name="ARMRiskPostColor" Description="ARMRiskPostColor" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1RelDef" SPFSizeOfLabel="30" SPFSizeOfField="40" SPFOverrideDisplayType="e1RelationshipFilter" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Risk ID" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseRiskID" Name="ARMRiskResponseRiskID" Description="ARMRiskResponseRiskID" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action #" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionID" Name="ARMRiskResponseActionID" Description="ARMRiskResponseActionID" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Response Strategy" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseStrategy" Name="ARMRiskResponseStrategy" Description="ARMRiskResponseStrategy" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action Title" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionTitle" Name="ARMRiskResponseActionTitle" Description="ARMRiskResponseActionTitle" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action Details" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionDetails" Name="ARMRiskResponseActionDetails" Description="ARMRiskResponseActionDetails" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action Owner" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionOwner" Name="ARMRiskResponseActionOwner" Description="ARMRiskResponseActionOwner" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action Start Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionStartDate" Name="ARMRiskResponseActionStartDate" Description="ARMRiskResponseActionStartDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Action Due Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseActionDueDate" Name="ARMRiskResponseActionDueDate" Description="ARMRiskResponseActionDueDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <SPFDisplayItem>
+      <ISPFDisplayItem SPFDisplayItemType="e1PropertyDef" SPFSizeOfLabel="30" SPFSizeOfField="40" />
+      <ISPFGUIDisplay SPFGUIDisplayAs="Review Date" />
+      <ISPFAdminItem />
+      <ISPFSubscribableItem />
+      <IObject UID="DI_ARMRiskResponseReviewDate" Name="ARMRiskResponseReviewDate" Description="ARMRiskResponseReviewDate" ContainerID="ARM.ADMIN" />
+    </SPFDisplayItem>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNNo" OrderValue="10" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNRevNo" OrderValue="20" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNRevNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNIssueDate" OrderValue="30" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNIssueDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNTo" OrderValue="40" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNTo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNATTN" OrderValue="50" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNATTN" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNChangeTitle" OrderValue="70" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNChangeTitle" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNRefTQOrLetter" OrderValue="80" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNRefTQOrLetter" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNDiscipline" OrderValue="90" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNDiscipline" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNImpartOfProject" OrderValue="100" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNImpartOfProject" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNCategoryOfChange" OrderValue="110" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNCategoryOfChange" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNReasonForChange" OrderValue="120" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNReasonForChange" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNRemarks" OrderValue="130" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNRemarks" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeNotification_CQUI-Section" UID2="DI_ARMCNAccepDate" OrderValue="140" />
+      <IObject UID="SCT_ARMChangeNotification_CQUI-Section.DI_ARMCNAccepDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORCNNo" OrderValue="10" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORCNNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORAccept" OrderValue="30" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORAccept" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORNo" OrderValue="40" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORSubject" OrderValue="50" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORSubject" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORContractorReference" OrderValue="60" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORContractorReference" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORCompanyReference" OrderValue="70" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORCompanyReference" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORAnswerRequired" OrderValue="80" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORAnswerRequired" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORAttachment" OrderValue="90" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORAttachment" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORDueDate" OrderValue="100" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORDueDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrderRequest_CQUI-Section" UID2="DI_ARMCORDescription" OrderValue="120" />
+      <IObject UID="SCT_ARMChangeOrderRequest_CQUI-Section.DI_ARMCORDescription" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRCORNo" OrderValue="10" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRCORNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRRevNo" OrderValue="20" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRRevNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCROrderTitle" OrderValue="30" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCROrderTitle" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRTo" OrderValue="40" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRTo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRDate" OrderValue="50" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRBIJO" OrderValue="60" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRBIJO" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRContactNo" OrderValue="80" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRContactNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRLetterNo" OrderValue="90" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRLetterNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRScopeAlignmentMeetingForcast" OrderValue="100" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRScopeAlignmentMeetingForcast" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRScopeAlignmentMeetingActual" OrderValue="110" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRScopeAlignmentMeetingActual" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRContactTitle" OrderValue="120" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRContactTitle" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRDescriptionOfChange" OrderValue="130" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRDescriptionOfChange" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeRequest_CQUI_Section" UID2="DI_ARMCRJustification" OrderValue="140" />
+      <IObject UID="SCT_ARMChangeRequest_CQUI_Section.DI_ARMCRJustification" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeProposal_CQUI_Section" UID2="DI_ARMCPCNNo" OrderValue="10" />
+      <IObject UID="SCT_ARMChangeProposal_CQUI_Section.DI_ARMCPCNNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeProposal_CQUI_Section" UID2="DI_ARMCPSubject" OrderValue="20" />
+      <IObject UID="SCT_ARMChangeProposal_CQUI_Section.DI_ARMCPSubject" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeProposal_CQUI_Section" UID2="DI_ARMCPReference" OrderValue="30" />
+      <IObject UID="SCT_ARMChangeProposal_CQUI_Section.DI_ARMCPReference" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeProposal_CQUI_Section" UID2="DI_ARMCPReferenceTPNo" OrderValue="40" />
+      <IObject UID="SCT_ARMChangeProposal_CQUI_Section.DI_ARMCPReferenceTPNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeProposal_CQUI_Section" UID2="DI_ARMCPChangeNegoMeetingForcast" OrderValue="50" />
+      <IObject UID="SCT_ARMChangeProposal_CQUI_Section.DI_ARMCPChangeNegoMeetingForcast" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrder_CQUI_Section" UID2="DI_ARMCOCNNo" OrderValue="10" />
+      <IObject UID="SCT_ARMChangeOrder_CQUI_Section.DI_ARMCOCNNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrder_CQUI_Section" UID2="DI_ARMCOContactNo" OrderValue="20" />
+      <IObject UID="SCT_ARMChangeOrder_CQUI_Section.DI_ARMCOContactNo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrder_CQUI_Section" UID2="DI_ARMCOPONo" OrderValue="30" />
+      <IObject UID="SCT_ARMChangeOrder_CQUI_Section.DI_ARMCOPONo" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrder_CQUI_Section" UID2="DI_ARMCOEndorsedDate" OrderValue="40" />
+      <IObject UID="SCT_ARMChangeOrder_CQUI_Section.DI_ARMCOEndorsedDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMChangeOrder_CQUI_Section" UID2="DI_ARMCOChangeNegoMeetingActual" OrderValue="50" />
+      <IObject UID="SCT_ARMChangeOrder_CQUI_Section.DI_ARMCOChangeNegoMeetingActual" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskID" OrderValue="10" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskID" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskType" OrderValue="20" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskType" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskStatus" OrderValue="30" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskStatus" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskOwner" OrderValue="40" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskOwner" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskTitle" OrderValue="50" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskTitle" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskCauses" OrderValue="60" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskCauses" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskEvent" OrderValue="70" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskEvent" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskEffects" OrderValue="80" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskEffects" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskImpact" OrderValue="90" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskImpact" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskRBS1" OrderValue="100" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskRBS1" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskRBS2" OrderValue="110" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskRBS2" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskImpactPhase" OrderValue="120" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskImpactPhase" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskManagedPhase" OrderValue="130" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskManagedPhase" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_CQUI_Section" UID2="DI_ARMRiskComments" OrderValue="140" />
+      <IObject UID="SCT_ARMRisk_CQUI_Section.DI_ARMRiskComments" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreCurrentScoringJustification" OrderValue="150" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreProbabilityCurrent" OrderValue="160" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreProbabilityCurrent" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreProbabilityCurrentValue" OrderValue="170" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreScheduleImpact" OrderValue="180" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreScheduleImpact" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreScheduleImpactValue" OrderValue="190" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreScheduleImpactValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreCostImpact" OrderValue="200" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreCostImpact" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreCostImpactValue" OrderValue="210" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreCostImpactValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreScore" OrderValue="220" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreScore" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PreMitigtion_CQUI_Section" UID2="DI_ARMRiskPreColor" OrderValue="230" />
+      <IObject UID="SCT_ARMRisk_PreMitigtion_CQUI_Section.DI_ARMRiskPreColor" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostCurrentScoringJustification" OrderValue="240" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostProbabilityCurrent" OrderValue="250" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostProbabilityCurrent" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostProbabilityCurrentValue" OrderValue="260" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostScheduleImpact" OrderValue="270" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostScheduleImpact" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostScheduleImpactValue" OrderValue="280" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostScheduleImpactValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostCostImpact" OrderValue="290" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostCostImpact" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostCostImpactValue" OrderValue="300" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostCostImpactValue" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostScore" OrderValue="310" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostScore" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRisk_PostMitigtion_CQUI_Section" UID2="DI_ARMRiskPostColor" OrderValue="320" />
+      <IObject UID="SCT_ARMRisk_PostMitigtion_CQUI_Section.DI_ARMRiskPostColor" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseRiskID" OrderValue="10" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseRiskID" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="True" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionID" OrderValue="20" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionID" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseStrategy" OrderValue="30" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseStrategy" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionTitle" OrderValue="40" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionTitle" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionDetails" OrderValue="50" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionDetails" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionOwner" OrderValue="60" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionOwner" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionStartDate" OrderValue="70" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionStartDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseActionDueDate" OrderValue="80" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseActionDueDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFSectionDisplayItem" UID1="SCT_ARMRiskResponse_CQUI_Section" UID2="DI_ARMRiskResponseReviewDate" OrderValue="90" />
+      <IObject UID="SCT_ARMRiskResponse_CQUI_Section.DI_ARMRiskResponseReviewDate" ContainerID="ARM.ADMIN" />
+      <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNNo" UID2="Name" OrderValue="10" />
+      <IObject UID="DI_ARMCNNo.Name" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNRevNo" UID2="ARMCNRevNo" OrderValue="20" />
+      <IObject UID="DI_ARMCNRevNo.ARMCNRevNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNIssueDate" UID2="ARMCNIssueDate" OrderValue="30" />
+      <IObject UID="DI_ARMCNIssueDate.ARMCNIssueDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNTo" UID2="ARMCNTo" OrderValue="40" />
+      <IObject UID="DI_ARMCNTo.ARMCNTo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNATTN" UID2="ARMCNATTN" OrderValue="50" />
+      <IObject UID="DI_ARMCNATTN.ARMCNATTN" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNSamsungPIC" UID2="CreationUser" OrderValue="60" />
+      <IObject UID="DI_ARMCNSamsungPIC.CreationUser" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNChangeTitle" UID2="Description" OrderValue="70" />
+      <IObject UID="DI_ARMCNChangeTitle.Description" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNRefTQOrLetter" UID2="ARMCNRefTQOrLetter" OrderValue="80" />
+      <IObject UID="DI_ARMCNRefTQOrLetter.ARMCNRefTQOrLetter" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNDiscipline" UID2="ARMCNDiscipline" OrderValue="90" />
+      <IObject UID="DI_ARMCNDiscipline.ARMCNDiscipline" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNImpartOfProject" UID2="ARMCNImpartOfProject" OrderValue="100" />
+      <IObject UID="DI_ARMCNImpartOfProject.ARMCNImpartOfProject" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNCategoryOfChange" UID2="ARMCNCategoryOfChange" OrderValue="110" />
+      <IObject UID="DI_ARMCNCategoryOfChange.ARMCNCategoryOfChange" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNReasonForChange" UID2="ARMCNReasonForChange" OrderValue="120" />
+      <IObject UID="DI_ARMCNReasonForChange.ARMCNReasonForChange" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNRemarks" UID2="ARMCNRemarks" OrderValue="130" />
+      <IObject UID="DI_ARMCNRemarks.ARMCNRemarks" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCNAccepDate" UID2="ARMCNAccepDate" OrderValue="140" />
+      <IObject UID="DI_ARMCNAccepDate.ARMCNAccepDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORAccept" UID2="ARMCORAccept" OrderValue="10" />
+      <IObject UID="DI_ARMCORAccept.ARMCORAccept" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORNo" UID2="Name" OrderValue="20" />
+      <IObject UID="DI_ARMCORNo.Name" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORSubject" UID2="ARMCORSubject" OrderValue="30" />
+      <IObject UID="DI_ARMCORSubject.ARMCORSubject" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORContractorReference" UID2="ARMCORContractorReference" OrderValue="40" />
+      <IObject UID="DI_ARMCORContractorReference.ARMCORContractorReference" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORCompanyReference" UID2="ARMCORCompanyReference" OrderValue="50" />
+      <IObject UID="DI_ARMCORCompanyReference.ARMCORCompanyReference" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORAnswerRequired" UID2="ARMCORAnswerRequired" OrderValue="60" />
+      <IObject UID="DI_ARMCORAnswerRequired.ARMCORAnswerRequired" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORAttachment" UID2="ARMCORAttachment" OrderValue="70" />
+      <IObject UID="DI_ARMCORAttachment.ARMCORAttachment" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORDueDate" UID2="ARMCORDueDate" OrderValue="80" />
+      <IObject UID="DI_ARMCORDueDate.ARMCORDueDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORContact" UID2="CreationUser" OrderValue="90" />
+      <IObject UID="DI_ARMCORContact.CreationUser" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCORDescription" UID2="ARMCORDescription" OrderValue="100" />
+      <IObject UID="DI_ARMCORDescription.ARMCORDescription" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRRevNo" UID2="ARMCRRevNo" OrderValue="10" />
+      <IObject UID="DI_ARMCRRevNo.ARMCRRevNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCROrderTitle" UID2="ARMCROrderTitle" OrderValue="20" />
+      <IObject UID="DI_ARMCROrderTitle.ARMCROrderTitle" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRTo" UID2="ARMCRTo" OrderValue="30" />
+      <IObject UID="DI_ARMCRTo.ARMCRTo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRDate" UID2="ARMCRDate" OrderValue="40" />
+      <IObject UID="DI_ARMCRDate.ARMCRDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRBIJO" UID2="ARMCRBIJO" OrderValue="50" />
+      <IObject UID="DI_ARMCRBIJO.ARMCRBIJO" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRInitiatedBy" UID2="CreationUser" OrderValue="60" />
+      <IObject UID="DI_ARMCRInitiatedBy.CreationUser" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRContactNo" UID2="ARMCRContactNo" OrderValue="70" />
+      <IObject UID="DI_ARMCRContactNo.ARMCRContactNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRLetterNo" UID2="ARMCRLetterNo" OrderValue="80" />
+      <IObject UID="DI_ARMCRLetterNo.ARMCRLetterNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRScopeAlignmentMeetingForcast" UID2="ARMCRScopeAlignmentMeetingForcast" OrderValue="90" />
+      <IObject UID="DI_ARMCRScopeAlignmentMeetingForcast.ARMCRScopeAlignmentMeetingForcast" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRScopeAlignmentMeetingActual" UID2="ARMCRScopeAlignmentMeetingActual" OrderValue="100" />
+      <IObject UID="DI_ARMCRScopeAlignmentMeetingActual.ARMCRScopeAlignmentMeetingActual" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRContactTitle" UID2="ARMCRContactTitle" OrderValue="110" />
+      <IObject UID="DI_ARMCRContactTitle.ARMCRContactTitle" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRDescriptionOfChange" UID2="ARMCRDescriptionOfChange" OrderValue="120" />
+      <IObject UID="DI_ARMCRDescriptionOfChange.ARMCRDescriptionOfChange" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCRJustification" UID2="ARMCRJustification" OrderValue="130" />
+      <IObject UID="DI_ARMCRJustification.ARMCRJustification" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCPSubject" UID2="ARMCPSubject" OrderValue="10" />
+      <IObject UID="DI_ARMCPSubject.ARMCPSubject" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCPReference" UID2="ARMCPReference" OrderValue="20" />
+      <IObject UID="DI_ARMCPReference.ARMCPReference" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCPReferenceTPNo" UID2="ARMCPReferenceTPNo" OrderValue="30" />
+      <IObject UID="DI_ARMCPReferenceTPNo.ARMCPReferenceTPNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCPChangeNegoMeetingForcast" UID2="ARMCPChangeNegoMeetingForcast" OrderValue="40" />
+      <IObject UID="DI_ARMCPChangeNegoMeetingForcast.ARMCPChangeNegoMeetingForcast" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCOContactNo" UID2="ARMCOContactNo" OrderValue="10" />
+      <IObject UID="DI_ARMCOContactNo.ARMCOContactNo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCOPONo" UID2="ARMCOPONo" OrderValue="20" />
+      <IObject UID="DI_ARMCOPONo.ARMCOPONo" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCOEndorsedDate" UID2="ARMCOEndorsedDate" OrderValue="30" />
+      <IObject UID="DI_ARMCOEndorsedDate.ARMCOEndorsedDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMCOChangeNegoMeetingActual" UID2="ARMCOChangeNegoMeetingActual" OrderValue="40" />
+      <IObject UID="DI_ARMCOChangeNegoMeetingActual.ARMCOChangeNegoMeetingActual" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskID" UID2="Name" OrderValue="10" />
+      <IObject UID="DI_ARMRiskID.Name" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskType" UID2="ARMRiskType" OrderValue="20" />
+      <IObject UID="DI_ARMRiskType.ARMRiskType" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskStatus" UID2="ARMRiskStatus" OrderValue="30" />
+      <IObject UID="DI_ARMRiskStatus.ARMRiskStatus" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskOwner" UID2="ARMRiskOwner" OrderValue="40" />
+      <IObject UID="DI_ARMRiskOwner.ARMRiskOwner" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskTitle" UID2="ARMRiskTitle" OrderValue="50" />
+      <IObject UID="DI_ARMRiskTitle.ARMRiskTitle" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskCauses" UID2="ARMRiskCauses" OrderValue="60" />
+      <IObject UID="DI_ARMRiskCauses.ARMRiskCauses" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskEvent" UID2="ARMRiskEvent" OrderValue="70" />
+      <IObject UID="DI_ARMRiskEvent.ARMRiskEvent" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskEffects" UID2="ARMRiskEffects" OrderValue="80" />
+      <IObject UID="DI_ARMRiskEffects.ARMRiskEffects" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskImpact" UID2="ARMRiskImpact" OrderValue="90" />
+      <IObject UID="DI_ARMRiskImpact.ARMRiskImpact" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskRBS1" UID2="ARMRiskRBS1" OrderValue="100" />
+      <IObject UID="DI_ARMRiskRBS1.ARMRiskRBS1" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskRBS2" UID2="ARMRiskRBS2" OrderValue="110" />
+      <IObject UID="DI_ARMRiskRBS2.ARMRiskRBS2" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskImpactPhase" UID2="ARMRiskImpactPhase" OrderValue="120" />
+      <IObject UID="DI_ARMRiskImpactPhase.ARMRiskImpactPhase" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskManagedPhase" UID2="ARMRiskManagedPhase" OrderValue="130" />
+      <IObject UID="DI_ARMRiskManagedPhase.ARMRiskManagedPhase" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskComments" UID2="ARMRiskComments" OrderValue="140" />
+      <IObject UID="DI_ARMRiskComments.ARMRiskComments" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreCurrentScoringJustification" UID2="ARMRiskPreCurrentScoringJustification" OrderValue="150" />
+      <IObject UID="DI_ARMRiskPreCurrentScoringJustification.ARMRiskPreCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreProbabilityCurrent" UID2="ARMRiskPreProbabilityCurrent" OrderValue="160" />
+      <IObject UID="DI_ARMRiskPreProbabilityCurrent.ARMRiskPreProbabilityCurrent" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreProbabilityCurrentValue" UID2="ARMRiskPreProbabilityCurrentValue" OrderValue="170" />
+      <IObject UID="DI_ARMRiskPreProbabilityCurrentValue.ARMRiskPreProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreScheduleImpact" UID2="ARMRiskPreScheduleImpact" OrderValue="180" />
+      <IObject UID="DI_ARMRiskPreScheduleImpact.ARMRiskPreScheduleImpact" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreScheduleImpactValue" UID2="ARMRiskPreScheduleImpactValue" OrderValue="190" />
+      <IObject UID="DI_ARMRiskPreScheduleImpactValue.ARMRiskPreScheduleImpactValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreCostImpact" UID2="ARMRiskPreCostImpact" OrderValue="200" />
+      <IObject UID="DI_ARMRiskPreCostImpact.ARMRiskPreCostImpact" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreCostImpactValue" UID2="ARMRiskPreCostImpactValue" OrderValue="210" />
+      <IObject UID="DI_ARMRiskPreCostImpactValue.ARMRiskPreCostImpactValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreScore" UID2="ARMRiskPreScore" OrderValue="220" />
+      <IObject UID="DI_ARMRiskPreScore.ARMRiskPreScore" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPreColor" UID2="ARMRiskPreColor" OrderValue="230" />
+      <IObject UID="DI_ARMRiskPreColor.ARMRiskPreColor" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostCurrentScoringJustification" UID2="ARMRiskPostCurrentScoringJustification" OrderValue="240" />
+      <IObject UID="DI_ARMRiskPostCurrentScoringJustification.ARMRiskPostCurrentScoringJustification" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostProbabilityCurrent" UID2="ARMRiskPostProbabilityCurrent" OrderValue="250" />
+      <IObject UID="DI_ARMRiskPostProbabilityCurrent.ARMRiskPostProbabilityCurrent" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostProbabilityCurrentValue" UID2="ARMRiskPostProbabilityCurrentValue" OrderValue="260" />
+      <IObject UID="DI_ARMRiskPostProbabilityCurrentValue.ARMRiskPostProbabilityCurrentValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostScheduleImpact" UID2="ARMRiskPostScheduleImpact" OrderValue="270" />
+      <IObject UID="DI_ARMRiskPostScheduleImpact.ARMRiskPostScheduleImpact" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostScheduleImpactValue" UID2="ARMRiskPostScheduleImpactValue" OrderValue="280" />
+      <IObject UID="DI_ARMRiskPostScheduleImpactValue.ARMRiskPostScheduleImpactValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostCostImpact" UID2="ARMRiskPostCostImpact" OrderValue="290" />
+      <IObject UID="DI_ARMRiskPostCostImpact.ARMRiskPostCostImpact" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostCostImpactValue" UID2="ARMRiskPostCostImpactValue" OrderValue="300" />
+      <IObject UID="DI_ARMRiskPostCostImpactValue.ARMRiskPostCostImpactValue" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostScore" UID2="ARMRiskPostScore" OrderValue="310" />
+      <IObject UID="DI_ARMRiskPostScore.ARMRiskPostScore" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskPostColor" UID2="ARMRiskPostColor" OrderValue="320" />
+      <IObject UID="DI_ARMRiskPostColor.ARMRiskPostColor" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionID" UID2="ARMRiskResponseActionID" OrderValue="10" />
+      <IObject UID="DI_ARMRiskResponseActionID.ARMRiskResponseActionID" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseStrategy" UID2="ARMRiskResponseStrategy" OrderValue="20" />
+      <IObject UID="DI_ARMRiskResponseStrategy.ARMRiskResponseStrategy" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionTitle" UID2="ARMRiskResponseActionTitle" OrderValue="30" />
+      <IObject UID="DI_ARMRiskResponseActionTitle.ARMRiskResponseActionTitle" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionDetails" UID2="ARMRiskResponseActionDetails" OrderValue="40" />
+      <IObject UID="DI_ARMRiskResponseActionDetails.ARMRiskResponseActionDetails" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionOwner" UID2="ARMRiskResponseActionOwner" OrderValue="50" />
+      <IObject UID="DI_ARMRiskResponseActionOwner.ARMRiskResponseActionOwner" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionStartDate" UID2="ARMRiskResponseActionStartDate" OrderValue="60" />
+      <IObject UID="DI_ARMRiskResponseActionStartDate.ARMRiskResponseActionStartDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseActionDueDate" UID2="ARMRiskResponseActionDueDate" OrderValue="70" />
+      <IObject UID="DI_ARMRiskResponseActionDueDate.ARMRiskResponseActionDueDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemPropertyDef" UID1="DI_ARMRiskResponseReviewDate" UID2="ARMRiskResponseReviewDate" OrderValue="80" />
+      <IObject UID="DI_ARMRiskResponseReviewDate.ARMRiskResponseReviewDate" ContainerID="ARM.ADMIN" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemRelDef" UID1="DI_ARMCORCNNo" UID2="ARMChangeNotificationtoOrderRequest" />
+      <IObject UID="DI_ARMCORCNNo.ARMChangeNotificationtoOrderRequest" ContainerID="ARM.ADMIN" />
+      <ISPFDisplayItemRelDef SPFRelDefDirection="21" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemRelDef" UID1="DI_ARMCRCORNo" UID2="ARMChangeOrderRequesttoRequest" />
+      <IObject UID="DI_ARMCRCORNo.ARMChangeOrderRequesttoRequest" ContainerID="ARM.ADMIN" />
+      <ISPFDisplayItemRelDef SPFRelDefDirection="21" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemRelDef" UID1="DI_ARMCPCNNo" UID2="ARMChangeNotificationtoProposal" />
+      <IObject UID="DI_ARMCPCNNo.ARMChangeNotificationtoProposal" ContainerID="ARM.ADMIN" />
+      <ISPFDisplayItemRelDef SPFRelDefDirection="21" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemRelDef" UID1="DI_ARMCOCNNo" UID2="ARMChangeNotificationtoOrder" />
+      <IObject UID="DI_ARMCOCNNo.ARMChangeNotificationtoOrder" ContainerID="ARM.ADMIN" />
+      <ISPFDisplayItemRelDef SPFRelDefDirection="21" />
+    </Rel>
+    <Rel>
+      <IRel DefUID="SPFDisplayItemRelDef" UID1="DI_ARMRiskResponseRiskID" UID2="ARMRisktoRiskResponse" />
+      <IObject UID="DI_ARMRiskResponseRiskID.ARMRisktoRiskResponse" ContainerID="ARM.ADMIN" />
+      <ISPFDisplayItemRelDef SPFRelDefDirection="21" />
+    </Rel>
+  </Container>
+</Containers>

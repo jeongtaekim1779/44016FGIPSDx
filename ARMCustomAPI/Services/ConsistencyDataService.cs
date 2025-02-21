@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
 namespace ARMCustomAPI.Services
@@ -210,8 +209,6 @@ namespace ARMCustomAPI.Services
             var dictionaryTagSP3DRels = resultTagSP3DRels
                 .GroupBy(item => (item.CONFIG, item.TAGUID))
                 .ToDictionary(group => group.Key, group => group.First());
-
-            List<string> ignoreSPIDList = new List<string>() { "Electrical", "Civil", "Architecture" };
             foreach (var masterTagRow in consistencyRawData)
             {
                 // UPDATE SPID_YN
@@ -235,27 +232,13 @@ namespace ARMCustomAPI.Services
                 }
 
                 // UPDATE EXT_YN
-                if (ignoreSPIDList.Contains(masterTagRow.DISCIPLINE))
+                if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.SPID_YN == "Y" && masterTagRow.S3D_YN == "Y"))
                 {
-                    if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.S3D_YN == "Y"))
-                    {
-                        masterTagRow.EXT_YN = "Y";
-                    }
-                    else
-                    {
-                        masterTagRow.EXT_YN = "N";
-                    }
+                    masterTagRow.EXT_YN = "Y";
                 }
                 else
                 {
-                    if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.SPID_YN == "Y" && masterTagRow.S3D_YN == "Y"))
-                    {
-                        masterTagRow.EXT_YN = "Y";
-                    }
-                    else
-                    {
-                        masterTagRow.EXT_YN = "N";
-                    }
+                    masterTagRow.EXT_YN = "N";
                 }
             }
 
