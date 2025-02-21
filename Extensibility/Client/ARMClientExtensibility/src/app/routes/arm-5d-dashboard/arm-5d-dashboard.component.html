@@ -1,1 +1,102 @@
-1
+<!--
+<div style="display: flex; flex-direction: row;">
+    <div>좌측</div>
+    <div>
+        <kendo-grid [data]="configList"> </kendo-grid>
+    </div>
+</div>
+-->
+
+<!-- <div class="container">
+    <div class="box">
+        <div class="container_left">
+            <div class="top-box">
+                <div class="form__title">Select Discipline:</div>
+                <div _class="form__component"><kendo-dropdownlist [data]="disciplineList"></kendo-dropdownlist></div>
+            </div>
+            <div class="bottom-box">Bottom Box</div>
+          </div>
+    </div>
+    <div class="box">Box 2</div>
+</div> -->
+
+<div class="container">
+    <div class="box">
+        <div class="container_left">
+            <div class="top-box" style="padding-top: 5px; padding-left: 5px;">
+                <div class="component-container">
+                    <kendo-label text="Select Discipline: ">
+                    </kendo-label>
+                    <kendo-dropdownlist style="margin-top: 5px;" [data]="disciplineList" (selectionChange)="selectionChange($event)"></kendo-dropdownlist>
+                  </div>
+            </div>
+            <div class="bottom-box">
+              <div style="width: 100%; height: 100vh;">
+                <kendo-chart [title]="chart5DObjectTitle" style="width: 100%; height: 93%;" (seriesClick)="onSeriesClick($event)">
+                  <kendo-chart-legend position="bottom"></kendo-chart-legend>
+                  <kendo-chart-series>
+                    <kendo-chart-series-item
+                      type="pie"
+                      [data]="pieData"
+                      field="value"
+                      categoryField="category"
+                      [autoFit]="true"
+                      [labels]="{ visible: true, content: labelContent }"
+                    >
+                    </kendo-chart-series-item>
+                  </kendo-chart-series>
+                </kendo-chart>
+              </div>
+          </div>
+          </div>
+    </div>
+    <div class="box" style="overflow-x: scroll;">
+        <div class="wrapper">
+            <kendo-tabstrip (tabSelect)="onTabSelect($event)">
+              <kendo-tabstrip-tab [title]="tab5DObjectTitle" [selected]="true">
+                <ng-template kendoTabContent>
+                  <div class="content">
+                    <kendo-grid [kendoGridBinding]="_5DObjects"
+                                [pageSize]="100"
+                                [pageable]="true"
+                                [sortable]="true"
+                                [resizable]="true"
+                                [filter]="filter"
+                                >
+                      <kendo-grid-column *ngFor="let column of columnItems"
+                        field="{{ column.CI_Name }}"
+                        title="{{ column.CI_Description }}"
+                        [width]="200"
+                      ></kendo-grid-column>
+                    </kendo-grid>
+                  </div>
+                </ng-template>
+              </kendo-tabstrip-tab>
+              <kendo-tabstrip-tab title="Tags">
+                <ng-template kendoTabContent>
+                  <div class="content">
+                    <kendo-grid [data]="tagList"
+                                [sortable]="true"
+                                [resizable]="true"
+                                >
+                                <kendo-grid-column field="Name" title="Name" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="Description" title="Description" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="SecurityCodeName" title="SecurityCodeName" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="Config" title="Config" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="Class" title="Class" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="ARMTagClassName" title="ARMTagClassName" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="DomainUID" title="DomainUID" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="CreationDate" title="CreationDate" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="CreationUser" title="CreationUser" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="LastUpdatedDate" title="LastUpdatedDate" [width]="200"></kendo-grid-column>
+                                <kendo-grid-column field="UID" title="UID" [width]="250"></kendo-grid-column>
+                                <kendo-grid-column field="UniqueKey" title="UniqueKey" [width]="250"></kendo-grid-column>
+                                <kendo-grid-column field="OBID" title="OBID" [width]="200"></kendo-grid-column>
+                    </kendo-grid>
+                  </div>
+                </ng-template>
+              </kendo-tabstrip-tab>
+            </kendo-tabstrip>
+          </div>
+    </div>
+</div>

@@ -6,6 +6,9 @@
   "inconsistencyReport": {
     "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"]
   },
+  "discipline5DObject": {
+    "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]
+  },
   "_comment2": "****** objects settings for VI report objects ******",
   "viObjectDefs": [
     {
@@ -69,6 +72,32 @@
       "relDefCreationList": [
         { "reldef": "ARM4DEquipmentFDWTag", "viObjectClassDefName": "ARM4DEquipment", "tagPropertyUID": "ARM4DNumber", "viObjectPropertyNameForTagValue": "ARM4DEquipment4DNumber" }
       ],
+      "nestedPropertyList": []
+    }
+  ],
+  "_5dObjectDefs": [
+    {
+      "objectName": "5D Object Civil",
+      "classDefName" : "ARM5DObjectCivil",
+      "columnSetName": "ARM5DCivil",
+      "namePropertyDef": "ARM5DObjCivilConsistencyTag",
+      "relDefCreationList": [],
+      "nestedPropertyList": []
+    },
+    {
+      "objectName": "5D Object Steel Struture",
+      "classDefName" : "5D Object Steel Struture",
+      "columnSetName": "ARM5DSteelStructure",
+      "namePropertyDef": "ARM5DObjSteelStructureConsistencyTag",
+      "relDefCreationList": [],
+      "nestedPropertyList": []
+    },
+    {
+      "objectName": "5D Object Mechanical",
+      "classDefName" : "ARM5DObjectMechanical",
+      "columnSetName": "ARM5DMechanical",
+      "namePropertyDef": "ARM5DObjMechanicalItemNo",
+      "relDefCreationList": [],
       "nestedPropertyList": []
     }
   ]
