@@ -19,9 +19,6 @@ interface ColumnSetting {
   field: string;
   title: string;
   format?: string;
-  editable?: boolean;
-  headerClass?: string;
-  class?: string;
   width: number;
   type: "text";
 }
@@ -61,8 +58,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public consistencyChartData: any[] = [];
   public originalConsistencyDetails: any[] = [];
   public consistencyDetailsForm: FormGroup;
-  public consistencyColumns: ColumnSetting[];
-  public consistencyOriginalColumns: ColumnSetting[];
   public openConsistencyDialog: boolean = false;
 
   public completenessAlreadyLoaded: boolean = false;
@@ -190,7 +185,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   public async init() {
     this.clientCommunicationService.showLoadingIndicator(true);
-    this.setConsistencyOriginalColumns();
     // get configs
     try {
       const result = await firstValueFrom(this.getConfigs());
@@ -237,69 +231,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
     this.buildGridConsistencyData();
     this.consistencyChartData = this.getConsistencySeriesItems();
     this.clientCommunicationService.showLoadingIndicator(false);
-  }
-
-  private setConsistencyOriginalColumns(): void {
-    this.consistencyOriginalColumns = [
-      {
-        field: "NAME",
-        title: "Item Tag",
-        width: 250,
-        headerClass: "tag-grid-header-nocolor",
-        class: "grid-project-cell",
-        type: "text"
-      },
-      {
-        field: "DISCIPLINE",
-        title: "Discipline",
-        width: 150,
-        headerClass: "tag-grid-header-nocolor",
-        class: "grid-cell",
-        type: "text"
-      },
-      {
-        field: "SPID_YN",
-        title: "SPPID",
-        width: 100,
-        headerClass: "tag-grid-header",
-        class: "grid-cell",
-        type: "text"
-      },
-      {
-        field: "S3D_YN",
-        title: "SP3D",
-        width: 100,
-        headerClass: "tag-grid-header",
-        class: "grid-cell",
-        type: "text"
-      },
-      {
-        field: "EXT_YN",
-        title: "EXT_YN",
-        width: 100,
-        headerClass: "tag-grid-header",
-        class: "grid-cell",
-        type: "text"
-      },
-      {
-        field: "IGNORE_YN",
-        title: "Ignore",
-        width: 100,
-        headerClass: "tag-grid-header",
-        class: "grid-cell",
-        type: "text",
-        editable: true
-      },
-      {
-        field: "IGNORE_COMMENT",
-        title: "Comment",
-        width: 250,
-        headerClass: "tag-grid-header-nocolor",
-        class: "grid-cell",
-        type: "text",
-        editable: true
-      },
-    ];
   }
 
   public async loadAndBindCompletenessData() {
@@ -426,7 +357,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
   public async showConsistencyDetailModal(projectUID: string, discipline: string) {
     this.openConsistencyDialog = true;
     this.consistencyDetails = [];
-    this.consistencyColumns = [];
     this.clientCommunicationService.showLoadingIndicator(true);
 
     try {
@@ -439,14 +369,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
       }
     } catch (error) {
       console.error('Error:', error);
-    }
-
-    const ignoreSPIDDisciplineList: string[] = this.settingsInconsistencyReport.ignoreSPIDDisciplineList;
-
-    if (ignoreSPIDDisciplineList.includes(discipline)) {
-      this.consistencyColumns = this.consistencyOriginalColumns.filter(x => x.field != "SPID_YN");
-    } else {
-      this.consistencyColumns = this.consistencyOriginalColumns;
     }
 
     this.clientCommunicationService.showLoadingIndicator(false);
@@ -581,7 +503,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
           let uniqueMandatoryPropertyList: any[] = [];
           for (const tagClass of uniqueClassList) {
             for (const item of this.completenessMandatoryTagPropertyList) {
-              if (item.CLASS_NAME === tagClass || item.CLASS_NAME === "") {
+              if (item.CLASS_NAME === tagClass) {
                 uniqueMandatoryPropertyList.push(item);
               }
             }
@@ -596,11 +518,12 @@ export class ARMInconsistencyReportComponent implements OnInit {
               _result.push(entry);
             }
 
+            if (item.PROPERTY_UID === "Name") continue;
             entry[item.PROPERTY_UID] = item.PROPERTY_VALUE;
           }
 
           for (const entry of _result) {
-            const uniquePropsByClass = uniqueMandatoryPropertyList.filter(item => item.CLASS_NAME === entry.CLASS_NAME || item.CLASS_NAME === "");
+            const uniquePropsByClass = uniqueMandatoryPropertyList.filter(item => item.CLASS_NAME === entry.CLASS_NAME);
 
             for (const prop of uniqueMandatoryPropertyList) {
               entry[prop.PROPERTY_DISPLAYNAME] = uniquePropsByClass.some(p => p.PROPERTY_UID === prop.PROPERTY_UID) ? entry[prop.PROPERTY_UID] || "" : "N/A";
@@ -615,25 +538,19 @@ export class ARMInconsistencyReportComponent implements OnInit {
             this.completenessColumns = keys.map(key => {
               let _title = key;
               let _width = 150;
-              let _headerClass = "";
-              let _class = "";
 
               switch (key) {
                 case "NAME":
                   _title = "Item Tag";
                   _width = 250;
-                  _headerClass = "tag-grid-header";
-                  _class = "grid-project-cell";
                   break;
                 case "DISCIPLINE":
                   _title = "Discipline";
                   _width = 150;
-                  _headerClass = "tag-grid-header";
                   break;
                 case "CLASS_NAME":
                   _title = "CFIHOS Tag Classification";
                   _width = 200;
-                  _headerClass = "tag-grid-header";
                   break;
                 default:
                   _title = key;
@@ -644,8 +561,6 @@ export class ARMInconsistencyReportComponent implements OnInit {
                 field: key,
                 title: _title,
                 width: _width,
-                headerClass: _headerClass || "tag-grid-header-nocolor",
-                class: _class || "grid-cell",
                 type: "text"
               };
             });
