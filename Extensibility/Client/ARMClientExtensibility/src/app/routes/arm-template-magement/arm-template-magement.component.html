@@ -4,9 +4,10 @@
             class="arm-button" (itemClick)="onExportTemplateButtonClick($event)" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
             EXPORT TEMPLATE
         </kendo-dropdownbutton>
-        <button kendoButton themeColor="primary" class="arm-button" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
+        <button kendoButton (click)="onConvertClicked()" themeColor="primary" class="arm-button" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
             CONVERT TO LOADING TEMPLATE
         </button>
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
     </div>
     <div style="height: calc(100vh - 46px); display: flex; margin-left: 10px;">
         <div style="flex: 1; overflow: auto; min-height: 0;">

@@ -73,7 +73,7 @@ namespace ARMCustomAPI.Services
 
             //return await query.OrderBy(x => x.NAME).ToListAsync();
 
-            string whereClause = $" AND TAGOBJ.CONFIG = {completenessDetailsRequest.config}";
+            string whereClause = $" AND TAGOBJ.CONFIG = '{completenessDetailsRequest.config}'";
 
             // classificationName 조건 추가 (배열이 비어있지 않을 때만)
             if (completenessDetailsRequest.classificationName != null && completenessDetailsRequest.classificationName.Any())
@@ -96,6 +96,7 @@ namespace ARMCustomAPI.Services
                     , TAGOBJ.OBJUID AS UID
                     , TAGOBJ.OBJNAME AS NAME
                     , TAGOBJ.CONFIG AS CONFIG
+                    , '' AS DISCIPLINE
                    	, CLASS.STRVALUE AS CLASS_NAME
                    	, TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID
                    	, CASE 
