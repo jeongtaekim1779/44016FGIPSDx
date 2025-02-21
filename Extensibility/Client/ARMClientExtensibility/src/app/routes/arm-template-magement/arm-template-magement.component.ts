@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Component, OnInit, ViewEncapsulation } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { MessageService } from "primeng/api";
 
 import { IContextInfo } from "../../interfaces/icontext-info";
@@ -24,6 +24,7 @@ export class ARMTemplateManagementComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   /* added */
+  @ViewChild('fileInput') fileInput!: ElementRef;
   public fileCsvSVG: SVGIcon = fileCsvIcon;
   public downloadSVG: SVGIcon = downloadIcon;
   public excelSVG: SVGIcon = fileExcelIcon;
@@ -315,19 +316,13 @@ export class ARMTemplateManagementComponent implements OnInit {
   private exportTemplate(workbook: ExcelJS.Workbook, fileName: string) {
     const _workbook = workbook;
 
-    // 파일로 다운로드
     _workbook.xlsx.writeBuffer().then(buffer => {
-      const blob = new Blob([buffer], { type: 'application/octet-stream' });
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = fileName;
       link.click();
     });
-
-    // workbook.xlsx.writeBuffer().then((buffer: any) => {
-    //   const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-    //   saveAs(blob, `Tag_Template_${this.selectedKeys}.xlsx`);
-    // });
   }
 
   private getClassNameByUID(classUid: string): string {
@@ -470,7 +465,113 @@ export class ARMTemplateManagementComponent implements OnInit {
     return false;
   }
 
-  public convertToCSV() {
+  public onConvertClicked() {
+    this.fileInput.nativeElement.click();
+  }
 
+  public onFileSelected(event: Event) {
+    const supportedFileExtensionList: string[] = ["xlsx"];
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      const fileExtension = this.getFileExtensionFromFile(file);
+
+      if (supportedFileExtensionList.includes(fileExtension)) {
+        this.readExcelAndExportInvertedTemplate(file);
+      } else {
+        this.clientCommunicationService.showMessage("Only file in XLSX format is supported.");
+      }
+    }
+  }
+
+  private getFileExtensionFromFile(file: File): string {
+    const fileName = file.name;
+    const firstDotIndex = fileName.indexOf(".");
+    return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+  }
+
+  public async readExcelAndExportInvertedTemplate(file: File) {
+    const workbook = new ExcelJS.Workbook();
+    const arrayBuffer = await file.arrayBuffer();
+    await workbook.xlsx.load(arrayBuffer);
+
+    const worksheet = workbook.worksheets[0]; // 첫 번째 시트 사용
+
+    let tagNumberRowIndex: number | null = null;
+    let lastRowIndex = worksheet.rowCount;
+    let lastColumnIndex = 0;
+
+    // 1. A열에서 'Tag Number' 찾기
+    for (let rowIndex = 1; rowIndex <= lastRowIndex; rowIndex++) {
+      const cellValue = worksheet.getCell(`A${rowIndex}`).value;
+      if (cellValue === 'Tag Number') {
+        tagNumberRowIndex = rowIndex;
+        break;
+      }
+    }
+
+    // 2. 마지막 행 인덱스
+    for (let i = worksheet.rowCount; i > 0; i--) {
+      if (worksheet.getRow(i).actualCellCount > 0) {
+        lastRowIndex = i;
+        break;
+      }
+    }
+
+    // 3. Tag Number가 있는 행의 마지막 열 찾기
+    if (tagNumberRowIndex !== null) {
+      const row = worksheet.getRow(tagNumberRowIndex);
+      lastColumnIndex = row.cellCount; // 해당 행에서 데이터가 있는 마지막 열의 인덱스
+    }
+
+    if (tagNumberRowIndex === lastRowIndex) {
+      alert("No data found");
+      return;
+    }
+
+    const invertedData: any[] = [];
+    const columnRow = worksheet.getRow(tagNumberRowIndex);
+
+    for (let rowIndex = tagNumberRowIndex + 1; rowIndex <= lastRowIndex; rowIndex++) {
+      const row = worksheet.getRow(rowIndex);
+
+      for (let colIndex = 3; colIndex <= lastColumnIndex; colIndex++) {
+        const value = row.getCell(colIndex).value;
+        if (value) {
+          invertedData.push({
+            "plant code": this.createConfigUID.replace("PR_", ""),
+            "tag name": row.getCell(1).value,
+            "property name": columnRow.getCell(colIndex).value,
+            "property value": value,
+            "property value uom": ""
+          });
+        }
+      }
+    }
+    this.exportToCSV(invertedData);
+  }
+
+  private escapeCSV(value: string): string {
+    if (value.includes('"') || value.includes(',')) {
+      return `"${value.replace(/"/g, '""')}"`;
+    }
+    return value;
+  }
+
+  private exportToCSV(data: any[]) {
+    const header = ['plant code', 'tag name', 'property name', 'property value', 'property value uom'];
+
+    const rows = data.map(item =>
+      header.map(field => this.escapeCSV(item[field] || ''))
+    );
+
+    const csvContent = [
+      header.join(','),
+      ...rows.map(row => row.join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+    saveAs(blob, 'invertedData.csv');
   }
 }
