@@ -7,9 +7,6 @@
     "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"],
     "ignoreSPIDDisciplineList": [ "Electrical", "Civil", "Architecture" ]
   },
-  "discipline5DObject": {
-    "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]
-  },
   "_comment2": "****** objects settings for VI report objects ******",
   "viObjectDefs": [
     {
@@ -72,36 +69,6 @@
       "namePropertyDef": "ARM4DEquipment4DNumber",
       "relDefCreationList": [
         { "reldef": "ARM4DEquipmentFDWTag", "viObjectClassDefName": "ARM4DEquipment", "tagPropertyUID": "ARM4DNumber", "viObjectPropertyNameForTagValue": "ARM4DEquipment4DNumber" }
-      ],
-      "nestedPropertyList": []
-    },
-    {
-      "objectName": "5D Object Civil",
-      "classDefName" : "ARM5DObjectCivil",
-      "columnSetName": "ARM5DCivil",
-      "namePropertyDef": "ARM5DObjCivilName",
-      "relDefCreationList": [
-        { "reldef": "ARM5DCivilFDWTag", "viObjectClassDefName": "ARM5DObjectCivil", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjCivilName" }
-      ],
-      "nestedPropertyList": []
-    },
-    {
-      "objectName": "5D Object Steel Struture",
-      "classDefName" : "ARM5DObjectSteelStructure",
-      "columnSetName": "ARM5DSteelStructure",
-      "namePropertyDef": "ARM5DObjSteelStructureConsistencyTag",
-      "relDefCreationList": [
-        { "reldef": "ARM5DSteelStructureFDWTag", "viObjectClassDefName": "ARM5DObjectSteelStructure", "tagPropertyUID": "ARMConsistencyTag", "viObjectPropertyNameForTagValue": "ARM5DObjSteelStructureConsistencyTag" }
-      ],
-      "nestedPropertyList": []
-    },
-    {
-      "objectName": "5D Object Mechanical",
-      "classDefName" : "ARM5DObjectMechanical",
-      "columnSetName": "ARM5DMechanical",
-      "namePropertyDef": "ARM5DObjMechanicalItemNo",
-      "relDefCreationList": [
-        { "reldef": "ARM5DMechanicalFDWTag", "viObjectClassDefName": "ARM5DObjectMechanical", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjMechanicalItemNo" }
       ],
       "nestedPropertyList": []
     }
