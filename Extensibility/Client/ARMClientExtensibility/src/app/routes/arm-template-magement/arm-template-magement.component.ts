@@ -32,7 +32,8 @@ export class ARMTemplateManagementComponent implements OnInit {
   public classPropertyList: any[] = [];
   public selectedClassPropertyList: any[] = [];
   public tagClassification: any[] = [];
-  public tagClassificationLevel3List: string[] = [];
+  public tagClassification2: any[] = [];
+  public tagClassificationLevel3List: any[] = [];
   public expandedKeys: any[] = [];
   public checkedKeys: any[] = [];
   public selectedKeys: any[] = [];
@@ -75,6 +76,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     this.GetClassificationTree().subscribe(
       (response) => {
         this.tagClassification.push(response);
+        this.tagClassification2 = this.flattenClassificationList(this.tagClassification);
         this.clientCommunicationService.showLoadingIndicator(false);
         if (this.tagClassification.length > 0) {
           this.expandedKeys = this.getInitialExpandedKeyByClassificationLevel2(this.tagClassification);
@@ -128,16 +130,179 @@ export class ARMTemplateManagementComponent implements OnInit {
         alert("Please select a tag classification level 3.");
       }
     }
+
+    const includeTagData = window.confirm("Do you want to extract the template including existing tag data?");
+
+    this.createAndExportTemplate(selectedButtonText === "Export mandatory properties only", includeTagData)
+  }
+
+  private async createAndExportTemplate(mandatoryOnly: boolean, includeTagData: boolean) {
+    this.clientCommunicationService.showLoadingIndicator(true);
+
+    let _workbook: ExcelJS.Workbook;
+
+    // create workbook
+    _workbook = await this.createWorkbook(mandatoryOnly, includeTagData);
+
+    // Set File Name
+    const datePipe = new DatePipe('en-US');
+    const formattedDate = datePipe.transform(new Date(), 'yyyyMMdd-HHmmss');
+    const classificationName = this.getDisplayNameByUID(this.selectedKeys[0]);
+    const fileName = `Tag_Template_${classificationName}_${formattedDate}.xlsx`;
+
+    this.exportTemplate(_workbook, fileName);
+
+    this.clientCommunicationService.showLoadingIndicator(false);
   }
 
   private downloadTemplate() {
     const workbook = new ExcelJS.Workbook();
-    const worksheet = workbook.addWorksheet('My Sheet');
+    const worksheet = workbook.addWorksheet('Sheet');
+
+    // uniquePropertyList
+    const currentClassLevel3Name = this.getDisplayNameByUID(this.selectedKeys[0]);
+    const uniquePropertyList: any[] = this.getUniquePropertyListForClassLevel3(mandatoryOnly);
+
+    // 1. 헤더 컬럼 세팅
+    const columns: string[]= ["Tag Number", "Type", ...uniquePropertyList.map(x => x.PROPERTY_DISPLAYNAME)];
+    for (let i = 1; i <= uniquePropertyList.length + 2; i++) {
+      worksheet.getColumn(i).width = 25;
+    }
+
+    const columnRow = worksheet.addRow(columns);
+    columnRow.eachCell((cell) => {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'D3D3D3' }
+      };
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+    });
+
+    // 2. 참조용 클래스별 속성 세팅
+    let classRefData: any[] = [];
+    const uniqueSubClassNameList = [...new Set(this.selectedClassPropertyList.map(item => item.CLASS_NAME))].sort();
+
+    for (const classProperty of uniqueSubClassNameList) {
+      let newRow: any = {};
+      newRow["parentClass"] = currentClassLevel3Name;
+      newRow["class"] = classProperty;
+      for (const propertyObj of uniquePropertyList) {
+        const find = this.selectedClassPropertyList.find(
+          x => x.CLASS_NAME === newRow["class"] && x.PROPERTY_DISPLAYNAME === propertyObj.PROPERTY_DISPLAYNAME && x.IS_MANDATORY === "Y");
+        newRow[propertyObj.PROPERTY_DISPLAYNAME] = find? "R" : "";
+      }
+      classRefData.push(newRow);
+    }
+
+    classRefData.forEach((item) => {
+      const rowData = [
+        item.parentClass,
+        item.class,
+        ...uniquePropertyList.map(propertyObj => item[propertyObj.PROPERTY_DISPLAYNAME] || "")
+      ];
+
+      const row = worksheet.addRow(rowData);
+      row.eachCell((cell) => {
+        cell.alignment = { vertical: 'middle', horizontal: 'center' };
+        cell.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: { argb: 'FFFFE0' }
+        };
+        cell.border = {
+          top: { style: 'thin' },
+          left: { style: 'thin' },
+          bottom: { style: 'thin' },
+          right: { style: 'thin' }
+        };
+      });
+    });
+
+    worksheet.mergeCells(`A2:A${classRefData.length + 1}`);
+
+    // 3. 태그 데이터 세팅
+    if (includeTagData) {
+      try {
+        let tagData: any[] = [];
+        const dataResult = await firstValueFrom(this.getCompletenessTagDetails(uniqueSubClassNameList, ["Name", ...uniquePropertyList.map(x => x.PROPERTY_UID)]));
+
+        const uniqueTagTypes: string[] = Array.from(new Set(dataResult.map(item => item["CLASS_NAME"])));
+        const uniqueTagData = Array.from(
+          new Map(dataResult.map(item => [`${item.NAME}-${item.CLASS_NAME}`, item])).values()
+        ).map(item => ({
+          NAME: item.NAME,
+          CLASS_NAME: item.CLASS_NAME
+        }));
+
+        const sortedDataResult = uniqueTagData.sort((a, b) => a.NAME.localeCompare(b.NAME));
+
+        for (const tag of sortedDataResult) {
+          let newRow: any = {};
+          newRow["Tag Number"] = tag["NAME"];
+          newRow["Type"] = tag["CLASS_NAME"];
+          for (const propertyObj of uniquePropertyList) {
+            const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObj.PROPERTY_UID);
+            const value = find? find.PROPERTY_UOM? `${find.PROPERTY_VALUE} ${find.PROPERTY_UOM}` : `${find.PROPERTY_VALUE}` : "";
+            newRow[propertyObj.PROPERTY_DISPLAYNAME] = value;
+          }
+          tagData.push(newRow);
+        }
+
+        tagData.forEach((item) => {
+          const dataRow = [
+            item["Tag Number"],
+            item["Type"],
+            ...uniquePropertyList.map(propertyObj => item[propertyObj.PROPERTY_DISPLAYNAME] || "")
+          ];
+
+          const row = worksheet.addRow(dataRow);
+          row.eachCell((cell) => {
+            cell.alignment = { vertical: 'middle' };
+            cell.border = {
+              top: { style: 'thin' },
+              left: { style: 'thin' },
+              bottom: { style: 'thin' },
+              right: { style: 'thin' }
+            };
+          });
+        });
+
+        // reference row's type to color blue if tag data exists
+        if (uniqueTagTypes.length > 0) {
+          for (let rowIndex = 2; rowIndex <= classRefData.length + 1; rowIndex++) {
+            const cell = worksheet.getCell(`B${rowIndex}`);
+
+            if (uniqueTagTypes.includes(cell.value as string)) {
+              cell.font = { color: { argb: '0000FF' } };
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
+
+    return workbook;
+  }
+
+  private exportTemplate(workbook: ExcelJS.Workbook, fileName: string) {
+    const _workbook = workbook;
 
     workbook.xlsx.writeBuffer().then((buffer: any) => {
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       saveAs(blob, `test.xlsx`);
     });
+  }
+
+  public getDisplayNameByUID(classUid: string): string {
+    return this.tagClassification2.find(item => item.UID === classUid)?.Name ?? "N/A";
   }
 
   public getInitialExpandedKeyByClassificationLevel2(classification: any): string[] {
@@ -172,12 +337,29 @@ export class ARMTemplateManagementComponent implements OnInit {
     return uids;
   }
 
-  public onSelectionChange(event: TreeItem): void {
-    this.clientCommunicationService.showLoadingIndicator(true);
+
+  public flattenClassificationList(data: any[]): any[] {
+    let result: any[] = [];
+
+    for (const item of data) {
+      result.push(item);
+
+      if (item.ClassificationExpansions) {
+        result = result.concat(this.flattenClassificationList(item.ClassificationExpansions));
+      }
+    }
+
+    return result;
+  }
+
+  public onSelectionChange(event: TreeItem) {
     this.selectedClassPropertyList = [];
     let _selectedClassPropertyList = [];
 
     const expandedClassList: any[] = this.getExpandedItems(event.dataItem);
+
+    if (expandedClassList[0].UID === "FTC_TAG_1") return;
+
     _selectedClassPropertyList = this.classPropertyList.filter(item =>
       expandedClassList.some(expandedItem => expandedItem.UID === item.CLASS_UID)
     );
@@ -199,7 +381,6 @@ export class ARMTemplateManagementComponent implements OnInit {
     });
 
     this.selectedClassPropertyList = _selectedClassPropertyList;
-    this.clientCommunicationService.showLoadingIndicator(false);
   }
 
   private getExpandedItems(item: any): any[] {
@@ -276,18 +457,111 @@ export class ARMTemplateManagementComponent implements OnInit {
     return false;
   }
 
-  public convertToCSV() {
-    const file = this.files[0];
-    const reader = new FileReader();
+  public onConvertClicked() {
+    this.fileInput.nativeElement.click();
+  }
 
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      const data = new Uint8Array(e.target.result as ArrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array' });
+  public onFileSelected(event: Event) {
+    const supportedFileExtensionList: string[] = ["xlsx"];
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      const fileExtension = this.getFileExtensionFromFile(file);
+      input.value = '';
+      if (supportedFileExtensionList.includes(fileExtension)) {
+        this.readExcelAndExportInvertedTemplate(file);
+      } else {
+        this.clientCommunicationService.showMessage("Only file in XLSX format is supported.");
+      }
+    }
+  }
+
+  private getFileExtensionFromFile(file: File): string {
+    const fileName = file.name;
+    const firstDotIndex = fileName.indexOf(".");
+    return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+  }
+
+  public async readExcelAndExportInvertedTemplate(file: File) {
+    const workbook = new ExcelJS.Workbook();
+    const arrayBuffer = await file.arrayBuffer();
+    await workbook.xlsx.load(arrayBuffer);
 
       const firstSheetName = workbook.SheetNames[0];
       const worksheet = workbook.Sheets[firstSheetName];
 
-      const csvString = XLSX.utils.sheet_to_csv(worksheet);
+    let tagNumberRowIndex: number | null = null;
+    let lastRowIndex = worksheet.rowCount;
+    let lastColumnIndex = 0;
+
+    // 1. Tag Data 시작 행 인덱스
+    for (let rowIndex = 2; rowIndex <= lastRowIndex; rowIndex++) {
+      const cell = worksheet.getCell(`A${rowIndex}`);
+
+      if (!cell.isMerged) {
+        tagNumberRowIndex = rowIndex;
+        break; // 병합되지 않은 첫 번째 행 찾으면 종료
+      }
+    }
+
+    // 2. 마지막 행 인덱스
+    for (let i = worksheet.rowCount; i > 0; i--) {
+      if (worksheet.getRow(i).actualCellCount > 0) {
+        lastRowIndex = i;
+        break;
+      }
+    }
+
+    // 3. Tag Number가 있는 행의 마지막 열 찾기
+    if (tagNumberRowIndex !== null) {
+      const row = worksheet.getRow(tagNumberRowIndex);
+      lastColumnIndex = row.cellCount;
+    }
+
+    if (tagNumberRowIndex === lastRowIndex) {
+      alert("No data found");
+      return;
+    }
+
+    const invertedData: any[] = [];
+    const columnRow = worksheet.getRow(1);
+
+    for (let rowIndex = tagNumberRowIndex; rowIndex <= lastRowIndex; rowIndex++) {
+      const row = worksheet.getRow(rowIndex);
+
+      for (let colIndex = 3; colIndex <= lastColumnIndex; colIndex++) {
+        const propertyValue = row.getCell(colIndex).value;
+        const propertyName = columnRow.getCell(colIndex).value.toString();
+        if (propertyValue) {
+          invertedData.push({
+            "plant code": this.createConfigUID.replace("PR_", ""),
+            "tag name": row.getCell(1).value,
+            "property name": this.getPropertyDefUIDForSDVByPropertyName(propertyName),
+            "property value": propertyValue,
+            "property value uom": ""
+          });
+        }
+      }
+    }
+    this.exportToCSV(invertedData);
+  }
+
+  private escapeCSV(value: string): string {
+    if (value.includes('"') || value.includes(',')) {
+      return `"${value.replace(/"/g, '""')}"`;
+    }
+    return value;
+  }
+
+  private exportToCSV(data: any[]) {
+    const header = ['plant code', 'tag name', 'property name', 'property value', 'property value uom'];
+
+    const rows = data.map(item =>
+      header.map(field => {
+        const value = item[field];
+        return `"${(value ?? '').toString().replace(/"/g, '""')}"`;
+      })
+    );
 
       const csvBlob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvString], { type: 'text/csv; charset=utf-8' });
 
@@ -303,5 +577,9 @@ export class ARMTemplateManagementComponent implements OnInit {
     };
 
     reader.readAsArrayBuffer(file);
+  }
+
+  private getPropertyDefUIDForSDVByPropertyName(propertyName: string): string {
+    return this.classPropertyList.find(x => x.PROPERTY_DISPLAYNAME === propertyName)?.PROPERTY_UID + "_SDV" || "";
   }
 }

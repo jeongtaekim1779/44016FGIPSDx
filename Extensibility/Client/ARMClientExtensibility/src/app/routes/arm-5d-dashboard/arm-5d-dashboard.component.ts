@@ -11,6 +11,8 @@ import { SelectEvent } from "@progress/kendo-angular-layout";
 import { LegendItemClickEvent, PlotAreaClickEvent, SeriesClickEvent, SeriesLabelsContentArgs } from "@progress/kendo-angular-charts";
 import { IntlService } from "@progress/kendo-angular-intl";
 import { CompositeFilterDescriptor, FilterDescriptor, GroupDescriptor, filterBy, groupBy } from '@progress/kendo-data-query';
+import { SVGIcon, chevronDoubleUpIcon, fileExcelIcon, questionCircleIcon } from "@progress/kendo-svg-icons";
+import { NotificationService } from "@progress/kendo-angular-notification";
 
 interface PieData {
   category: string;
@@ -28,16 +30,17 @@ export class ARM5DDashboardComponent implements OnInit {
   public contextInfo: string;
   private contextInfoResponse: IContextInfo;
 
+  //#region variables
 
-  //Get Discipline5DObject from settins.json
+
+  public discipline: string;
   public settingsDiscipline5DObject: any;
-  public disciplineList: Array<string> = []; // JSON 데이터로 채울 배열
-
-  public columnItems: any[] = [];
-  public _5dObjectsDefs: any[] = [];
+  public disciplineList: Array<string> = [];
 
   public configList: any[] = [];
   public currentCreateConfigUID: string = "";
+
+  public columnItems: any[] = [];
 
   public tab5DObjectTitle: string = '';
   public chart5DObjectTitle: string = '';
@@ -50,7 +53,6 @@ export class ARM5DDashboardComponent implements OnInit {
   public chartCategoryData: any[];
 
   public pieDataTemp: PieData[] = [];
-
   public pieData = [];
 
   public distinctCategories: string[];
@@ -64,18 +66,21 @@ export class ARM5DDashboardComponent implements OnInit {
     filters: [],
   };
 
+  public fileExcelIcon: SVGIcon = fileExcelIcon;
+  //#endregion
+
   constructor(
     private clientCommunicationService: ClientCommunicationService,
     private messageService: MessageService,
     private settingsService: SettingsService,
     private httpClient: HttpClient,
     private intl: IntlService,
+    private notificationService: NotificationService
   ) {
     //this.clientCommunicationService.showLoadingIndicator(false);
     //Get Discipline5DObject
     this.settingsDiscipline5DObject = this.settingsService.settings.discipline5DObject;
     this.disciplineList = this.settingsDiscipline5DObject["discipline5DObjectList"];
-    this._5dObjectsDefs = this.settingsService.settings._5dObjectDefs;
     this.labelContent = this.labelContent.bind(this);
   }
 
@@ -98,34 +103,111 @@ export class ARM5DDashboardComponent implements OnInit {
     );
   }
 
+  public async init() {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    // get configs
+    try {
+      const result = await firstValueFrom(this.getConfigs());
+      if (result && result["value"]) {
+        this.configList = result["value"];
+        //console.log("this.configList ===> ", this.configList);
+        this.setCurrentConfigAndParentConfig();
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  //#region Event Start
+
   public selectionChange(value: any): void {
     //console.log("selectionChange ===> ", value);
     this.resetFilters();
     this.tab5DObjectTitle = value;
+    this.discipline = value;
     if("Civil" == value){
       this.loadColumnSetsAndColumItems("ARM5DCivil");
-      this.search5DObjects(value);
+      this.search5DObjects();
     }
     else if("Steel Structure" == value){
       this.loadColumnSetsAndColumItems("ARM5DSteelStructure");
-      this.search5DObjects(value);
+      this.search5DObjects();
     }
     else if("Mechanical" == value){
       this.loadColumnSetsAndColumItems("ARM5DMechanical");
-      this.search5DObjects(value);
+      this.search5DObjects();
     }
   }
 
-  private getDistinctCategories(discipline: string): void {
+  public labelContent(args: SeriesLabelsContentArgs): string {
+    // return `${args.dataItem.category}  ${this.intl.formatNumber(args.dataItem.value, "p2")} : ${args.dataItem.text}`;
+    return `${args.dataItem.category} : ${args.dataItem.text} (${this.intl.formatNumber(args.dataItem.value, "p2")})`;
+  }
+
+  public onSeriesClick(event: SeriesClickEvent) {
+    const category = event.category;
+    // const value = event.value;
+    // Perform actions based on the clicked segment
+    //console.log(`Clicked on category: ${category}, value: ${value}`);
+
+    let field = "";
+    if(this.discipline == "Civil"){
+      field = "ARM5DObjCivilCategories"
+    }
+    else if(this.discipline == "Steel Structure"){
+      field = "ARM5DObjSteelStructureCategories"
+    }
+    else if(this.discipline == "Mechanical"){
+      field = "ARM5DObjMechanicalCategories"
+    }
+
+    this.resetFilters();
+    const nameFilter: FilterDescriptor = {
+      field: field,
+      operator: "contains",
+      value: category
+    };
+    this.filter.filters.push(nameFilter);
+    this.filterChange(this.filter);
+
+    this.showNotification(`Filter done by [ ${event.category} ].`);
+  }
+
+  public onTabSelect(e: SelectEvent): void {
+    //console.log(e);
+    this.showNotification(`Tab selected by [ ${e.title} ].`)
+    // if(1 == e.index){
+    //   //Set Tags to Grid
+    //   this.setTagsToGrid();
+    // }
+  }
+  //#endregion Event End
+
+
+  //#region Method Start
+
+  public showNotification(msg: string): void {
+    this.notificationService.show({
+      content: msg,
+      hideAfter: 600,
+      position: { horizontal: "center", vertical: "top" },
+      animation: { type: "fade", duration: 1000 },
+      type: { style: "success", icon: true },
+    });
+  }
+
+  private getDistinctCategories(): void {
     let categories = [];
 
-    if("Civil" == discipline){
+    if("Civil" == this.discipline){
       categories = this._5DObjects.map(obj => obj['ARM5DObjCivilCategories']);
     }
-    else if("Steel Structure" == discipline){
+    else if("Steel Structure" == this.discipline){
       categories = this._5DObjects.map(obj => obj['ARM5DObjSteelStructureCategories']);
     }
-    else if("Mechanical" == discipline){
+    else if("Mechanical" == this.discipline){
       categories = this._5DObjects.map(obj => obj['ARM5DObjMechanicalCategories']);
     }
 
@@ -133,30 +215,30 @@ export class ARM5DDashboardComponent implements OnInit {
     this.distinctCategories = Array.from(new Set(categories));
   }
 
-  private calculateTotalCost(discipline: string): void {
-    if("Civil" == discipline){
+  private calculateTotalCost(): void {
+    if("Civil" == this.discipline){
       this.totalCost = this._5DObjects.reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjCivilTotalCost']), 0);
     }
-    else if("Steel Structure" == discipline){
+    else if("Steel Structure" == this.discipline){
       this.totalCost = this._5DObjects.reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjSteelStructureTotalCost']), 0);
     }
-    else if("Mechanical" == discipline){
+    else if("Mechanical" == this.discipline){
       this.totalCost = this._5DObjects.reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjMechanicalTotalCost']), 0);
     }
   }
 
-  private calculateSumCostByCategories(discipline: string, category: string): void {
-    if("Civil" == discipline){
+  private calculateSumCostByCategories(category: string): void {
+    if("Civil" == this.discipline){
       this.calTotalCost = this._5DObjects
       .filter(obj => obj['ARM5DObjCivilCategories'] === category) // Filter by 'category'
       .reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjCivilTotalCost']), 0); // Sum the costs
     }
-    else if("Steel Structure" == discipline){
+    else if("Steel Structure" == this.discipline){
       this.calTotalCost = this._5DObjects
       .filter(obj => obj['ARM5DObjSteelStructureCategories'] === category) // Filter by 'category'
       .reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjSteelStructureTotalCost']), 0); // Sum the costs
     }
-    else if("Mechanical" == discipline){
+    else if("Mechanical" == this.discipline){
       this.calTotalCost = this._5DObjects
       .filter(obj => obj['ARM5DObjMechanicalCategories'] === category) // Filter by 'category'
       .reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjMechanicalTotalCost']), 0); // Sum the costs
@@ -169,105 +251,25 @@ export class ARM5DDashboardComponent implements OnInit {
     return isNaN(num) ? 0 : num;
   }
 
-  public labelContent(args: SeriesLabelsContentArgs): string {
-    // return `${args.dataItem.category}  ${this.intl.formatNumber(args.dataItem.value, "p2")} : ${args.dataItem.text}`;
-    return `${args.dataItem.category} : ${args.dataItem.text} (${this.intl.formatNumber(args.dataItem.value, "p2")})`;
-  }
-
   public resetFilters() {
     this.filter = {
       logic: "and",
       filters: []
     };
 
-    this.filterChange(this.filter, this.tab5DObjectTitle);
+    this.filterChange(this.filter);
   }
 
-  public async onSeriesClick(event: SeriesClickEvent): Promise<void> {
-    this.clientCommunicationService.showLoadingIndicator(true);
-
-    const category = event.category;
-    const value = event.value;
-    // Perform actions based on the clicked segment
-    console.log(`Clicked on category: ${category}, value: ${value}`);
-
-    let discipline = this.tab5DObjectTitle;
-    let field = "";
-    if(discipline == "Civil"){
-      field = "ARM5DObjCivilCategories"
-    }
-    else if(discipline == "Steel Structure"){
-      field = "ARM5DObjSteelStructureCategories"
-    }
-    else if(discipline == "Mechanical"){
-      field = "ARM5DObjMechanicalCategories"
-    }
-
-    this.resetFilters();
-    const nameFilter: FilterDescriptor = {
-      field: field,
-      operator: "contains",
-      value: category
-    };
-    this.filter.filters.push(nameFilter);
-    this.filterChange(this.filter, discipline);
-
-    this.clientCommunicationService.showLoadingIndicator(false);
-  }
-
-  public filterChange(filter: CompositeFilterDescriptor, discipline:string): void {
+  public filterChange(filter: CompositeFilterDescriptor): void {
     this.filter = filter;
-    console.log("this._5DObjects ===> ", this._5DObjects);
-    console.log("filterBy(this._5DObjectsFiltered, this.filter) ===> ", filterBy(this._5DObjectsFiltered, this.filter));
+    //console.log("this._5DObjects ===> ", this._5DObjects);
+    //console.log("filterBy(this._5DObjectsFiltered, this.filter) ===> ", filterBy(this._5DObjectsFiltered, this.filter));
+    if(this._5DObjectsFiltered == undefined)
+      return;
+
     this._5DObjects = filterBy(this._5DObjectsFiltered, this.filter);
-
     //Set Filtered Tag List to Grid
-    this.setTagsToGrid(discipline);
-  }
-
-  public onTabSelect(e: SelectEvent): void {
-    console.log(e);
-  }
-
-  public async init() {
-    this.clientCommunicationService.showLoadingIndicator(true);
-    // this.loadColumnSetsAndColumItems("ARM5DCivil");
-    // this.search5DObjects("ARM5DCivilLists", "Civil");
-
-    // get configs
-    try {
-      const result = await firstValueFrom(this.getConfigs());
-      if (result && result["value"]) {
-        this.configList = result["value"];
-        console.log("this.configList ===> ", this.configList);
-        this.setCurrentConfigAndParentConfig();
-      }
-    } catch (error) {
-      console.error('Error:', error);
-    }
-
-    this.clientCommunicationService.showLoadingIndicator(false);
-  }
-
-  // public async init() {
-  //   try {
-  //     const result = await firstValueFrom(this.getConfigs());
-  //     if (result && result["value"]) {
-  //       this.configList = result["value"];
-  //     }
-  //   } catch (error) {
-  //     console.error('Error:', error);
-  //   }
-  // }
-
-  // public getConfigs(): Observable<any> {
-  //   const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs?$orderby=DisplayName&$filter=ParentUID eq 'PL_FGIP' and QuerySelected eq true`;
-  //   return this.httpClient.get(url);
-  // }
-
-  public getConfigs(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
-    return this.httpClient.get(url);
+    this.setTagsToGrid();
   }
 
   public setCurrentConfigAndParentConfig(): void {
@@ -275,11 +277,10 @@ export class ARM5DDashboardComponent implements OnInit {
 
     if (createScopeSelected) {
       this.currentCreateConfigUID =  createScopeSelected.ConfigUID;
-      console.log("this.currentCreateConfigUID ===> ", this.currentCreateConfigUID);
+      //console.log("this.currentCreateConfigUID ===> ", this.currentCreateConfigUID);
     }
   }
 
-  //#region ColumnSet
   public loadColumnSetsAndColumItems(columnSetName: string): void {
     // this.clientCommunicationService.showLoadingIndicator(true);
     this.getColumnSet(columnSetName).subscribe(
@@ -291,7 +292,7 @@ export class ARM5DDashboardComponent implements OnInit {
               if (response || response["value"] || response["value"][0]) {
 
                 this.columnItems = response["value"];
-                console.log('this.columnItems === > ', this.columnItems);
+                //console.log('this.columnItems === > ', this.columnItems);
             }
           },
           (error) => {
@@ -308,49 +309,38 @@ export class ARM5DDashboardComponent implements OnInit {
     );
   }
 
-  public getColumnSet(columnSetName: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq '${columnSetName}'&$top=1000`;
-    return this.httpClient.get(url);
-  }
-
-  public getSPFColumnSetColumnItem12(columnSetOBID: string): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${columnSetOBID}')/SPFColumnSetColumnItem_12?$top=1000&$orderby=OrderValue`;
-    return this.httpClient.get(url);
-  }
-  //#endregion
-
-  public setTagsToGrid(discipline: string){
+  public setTagsToGrid() {
     //Set Tags to Grid
     let tagListFrom5DObjects: any[] = [];
-    if("Civil" == discipline){
+    if("Civil" == this.discipline){
       tagListFrom5DObjects = this._5DObjects.map(item => item.ARM5DCivilFDWTag_12);
     }
-    else if("Steel Structure" == discipline){
+    else if("Steel Structure" == this.discipline){
       tagListFrom5DObjects = this._5DObjects.map(item => item.ARM5DSteelStructureFDWTag_12);
     }
-    else if("Mechanical" == discipline){
+    else if("Mechanical" == this.discipline){
       tagListFrom5DObjects = this._5DObjects.map(item => item.ARM5DMechanicalFDWTag_12);
     }
-    console.log('tagListFrom5DObjects ===> ', tagListFrom5DObjects);
+    //console.log('tagListFrom5DObjects ===> ', tagListFrom5DObjects);
     const tagsBy5DObjectsRels = tagListFrom5DObjects.map(subArray => subArray[0]);
-    console.log("tagsBy5DObjectsRels ===> ", tagsBy5DObjectsRels);
+    //console.log("tagsBy5DObjectsRels ===> ", tagsBy5DObjectsRels);
     this.tagList = tagsBy5DObjectsRels;
   }
 
-  public async search5DObjects(discipline: string): Promise<void> {
+  public async search5DObjects(): Promise<void> {
     this.clientCommunicationService.showLoadingIndicator(true);
 
     let objInterface = "";
     let objRelName = "";
-    if("Civil" == discipline){
+    if ("Civil" == this.discipline) {
       objInterface = "IARM5DObjectCivil";
       objRelName = "ARM5DCivilFDWTag";
     }
-    else if("Steel Structure" == discipline){
+    else if ("Steel Structure" == this.discipline) {
       objInterface = "IARM5DObjectSteelStruture";
       objRelName = "ARM5DSteelStructureFDWTag";
     }
-    else if("Mechanical" == discipline){
+    else if ("Mechanical" == this.discipline) {
       objInterface = "IARM5DObjectMechanical";
       objRelName = "ARM5DMechanicalFDWTag";
     }
@@ -371,86 +361,30 @@ export class ARM5DDashboardComponent implements OnInit {
         }
       }
 
-      //Set 5DObjects to Grid
-      this._5DObjects = _5DObjectList;
-      this._5DObjectsFiltered = _5DObjectList;
-      console.log('this._5DObjects ===> ', this._5DObjects);
-      //Show Chart
-      this.showPieChartBy5DObjects(discipline);
-      //Set Tags to Grid
-      this.setTagsToGrid(discipline);
-
+      if (_5DObjectList.length > 0) {
+        //Set 5DObjects to Grid
+        this._5DObjects = _5DObjectList;
+        this._5DObjectsFiltered = _5DObjectList;
+        //console.log('this._5DObjects ===> ', this._5DObjects);
+        //Show Chart
+        this.showPieChartBy5DObjects();
+        //Set Tags to Grid
+        this.setTagsToGrid();
+      }
     }
-
-
-    // this.get5DObjects(_5DObjectType).subscribe(
-    //   (response) => {
-    //     if (response || response["value"] || response["value"][0]) {
-    //       console.log("response ===> ", response);
-    //       //Set 5DObjects to Grid
-    //       this._5DObjects = response["value"];
-    //       this._5DObjectsFiltered = response["value"];
-    //       console.log('this._5DObjects ===> ', this._5DObjects);
-    //       //Show Chart
-    //       this.showPieChartBy5DObjects(discipline);
-    //       //Set Tags to Grid
-    //       this.setTagsToGrid(discipline);
-
-    //       //#region
-    //       // const allTagUniqueNames = Array.from(new Set(tagListFrom5DObjects.flatMap(subArray =>
-    //       //   subArray.map(tag => tag.Name)
-    //       // )));
-    //       // console.log("const allTagUniqueNames === > ", allTagUniqueNames); // Outputs all unique Name values
-    //     //   let accumulatedTagList: any[] = [];
-    //     //   let filter = '';
-    //     //   let count = 0;
-    //     //   for (const tagName of allTagUniqueNames) {
-    //     //     if ((count > 0 && count % 100 === 0) || (count === allTagUniqueNames.length - 1)) {
-    //     //       console.log("filter ===> ", filter);
-    //     //       this.getFDWTags(filter).subscribe(
-    //     //         (response) => {
-    //     //           if (response || response["value"] || response["value"][0]) {
-    //     //               //Set tagList to Grid
-    //     //               accumulatedTagList = accumulatedTagList.concat(response["value"]);
-    //     //               console.log("Accumulated Tag List ===>", accumulatedTagList);
-    //     //               this.tagList = accumulatedTagList;
-    //     //           }
-    //     //         },
-    //     //         (error) => {
-    //     //           console.error('Error:', error);
-    //     //           this.clientCommunicationService.showMessage(`Error fetching data : ${filter}.`);
-    //     //         }
-    //     //       );
-    //     //       filter = '';
-    //     //       //break;
-    //     //     }
-    //     //     if (filter) {
-    //     //       filter += ' or ';
-    //     //     }
-    //     //     filter += `Name eq '${tagName}'`;
-    //     //     count++;
-    //     //   }
-    //     //#endregion
-    //     }
-    //   },
-    //   (error) => {
-    //     console.error('Error:', error);
-    //     this.clientCommunicationService.showMessage(`Cannot find interfaceDef : ${_5DObjectType}.`);
-    //   }
-    // );
 
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
-  public showPieChartBy5DObjects(discipline: string): void{
-    this.getDistinctCategories(discipline);
+  public showPieChartBy5DObjects(): void{
+    this.getDistinctCategories();
     //console.log("Distinct Categories: ", this.distinctCategories);
-    this.calculateTotalCost(discipline);
+    this.calculateTotalCost();
     //console.log("Total Cost ===> ", this.totalCost); // Output the total cost
     this.pieDataTemp = [];
     for (const category of this.distinctCategories) {
       //console.log("category ===> ", category);
-      this.calculateSumCostByCategories(discipline, category);
+      this.calculateSumCostByCategories(category);
       //console.log("this.calTotalCost ===> ", this.calTotalCost);
       const percentage = this.calTotalCost / this.totalCost;
       //console.log("const percentage ===> ", percentage);
@@ -458,41 +392,30 @@ export class ARM5DDashboardComponent implements OnInit {
       this.pieDataTemp.push(newData);
     }
     //console.log("this.pieDataTemp ===> ", this.pieDataTemp);
-    this.chart5DObjectTitle = '[ ' + discipline + ' ] (5D) by Category';
+    this.chart5DObjectTitle = '[ ' + this.discipline + ' ] (5D) by Category';
     this.pieData = this.pieDataTemp;
+    //console.log("this.pieData ===> ", this.pieData);
   }
 
-  public get5DObjects(_5DObjectType: string): Observable<any> {
-    if("ARM5DCivilLists" == _5DObjectType){
-      const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectCivil'&$expand=ARM5DCivilFDWTag_12&$top=50000`;
-      const headers = new HttpHeaders({
-        "Accept": "application/vnd.intergraph.data+json",
-        "SPFConfigUID": this.currentCreateConfigUID
-        //'Accept': 'application/vnd.intergraph.columnset.CS_ARM5DCivil+json'
-      });
-      return this.httpClient.get(url, {headers});
-    }
-    else if("ARM5DSteelStructureLists" == _5DObjectType){
-      const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectSteelStruture'&$expand=ARM5DSteelStructureFDWTag_12&$top=50000`;
-      const headers = new HttpHeaders({
-        "Accept": "application/vnd.intergraph.data+json",
-        "SPFConfigUID": this.currentCreateConfigUID
-        //'Accept': 'application/vnd.intergraph.columnset.CS_ARM5DCivil+json'
-      });
-      return this.httpClient.get(url, {headers});
-    }
-    else if("ARM5DMechanicalLists" == _5DObjectType){
-      const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectMechanical'&$expand=ARM5DMechanicalFDWTag_12&$top=50000`;
-      const headers = new HttpHeaders({
-        "Accept": "application/vnd.intergraph.data+json",
-        "SPFConfigUID": this.currentCreateConfigUID
-        //'Accept': 'application/vnd.intergraph.columnset.CS_ARM5DCivil+json'
-      });
-      return this.httpClient.get(url, {headers});
-    }
-    else{
-      return of([]);
-    }
+  //#endregion Method End
+
+
+
+  //#region API_Call Start
+
+  public getConfigs(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
+    return this.httpClient.get(url);
+  }
+
+  public getColumnSet(columnSetName: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq '${columnSetName}'&$top=1000`;
+    return this.httpClient.get(url);
+  }
+
+  public getSPFColumnSetColumnItem12(columnSetOBID: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${columnSetOBID}')/SPFColumnSetColumnItem_12?$top=1000&$orderby=OrderValue`;
+    return this.httpClient.get(url);
   }
 
   public getObjects(objInterface: string, objRelName: string, skip: number): Observable<any> {
@@ -505,49 +428,14 @@ export class ARM5DDashboardComponent implements OnInit {
     return this.httpClient.get(url, { headers });
   }
 
-  // public get5DObjects(_5DObjectType: string): Observable<any> {
-  //   let url = '';
-  //   if("ARM5DCivilLists" == _5DObjectType){
-  //     url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectCivil'&$expand=ARM5DCivilFDWTag_12&$top=10000`;
-  //   }
-  //   else if("ARM5DSteelStructureLists" == _5DObjectType){
-  //     url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectSteelStruture'&$expand=ARM5DSteelStructureFDWTag_12&$top=10000`;
-  //   }
-  //   else if("ARM5DMechanicalLists" == _5DObjectType){
-  //     url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARM5DObjectMechanical'&$expand=ARM5DMechanicalFDWTag_12&$top=10000`;
-  //   }
-  //   const headers = new HttpHeaders({
-  //     'Accept': 'application/vnd.intergraph.data+json'
-  //   });
-  //   return this.httpClient.get(url, {headers});
-  // }
-
   public getFDWTags(filter: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Tags?$format=json&$top=100&$filter=(${filter})&$count=false`;
       const headers = new HttpHeaders({
-        'Accept': 'application/json, text/javascript, */*; q=0.01'
+        'Accept': 'application/json, text/javascript, */*; q=0.01',
+        "SPFConfigUID": this.currentCreateConfigUID
       });
       return this.httpClient.get(url, {headers});
   }
 
-  // public createVIReportObjectTagRel(reldef: string, viObjectOBID: string, tagOBID: string): Observable<any> {
-  //   const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${viObjectOBID}')/${reldef}_12/$ref`;
-
-  //   const headers = new HttpHeaders({
-  //     'Accept': 'application/vnd.intergraph.data+json',
-  //     "SPFConfigUID": this.currentCreateConfigUID
-  //   });
-
-  //   const body = {
-  //     "@odata.id": `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${tagOBID}')`
-  //   };
-
-  //   return this.httpClient.post(url, body, { headers });
-  // }
-
-  // public get5DObjects(_5DObjectType: string): Observable<any> {
-  //   const url = `${this.settingsService.settings.serverUrl}/v2/SDA/${_5DObjectType}?$format=json&$top=25&$filter=contains(Discipline,'*')&$count=false`;
-  //   return this.httpClient.get(url);
-  // }
-
+  //#endregion API_Call End
 }
