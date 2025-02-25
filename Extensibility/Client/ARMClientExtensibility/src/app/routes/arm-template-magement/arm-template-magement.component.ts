@@ -34,7 +34,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   public classPropertyList: any[] = [];
   public selectedClassPropertyList: any[] = [];
   public tagClassification: any[] = [];
-  public tagClassification2: any[] = [];
   public tagClassificationLevel3List: any[] = [];
   public expandedKeys: any[] = [];
   public checkedKeys: any[] = [];
@@ -91,7 +90,6 @@ export class ARMTemplateManagementComponent implements OnInit {
     this.GetClassificationTree().subscribe(
       (response) => {
         this.tagClassification.push(response);
-        this.tagClassification2 = this.flattenClassificationList(this.tagClassification);
         this.clientCommunicationService.showLoadingIndicator(false);
         if (this.tagClassification.length > 0) {
           this.expandedKeys = this.getInitialExpandedKeyByClassificationLevel2(this.tagClassification);
@@ -148,14 +146,12 @@ export class ARMTemplateManagementComponent implements OnInit {
       }
     }
 
-    const includeTagData = window.confirm("Do you want to extract the template including existing tag data?");
+    const includeTagData = window.confirm("Do you want to extract the template including the loaded tags and attributes?");
 
     this.createAndExportTemplate(selectedButtonText === "Export mandatory properties only", includeTagData)
   }
 
   private async createAndExportTemplate(mandatoryOnly: boolean, includeTagData: boolean) {
-    this.clientCommunicationService.showLoadingIndicator(true);
-
     let _workbook: ExcelJS.Workbook;
 
     // create workbook
@@ -164,12 +160,10 @@ export class ARMTemplateManagementComponent implements OnInit {
     // Set File Name
     const datePipe = new DatePipe('en-US');
     const formattedDate = datePipe.transform(new Date(), 'yyyyMMdd-HHmmss');
-    const classificationName = this.getDisplayNameByUID(this.selectedKeys[0]);
+    const classificationName = this.getClassNameByUID(this.selectedKeys[0]);
     const fileName = `Tag_Template_${classificationName}_${formattedDate}.xlsx`;
 
     this.exportTemplate(_workbook, fileName);
-
-    this.clientCommunicationService.showLoadingIndicator(false);
   }
 
   private getUniquePropertyListForClassLevel3(mandatoryOnly: boolean): any[] {
@@ -195,32 +189,11 @@ export class ARMTemplateManagementComponent implements OnInit {
     const worksheet = workbook.addWorksheet('Sheet');
 
     // uniquePropertyList
-    const currentClassLevel3Name = this.getDisplayNameByUID(this.selectedKeys[0]);
+    const currentClassLevel3Name = this.getClassNameByUID(this.selectedKeys[0]);
     const uniquePropertyList: any[] = this.getUniquePropertyListForClassLevel3(mandatoryOnly);
+    console.log(uniquePropertyList);
 
-    // 1. 헤더 컬럼 세팅
-    const columns: string[]= ["Tag Number", "Type", ...uniquePropertyList.map(x => x.PROPERTY_DISPLAYNAME)];
-    for (let i = 1; i <= uniquePropertyList.length + 2; i++) {
-      worksheet.getColumn(i).width = 25;
-    }
-
-    const columnRow = worksheet.addRow(columns);
-    columnRow.eachCell((cell) => {
-      cell.alignment = { vertical: 'middle', horizontal: 'center' };
-      cell.fill = {
-        type: 'pattern',
-        pattern: 'solid',
-        fgColor: { argb: 'D3D3D3' }
-      };
-      cell.border = {
-        top: { style: 'thin' },
-        left: { style: 'thin' },
-        bottom: { style: 'thin' },
-        right: { style: 'thin' }
-      };
-    });
-
-    // 2. 참조용 클래스별 속성 세팅
+    // 1. 클래스 참조 필드 지정
     let classRefData: any[] = [];
     const uniqueSubClassNameList = [...new Set(this.selectedClassPropertyList.map(item => item.CLASS_NAME))].sort();
 
@@ -260,15 +233,37 @@ export class ARMTemplateManagementComponent implements OnInit {
       });
     });
 
-    worksheet.mergeCells(`A2:A${classRefData.length + 1}`);
+    worksheet.mergeCells(`A1:A${classRefData.length}`);
 
-    // 3. 태그 데이터 세팅
+    // 컬럼 너비 지정
+    const columns: string[]= ["Tag Number", "Type", ...uniquePropertyList.map(x => x.PROPERTY_DISPLAYNAME)];
+    for (let i = 1; i <= uniquePropertyList.length + 2; i++) {
+      worksheet.getColumn(i).width = 25;
+    }
+
+    // 열 설정 및 헤더 스타일 지정
+    const columnRow = worksheet.addRow(columns);
+    columnRow.eachCell((cell) => {
+      cell.alignment = { vertical: 'middle', horizontal: 'center' };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'D3D3D3' }
+      };
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+    });
+
+    // 3. 태그 데이터
     if (includeTagData) {
       try {
         let tagData: any[] = [];
         const dataResult = await firstValueFrom(this.getCompletenessTagDetails(uniqueSubClassNameList, ["Name", ...uniquePropertyList.map(x => x.PROPERTY_UID)]));
 
-        const uniqueTagTypes: string[] = Array.from(new Set(dataResult.map(item => item["CLASS_NAME"])));
         const uniqueTagData = Array.from(
           new Map(dataResult.map(item => [`${item.NAME}-${item.CLASS_NAME}`, item])).values()
         ).map(item => ({
@@ -289,6 +284,7 @@ export class ARMTemplateManagementComponent implements OnInit {
           }
           tagData.push(newRow);
         }
+        console.log(tagData);
 
         tagData.forEach((item) => {
           const dataRow = [
@@ -309,16 +305,6 @@ export class ARMTemplateManagementComponent implements OnInit {
           });
         });
 
-        // reference row's type to color blue if tag data exists
-        if (uniqueTagTypes.length > 0) {
-          for (let rowIndex = 2; rowIndex <= classRefData.length + 1; rowIndex++) {
-            const cell = worksheet.getCell(`B${rowIndex}`);
-
-            if (uniqueTagTypes.includes(cell.value as string)) {
-              cell.font = { color: { argb: '0000FF' } };
-            }
-          }
-        }
       } catch (error) {
         console.error('Error:', error);
       }
@@ -339,8 +325,8 @@ export class ARMTemplateManagementComponent implements OnInit {
     });
   }
 
-  public getDisplayNameByUID(classUid: string): string {
-    return this.tagClassification2.find(item => item.UID === classUid)?.Name ?? "N/A";
+  private getClassNameByUID(classUid: string): string {
+    return this.tagClassificationLevel3List.find(item => item.UID === classUid)?.Name ?? "N/A";
   }
 
   public getInitialExpandedKeyByClassificationLevel2(classification: any): string[] {
@@ -375,29 +361,13 @@ export class ARMTemplateManagementComponent implements OnInit {
     return uids;
   }
 
-
-  public flattenClassificationList(data: any[]): any[] {
-    let result: any[] = [];
-
-    for (const item of data) {
-      result.push(item);
-
-      if (item.ClassificationExpansions) {
-        result = result.concat(this.flattenClassificationList(item.ClassificationExpansions));
-      }
-    }
-
-    return result;
-  }
-
   public onSelectionChange(event: TreeItem) {
+    this.clientCommunicationService.showLoadingIndicator(true);
+
     this.selectedClassPropertyList = [];
     let _selectedClassPropertyList = [];
 
     const expandedClassList: any[] = this.getExpandedItems(event.dataItem);
-
-    if (expandedClassList[0].UID === "FTC_TAG_1") return;
-
     _selectedClassPropertyList = this.classPropertyList.filter(item =>
       expandedClassList.some(expandedItem => expandedItem.UID === item.CLASS_UID)
     );
@@ -419,6 +389,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     });
 
     this.selectedClassPropertyList = _selectedClassPropertyList;
+    this.clientCommunicationService.showLoadingIndicator(false);
   }
 
   private getExpandedItems(item: any): any[] {
@@ -504,7 +475,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
       const fileExtension = this.getFileExtensionFromFile(file);
-      input.value = '';
+
       if (supportedFileExtensionList.includes(fileExtension)) {
         this.readExcelAndExportInvertedTemplate(file);
       } else {
@@ -530,13 +501,12 @@ export class ARMTemplateManagementComponent implements OnInit {
     let lastRowIndex = worksheet.rowCount;
     let lastColumnIndex = 0;
 
-    // 1. Tag Data 시작 행 인덱스
-    for (let rowIndex = 2; rowIndex <= lastRowIndex; rowIndex++) {
-      const cell = worksheet.getCell(`A${rowIndex}`);
-
-      if (!cell.isMerged) {
+    // 1. A열에서 'Tag Number' 찾기
+    for (let rowIndex = 1; rowIndex <= lastRowIndex; rowIndex++) {
+      const cellValue = worksheet.getCell(`A${rowIndex}`).value;
+      if (cellValue === 'Tag Number') {
         tagNumberRowIndex = rowIndex;
-        break; // 병합되지 않은 첫 번째 행 찾으면 종료
+        break;
       }
     }
 
@@ -551,7 +521,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     // 3. Tag Number가 있는 행의 마지막 열 찾기
     if (tagNumberRowIndex !== null) {
       const row = worksheet.getRow(tagNumberRowIndex);
-      lastColumnIndex = row.cellCount;
+      lastColumnIndex = row.cellCount; // 해당 행에서 데이터가 있는 마지막 열의 인덱스
     }
 
     if (tagNumberRowIndex === lastRowIndex) {
@@ -560,20 +530,19 @@ export class ARMTemplateManagementComponent implements OnInit {
     }
 
     const invertedData: any[] = [];
-    const columnRow = worksheet.getRow(1);
+    const columnRow = worksheet.getRow(tagNumberRowIndex);
 
-    for (let rowIndex = tagNumberRowIndex; rowIndex <= lastRowIndex; rowIndex++) {
+    for (let rowIndex = tagNumberRowIndex + 1; rowIndex <= lastRowIndex; rowIndex++) {
       const row = worksheet.getRow(rowIndex);
 
       for (let colIndex = 3; colIndex <= lastColumnIndex; colIndex++) {
-        const propertyValue = row.getCell(colIndex).value;
-        const propertyName = columnRow.getCell(colIndex).value.toString();
-        if (propertyValue) {
+        const value = row.getCell(colIndex).value;
+        if (value) {
           invertedData.push({
             "plant code": this.createConfigUID.replace("PR_", ""),
             "tag name": row.getCell(1).value,
-            "property name": this.getPropertyDefUIDForSDVByPropertyName(propertyName),
-            "property value": propertyValue,
+            "property name": columnRow.getCell(colIndex).value,
+            "property value": value,
             "property value uom": ""
           });
         }
@@ -593,10 +562,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     const header = ['plant code', 'tag name', 'property name', 'property value', 'property value uom'];
 
     const rows = data.map(item =>
-      header.map(field => {
-        const value = item[field];
-        return `"${(value ?? '').toString().replace(/"/g, '""')}"`;
-      })
+      header.map(field => this.escapeCSV(item[field] || ''))
     );
 
     const csvContent = [
@@ -607,9 +573,5 @@ export class ARMTemplateManagementComponent implements OnInit {
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
 
     saveAs(blob, 'invertedData.csv');
-  }
-
-  private getPropertyDefUIDForSDVByPropertyName(propertyName: string): string {
-    return this.classPropertyList.find(x => x.PROPERTY_DISPLAYNAME === propertyName)?.PROPERTY_UID + "_SDV" || "";
   }
 }

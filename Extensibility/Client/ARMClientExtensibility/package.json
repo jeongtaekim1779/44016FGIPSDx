@@ -31,7 +31,6 @@
     "@progress/kendo-angular-intl": "16.10.0",
     "@progress/kendo-angular-l10n": "16.10.0",
     "@progress/kendo-angular-navigation": "16.10.0",
-    "@progress/kendo-angular-notification": "^16.10.0",
     "@progress/kendo-angular-popup": "16.10.0",
     "@progress/kendo-angular-treeview": "16.10.0",
     "@progress/kendo-angular-upload": "^16.10.0",

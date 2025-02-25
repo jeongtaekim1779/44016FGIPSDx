@@ -159,7 +159,7 @@ export class ARMLoadObjectComponent implements OnInit {
                 if (response || response["value"] || response["value"][0]) {
                   // Remove CI_Name
                   let jsonColumnItems: any[] = response["value"];
-                  const nameIndex = jsonColumnItems.findIndex(item => item?.UID === "CI_Name");
+                  const nameIndex = jsonColumnItems.findIndex(item => item => item?.UID === "CI_Name");
 
                   if (nameIndex !== -1) {
                     jsonColumnItems.splice(nameIndex, 1);
@@ -231,7 +231,7 @@ export class ARMLoadObjectComponent implements OnInit {
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
       const fileExtension = this.getFileExtension(file);
-      input.value = '';
+
       if (this.supportedFileExtensionList.includes(fileExtension)) {
         this.readExcelFile(file);
       } else {

@@ -20,12 +20,10 @@
 /* grid */
 th, td {
   font-size: 12px;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
 }
 
 tr.highlight {
-  background-color: #fff !important;
+  background-color: #ffeb3b33 !important;
 }
 
 .legend-container {
@@ -38,7 +36,7 @@ tr.highlight {
 .color-box {
   width: 32px;
   height: 16px;
-  background-color: #fff;
+  background-color: #ffeb3b33;
   border: 1px solid #ccc;
   margin-right: 6px;
 }
@@ -49,26 +47,4 @@ tr.highlight {
 
 .k-menu-popup {
   border-radius: 0px !important;
-}
-
-.tag-grid-header-nocolor {
-  text-align: center;
-  justify-content: center;
-  align-content: center;
-}
-
-.grid-cell {
-  text-align: center !important;
-}
-
-.grid-left-cell {
-  padding-left: 10px !important;
-}
-
-.k-treeview-leaf:hover {
-  cursor: pointer;
-}
-
-.k-grid-toolbar {
-  background-color: white;
 }

@@ -4,5 +4,4 @@ export interface ISettings {
   customApiUrl: string;
   viObjectDefs: any[];
   inconsistencyReport: any;
-  discipline5DObject: any;
 }
