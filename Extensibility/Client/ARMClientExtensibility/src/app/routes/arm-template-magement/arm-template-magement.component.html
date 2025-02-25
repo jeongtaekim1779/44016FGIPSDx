@@ -1,5 +1,5 @@
 <div style="display: flex; flex-direction: column; height: 100vh; overflow: none;">
-    <div style="margin: 6px 0px 12px 0px; height: 28px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center;">
+    <div style="padding: 6px 0px 6px 0px; height: 40px; display: flex; flex-direction: row; justify-content: flex-start; align-content: center; align-items: center;">
         <kendo-dropdownbutton themeColor="primary" [size]="'small'" [data]="['Export mandatory properties only', 'Export all properties']"
             class="arm-button" (itemClick)="onExportTemplateButtonClick($event)" [svgIcon]="downloadSVG" style="margin-left: 6px;" [rounded]="'none'">
             EXPORT TEMPLATE
@@ -9,75 +9,79 @@
         </button>
         <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
     </div>
-    <div style="height: calc(100vh - 46px); display: flex; margin-left: 10px;">
-        <div style="flex: 1; overflow: auto; min-height: 0;">
-            <div style="margin-left: 9px; font-size: 18px; color: #626880; font-weight: 500; margin-bottom: 6px;" [hidden]="tagClassification.length === 0">
-                Tag Classification Level 3 List
+    <div style="height: calc(100vh - 40px); display: flex; padding: 0px 10px 20px 10px;">
+        <div style="flex: 1; overflow: auto; min-height: 0; padding: 9px; height: 100%">
+            <div style="font-size: 18px; color: #626880; font-weight: 500; height: 30px; padding-bottom: 6px;
+                display: inline-block; border-bottom: 2px solid #9e9e9e4f; margin-bottom: 12px;">
+                Tag Classification List
             </div>
-            <kendo-treeview
-            [nodes]="tagClassification"
-            height="100%"
-            textField="DisplayName"
-            [children]="children"
-            [hasChildren]="hasChildren"
-            kendoTreeViewExpandable
-            [(expandedKeys)]="expandedKeys"
-            expandBy="UID"
-            kendoTreeViewSelectable
-            [(selectedKeys)]="selectedKeys"
-            (selectionChange)="onSelectionChange($event)"
-            selectBy="UID">
-            <ng-template kendoTreeViewNodeTemplate let-dataItem>
-                <img src="assets/FDWTagClassification.svg" alt="Icon" style="width: 12px; height: 12px; margin-right: 2px; vertical-align: middle;" />
-                <span style="color: #212121; font-size: 12px; vertical-align: middle;">{{ dataItem.DisplayName }}</span><br>
-                <span class="break-word" style="color: #626880; font-size: 11px;">{{ dataItem.Description }}</span>
-            </ng-template>
-            </kendo-treeview>
+            <div style="height: calc(100% - 42px); border: 1px solid #21252921; padding: 9px 0px 9px 9px;">
+                <kendo-treeview
+                    [nodes]="tagClassification"
+                    [style.height.%]="100"
+                    textField="DisplayName"
+                    [children]="children"
+                    [hasChildren]="hasChildren"
+                    kendoTreeViewExpandable
+                    [(expandedKeys)]="expandedKeys"
+                    expandBy="UID"
+                    kendoTreeViewSelectable
+                    [(selectedKeys)]="selectedKeys"
+                    (selectionChange)="onSelectionChange($event)"
+                    selectBy="UID">
+                    <ng-template kendoTreeViewNodeTemplate let-dataItem>
+                        <img src="assets/FDWTagClassification.svg" alt="Icon" style="width: 12px; height: 12px; margin-right: 2px; vertical-align: middle;" />
+                        <span style="color: #212121; font-size: 12px; vertical-align: middle;">{{ dataItem.DisplayName }}</span><br>
+                        <span class="break-word" style="color: #626880; font-size: 11px;">{{ dataItem.Description }}</span>
+                    </ng-template>
+                </kendo-treeview>
+            </div>
         </div>
-        <div style="flex: 1; overflow: auto; min-height: 0;" [hidden]="selectedKeys.length === 0">
-            <div style="margin-left: 9px; margin-right: 20px; margin-bottom: 6px; display: flex; justify-content: space-between;">
-                <div style="font-size: 18px; color: #626880; font-weight: 500;">Property List</div>
-                <div class="legend-container">
-                    <span class="color-box"></span>
-                    <span class="legend-text">: Required property</span>
-                </div>
+        <div style="flex: 1; overflow: auto; min-height: 0; padding: 9px; height: 100%">
+            <div style="font-size: 18px; color: #626880; font-weight: 500; height: 30px; padding-bottom: 6px;
+                display: inline-block; border-bottom: 2px solid #9e9e9e4f; margin-bottom: 12px;">
+                Tag Property List
+                <span style="background: #64f40333" *ngIf="getDisplayNameByUID(this.selectedKeys[0]) !== 'N/A'">
+                    {{ ' [' + getDisplayNameByUID(this.selectedKeys[0]) + ']' }}
+                </span>
             </div>
-            <kendo-grid
-            style="margin: 0px 10px;"
-            [style.height]="'calc(100% - 40px)'"
-            [size]="'small'"
-            [filterable]="true"
-            [resizable]="true"
-            [kendoGridBinding]="selectedClassPropertyList"
-            [rowClass]="rowCallback">
-            <ng-template kendoGridToolbarTemplate>
-                <kendo-grid-spacer></kendo-grid-spacer>
-                <button kendoGridExcelCommand type="button" [svgIcon]="excelSVG" [size]="'small'">
-                  Export to Excel
-                </button>
-            </ng-template>
-            <kendo-grid-column field="CLASS_LEVEL" title="Level"
-                [width] = "70">
-            </kendo-grid-column>
-            <kendo-grid-column field="CLASS_NAME" title="Class Name"
-                [width] = "150">
-            </kendo-grid-column>
-            <kendo-grid-column field="PROPERTY_DISPLAYNAME" title="Property Name"
-                [width] = "200">
-            </kendo-grid-column>
-            <kendo-grid-column field="PROPERTY_DESCRIPTION" title="Property Description"
-                [width] = "250">
-            </kendo-grid-column>
-            <kendo-grid-column field="IS_MANDATORY" title="Mandatory"
-                [width] = "70">
-                <ng-template kendoGridCellTemplate let-dataItem>
-                    <div style="text-align: center; color: #2196F3;">
-                        <kendo-svg-icon *ngIf="dataItem.IS_MANDATORY === 'Y'" [icon]="checkCircleSVG"></kendo-svg-icon>
-                    </div>
-                </ng-template>
-            </kendo-grid-column>
-            <kendo-grid-excel fileName="PropertyDataDetail.xlsx"></kendo-grid-excel>
-        </kendo-grid>
+            <div style="height: calc(100% - 42px)">
+                <kendo-grid
+                    [size]="'small'"
+                    [style.height.%]="100"
+                    [filterable]="true"
+                    [resizable]="true"
+                    [kendoGridBinding]="selectedClassPropertyList">
+                    <!-- [rowClass]="rowCallback" -->
+                    <ng-template kendoGridToolbarTemplate>
+                        <kendo-grid-spacer></kendo-grid-spacer>
+                        <button kendoGridExcelCommand type="button" [svgIcon]="excelSVG" [size]="'small'">
+                          Export to Excel
+                        </button>
+                    </ng-template>
+                    <kendo-grid-column field="CLASS_LEVEL" title="Level" [headerClass]="'tag-grid-header-nocolor'" [class]="'grid-cell'"
+                        [width] = "70">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="CLASS_NAME" title="Class Name" [headerClass]="'tag-grid-header-nocolor'" [class]="'grid-left-cell'"
+                        [width] = "150">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="PROPERTY_DISPLAYNAME" title="Property Name" [headerClass]="'tag-grid-header-nocolor'" [class]="'grid-left-cell'"
+                        [width] = "200">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="PROPERTY_DESCRIPTION" title="Property Description" [headerClass]="'tag-grid-header-nocolor'" [class]="'grid-left-cell'"
+                        [width] = "250">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="IS_MANDATORY" title="Mandatory" [headerClass]="'tag-grid-header-nocolor'"
+                        [width] = "70">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div style="text-align: center; color: #2196F3;">
+                                <kendo-svg-icon *ngIf="dataItem.IS_MANDATORY === 'Y'" [icon]="checkCircleSVG"></kendo-svg-icon>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-excel fileName="PropertyDataDetail.xlsx"></kendo-grid-excel>
+                </kendo-grid>
+            </div>
         </div>
     </div>
 </div>
