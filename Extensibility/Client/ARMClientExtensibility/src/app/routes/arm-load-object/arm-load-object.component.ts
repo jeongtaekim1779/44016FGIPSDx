@@ -314,29 +314,63 @@ export class ARMLoadObjectComponent implements OnInit {
     const relDefCreationList = this.selectedFile.relDefCreationList;
     const nestedPropertyList = this.selectedFile.nestedPropertyList;
 
+    let existingTagObjectChunkList: any = [];
     for (let i: number = this.progressBarCurrentValue; i < this.progressBarMaxValue; i++ ) {
-      let gridRow: any = this.gridData[i];
       if (!this.isLoadingStopped) return;
 
-      let viObjectOBIDNew: string = "";
-      // 1. create object
-      try {
-        const result = await firstValueFrom(this.createVIReportObject(gridRow));
-        gridRow["columnResultCreated"] = "Success";
-        viObjectOBIDNew = result["OBID"];
-      } catch (error) {
-        gridRow["columnResultCreated"] = "Failed";
-        gridRow["columnResultMessage"] = error.error.error.message;
-        this.progressBarCurrentValue++;
-        continue;
+      let gridRow: any = this.gridData[i];
+
+      // 0. get object list for every 100 rows (chunk size: 100)
+      if (i % 100 === 0) {
+        const start = i;
+        const end = Math.min(i + 99, this.progressBarMaxValue - 1);
+        const objectNamesInRange: string[] = this.gridData.slice(start, end + 1).map(item => item[this.selectedFile.namePropertyDef]);
+
+        try {
+          const result = await firstValueFrom(this.getObjects(`I${this.selectedFile.classDefName}`, this.selectedFile.namePropertyDef, objectNamesInRange, 0));
+          if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
+            existingTagObjectChunkList = result["value"];
+          } else {
+            continue;
+          }
+        } catch (error) {}
       }
 
-      if (relDefCreationList.length === 0) {
-        gridRow["columnResultRelCreated"] = "Skipped";
-        this.progressBarCurrentValue++;
-        continue;
+      let viObjectOBID: string = "";
+      const findExistingTagObject: any = existingTagObjectChunkList.find(x => x.Name === gridRow[this.selectedFile.namePropertyDef]);
+
+      // 1. Create object
+      // Update when VI Report Object already exists
+      if (findExistingTagObject) {
+        viObjectOBID = findExistingTagObject["OBID"];
+        try {
+          const result = await firstValueFrom(this.updateVIReportObject(viObjectOBID, gridRow));
+          gridRow["columnResultCreated"] = "Success";
+        } catch (error) {
+          gridRow["columnResultCreated"] = "Failed";
+          gridRow["columnResultMessage"] = `Update Failed: ${error.error.error.message}`;
+          this.progressBarCurrentValue++;
+          continue;
+        }
       } else {
-        gridRow["columnResultRelCreated"] = "Processing...";
+        try {
+          const result = await firstValueFrom(this.createVIReportObject(gridRow));
+          gridRow["columnResultCreated"] = "Success";
+          viObjectOBID = result["OBID"];
+        } catch (error) {
+          gridRow["columnResultCreated"] = "Failed";
+          gridRow["columnResultMessage"] = `Creation Failed: ${error.error.error.message}`;
+          this.progressBarCurrentValue++;
+          continue;
+        }
+
+        if (relDefCreationList.length === 0) {
+          gridRow["columnResultRelCreated"] = "Skipped";
+          this.progressBarCurrentValue++;
+          continue;
+        } else {
+          gridRow["columnResultRelCreated"] = "Processing...";
+        }
       }
 
       // 2. create rels
@@ -351,7 +385,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
         // 1. set vi object OBID
         if (this.selectedFile.classDefName == viObjectClassDefName) {
-          _viObjectOBID = viObjectOBIDNew;
+          _viObjectOBID = viObjectOBID;
         } else {
           try {
             const viObjectInterfaceName: string = `I${viObjectClassDefName}`;
@@ -425,13 +459,6 @@ export class ARMLoadObjectComponent implements OnInit {
             const result = await firstValueFrom(this.createVIReportObjectTagRelBulk(reldef, viObjectOBID, currentRelRow.tagOBIDList));
             successRelReatedCount = successRelReatedCount + currentRelRow.tagOBIDList.length;
           } catch (error) { }
-          // for (let tagIdx = 0; tagIdx < currentRelRow.tagOBIDList.length; tagIdx++) {
-          //   try {
-          //     const tagOBID = currentRelRow.tagOBIDList[tagIdx];
-          //     const result = await firstValueFrom(this.createVIReportObjectTagRel(reldef, viObjectOBID, tagOBID));
-          //     successRelReatedCount++;
-          //   } catch (error) { }
-          // }
         }
         gridRow["columnResultRelCreated"] = "Success"
         gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
@@ -455,15 +482,42 @@ export class ARMLoadObjectComponent implements OnInit {
       "SPFConfigUID": this.currentCreateConfigUID
     });
 
-    const body = this.buildBodyJsonObject(object);
+    const body = this.buildCreationBodyJsonObject(object);
 
     return this.httpClient.post(url, body, { headers });
+  }
+
+  public updateVIReportObject(objectOBID: any, object: any): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${objectOBID}')`;
+
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+      "SPFConfigUID": this.currentCreateConfigUID
+    });
+
+    const body = this.buildUpdateBodyJsonObject(object);
+
+    return this.httpClient.patch(url, body, { headers });
   }
 
   public getObject(objInterface: string, property: string, value: string, skip: number): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$top=1000&$count=true&$filter=Interfaces eq '${objInterface}' and ${property} eq '${value}'`;
     const headers = new HttpHeaders({
-      "SPFConfigUID": this.currentCreateConfigUID
+      "spfconfiguid": this.currentCreateConfigUID
+    });
+
+    return this.httpClient.get(url, { headers });
+  }
+
+  public getObjects(objInterface: string, property: string, values: string[], skip: number): Observable<any> {
+    const filterValues = values.map(value => `${property} eq '${value}'`).join(" or ");
+    const filterQuery = `Interfaces eq '${objInterface}' and (${filterValues})`;
+    const encodedFilter = encodeURIComponent(filterQuery);
+
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$top=1000&$count=true&$filter=${encodedFilter}`;
+    const headers = new HttpHeaders({
+      "spfconfiguid": this.currentCreateConfigUID
     });
 
     return this.httpClient.get(url, { headers });
@@ -474,7 +528,8 @@ export class ARMLoadObjectComponent implements OnInit {
 
     const headers = new HttpHeaders({
       'Accept': 'application/vnd.intergraph.data+json',
-      "SPFConfigUID": this.currentCreateConfigUID
+      "Spfcreateconfiguid": this.currentCreateConfigUID,
+      "Spfqueryconfiguid": this.currentCreateConfigUID
     });
 
     const body = {
@@ -505,7 +560,7 @@ export class ARMLoadObjectComponent implements OnInit {
   }
 
 
-  public buildBodyJsonObject(jsonObject: any): any {
+  public buildCreationBodyJsonObject(jsonObject: any): any {
     const newJsonObject: { [key: string]: any } = {};
 
     newJsonObject["Class"] = this.selectedFile.classDefName;
@@ -518,34 +573,25 @@ export class ARMLoadObjectComponent implements OnInit {
     return newJsonObject;
   }
 
-  // public rowCallback = (context: RowClassArgs) => {
-  //   if (context.dataItem.columnResultCreated) {
-  //     if (context.dataItem.columnResultCreated === "Success") {
-  //       return { success: true };
-  //     } else if (context.dataItem.columnResultCreated === "Failed") {
-  //       return { error: true };
-  //     }
-  //   }
+  public buildUpdateBodyJsonObject(jsonObject: any): any {
+    const newJsonObject: { [key: string]: any } = {};
 
-  //   if (context.dataItem.columnResultRelCreated) {
-  //     if (context.dataItem.columnResultRelCreated === "Success") {
-  //       return { success2: true };
-  //     } else if (context.dataItem.columnResultRelCreated === "Failed") {
-  //       return { error2: true };
-  //     }
-  //   }
+    for (const key in jsonObject) {
+      const value = jsonObject[key];
+      newJsonObject[key] = value;
+    }
 
-  //   return null;
-  // };
+    return newJsonObject;
+  }
 
   public exportToExcel(grid: GridComponent): void {
     grid.saveAsExcel();
   }
 
   reset() {
-    const currentUrl = this.router.url; // 현재 URL 가져오기
+    const currentUrl = this.router.url;
     this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigateByUrl(currentUrl); // 현재 URL로 다시 이동
+      this.router.navigateByUrl(currentUrl);
     });
   }
 
