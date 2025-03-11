@@ -3,6 +3,10 @@ using ARMCustomAPI.Data;
 using ARMCustomAPI.Models;
 using ARMCustomAPI.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Serilog;
 
 namespace ARMCustomAPI
 {
@@ -11,6 +15,15 @@ namespace ARMCustomAPI
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Serilog
+            Log.Logger = new LoggerConfiguration()
+                                .WriteTo.Console()
+                                .WriteTo.File("logs/app_log.txt", rollingInterval: RollingInterval.Day) // 하루 단위로 로그 분할
+                                .CreateLogger();
+
+            builder.Host.UseSerilog();
+            // End of Serilog
 
             // Add services to the container.
             // token validator start
@@ -48,6 +61,7 @@ namespace ARMCustomAPI
             builder.Services.AddScoped<CompletenessDataService>();   
             builder.Services.AddScoped<AadService>();
             builder.Services.AddScoped<PbiEmbedService>();
+            builder.Services.AddScoped<SDxWebAPIService>();
 
             builder.Services.AddControllers().AddJsonOptions(options =>
             {

@@ -409,7 +409,7 @@ export class ARMLoadObjectComponent implements OnInit {
           if (nestedPropertyList.length > 0 && tagPropertyUID === "") {
             const idx = nestedPropertyList.findIndex(element => element.viObjectPropertyNameForTagValue == viObjectPropertyNameForTagValue);
             if (idx > -1) {
-              const idx2 = nestedPropertyList.findIndex(element2 => element2.excelValue == tagPropertyValue)
+              const idx2 = nestedPropertyList.findIndex(element2 => element2.excelValue == tagPropertyValue);
               if (idx2 > -1) {
                 tagPropertyUID = nestedPropertyList[idx2].tagPropertyUID;
                 tagPropertyValue = gridRow[nestedPropertyList[idx2].viObjectPropertyNameForTagValueNew];
