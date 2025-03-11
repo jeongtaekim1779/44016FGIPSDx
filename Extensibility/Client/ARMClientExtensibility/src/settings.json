@@ -4,10 +4,8 @@
   "customApiUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVAPI",
   "_comment1": "****** objects settings for Inconsistency Report ******",
   "inconsistencyReport": {
-    "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"]
-  },
-  "discipline5DObject": {
-    "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]
+    "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"],
+    "ignoreSPIDDisciplineList": [ "Electrical", "Civil", "Architecture" ]
   },
   "discipline5DObject": {
     "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]
@@ -105,32 +103,6 @@
       "relDefCreationList": [
         { "reldef": "ARM5DMechanicalFDWTag", "viObjectClassDefName": "ARM5DObjectMechanical", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjMechanicalItemNo" }
       ],
-      "nestedPropertyList": []
-    }
-  ],
-  "_5dObjectDefs": [
-    {
-      "objectName": "5D Object Civil",
-      "classDefName" : "ARM5DObjectCivil",
-      "columnSetName": "ARM5DCivil",
-      "namePropertyDef": "ARM5DObjCivilConsistencyTag",
-      "relDefCreationList": [],
-      "nestedPropertyList": []
-    },
-    {
-      "objectName": "5D Object Steel Struture",
-      "classDefName" : "5D Object Steel Struture",
-      "columnSetName": "ARM5DSteelStructure",
-      "namePropertyDef": "ARM5DObjSteelStructureConsistencyTag",
-      "relDefCreationList": [],
-      "nestedPropertyList": []
-    },
-    {
-      "objectName": "5D Object Mechanical",
-      "classDefName" : "ARM5DObjectMechanical",
-      "columnSetName": "ARM5DMechanical",
-      "namePropertyDef": "ARM5DObjMechanicalItemNo",
-      "relDefCreationList": [],
       "nestedPropertyList": []
     }
   ]
