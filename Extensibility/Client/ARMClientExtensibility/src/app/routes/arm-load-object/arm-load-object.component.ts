@@ -40,6 +40,7 @@ interface selectedFile {
   objectName: string;
   classDefName: string;
   namePropertyDef: string;
+  allowUpdate: boolean;
   relDefCreationList: relDefCreationList[],
   nestedPropertyList: nestedDef[]
 }
@@ -66,6 +67,7 @@ export class ARMLoadObjectComponent implements OnInit {
     objectName: "",
     classDefName: "",
     namePropertyDef: "",
+    allowUpdate: true,
     relDefCreationList: [],
     nestedPropertyList: []
   };
@@ -217,6 +219,7 @@ export class ARMLoadObjectComponent implements OnInit {
     if (isValid) {
       this.selectedFile.gridColumns = this.viObjectDefs[index]["columnItems"];
       this.selectedFile.objectName = this.viObjectDefs[index]["objectName"];
+      this.selectedFile.allowUpdate = this.viObjectDefs[index]["allowUpdate"];
       this.selectedFile.classDefName = this.viObjectDefs[index]["classDefName"];
       this.selectedFile.namePropertyDef = this.viObjectDefs[index]["namePropertyDef"];
       this.selectedFile.relDefCreationList = this.viObjectDefs[index]["relDefCreationList"];
@@ -313,6 +316,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
     const relDefCreationList = this.selectedFile.relDefCreationList;
     const nestedPropertyList = this.selectedFile.nestedPropertyList;
+    const allowUpdate = this.selectedFile.allowUpdate;
 
     let existingTagObjectChunkList: any = [];
     for (let i: number = this.progressBarCurrentValue; i < this.progressBarMaxValue; i++ ) {
@@ -321,7 +325,7 @@ export class ARMLoadObjectComponent implements OnInit {
       let gridRow: any = this.gridData[i];
 
       // 0. get object list for every 100 rows (chunk size: 100)
-      if (i % 100 === 0) {
+      if (allowUpdate && (i % 100 === 0)) {
         const start = i;
         const end = Math.min(i + 99, this.progressBarMaxValue - 1);
         const objectNamesInRange: string[] = this.gridData.slice(start, end + 1).map(item => item[this.selectedFile.namePropertyDef]);

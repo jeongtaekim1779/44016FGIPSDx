@@ -1,18 +1,18 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Component, OnInit, ViewEncapsulation } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { MessageService } from "primeng/api";
 
 import { IContextInfo } from "../../interfaces/icontext-info";
 import { ClientCommunicationService } from "../../services/client-communication.service";
 import { SettingsService } from "../../services/settings.service";
-import { Observable, of } from "rxjs";
-import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon } from "@progress/kendo-svg-icons";
-import { FileRestrictions } from "@progress/kendo-angular-upload";
-import * as XLSX from 'xlsx';
+import { Observable, firstValueFrom, of } from "rxjs";
+import { SVGIcon, fileCsvIcon, downloadIcon, fileExcelIcon, checkCircleIcon } from "@progress/kendo-svg-icons";
 import { TreeItem } from "@progress/kendo-angular-treeview";
 import { RowClassArgs } from "@progress/kendo-angular-grid";
-import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { DatePipe } from "@angular/common";
+import * as ExcelJS from 'exceljs';
+
 @Component({
   selector: "app-arm-template-magement",
   templateUrl: "arm-template-magement.component.html",
@@ -21,14 +21,16 @@ import { saveAs } from 'file-saver';
 })
 export class ARMTemplateManagementComponent implements OnInit {
   public contextInfo: string;
-
   private contextInfoResponse: IContextInfo;
 
   /* added */
+  @ViewChild('fileInput') fileInput!: ElementRef;
   public fileCsvSVG: SVGIcon = fileCsvIcon;
   public downloadSVG: SVGIcon = downloadIcon;
   public excelSVG: SVGIcon = fileExcelIcon;
+  public checkCircleSVG: SVGIcon = checkCircleIcon;
 
+  public createConfigUID: any = "";
   public classPropertyList: any[] = [];
   public selectedClassPropertyList: any[] = [];
   public tagClassification: any[] = [];
@@ -40,7 +42,6 @@ export class ARMTemplateManagementComponent implements OnInit {
   public children = (dataitem: any): Observable<any[]> => of(dataitem.ClassificationExpansions);
   public hasChildren = (dataitem: any): boolean => !!dataitem.ClassificationExpansions;
 
-  public dialogOpened = false;
   public files: Array<File>;
   public allowedExtensions: string[] = [".xlsx", ".xls"];
   public uploadValidationMessage: string = "";
@@ -70,6 +71,20 @@ export class ARMTemplateManagementComponent implements OnInit {
           detail: error,
           sticky: true
         });
+      }
+    );
+
+    this.getConfigs().subscribe(
+      (response) => {
+        const configList = response["value"];
+        const createScopeSelected: any = configList.find(x => x.CreateSelected == true);
+        if (createScopeSelected) {
+          this.createConfigUID =  createScopeSelected.ConfigUID;
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+        this.clientCommunicationService.showLoadingIndicator(false);
       }
     );
 
@@ -119,15 +134,17 @@ export class ARMTemplateManagementComponent implements OnInit {
     );
   }
 
-  public onButtonClick(): void {
+  public onExportTemplateButtonClick(event: Event): void {
+    const selectedButtonText: string = event.toString();
+
+    // Validation
     if (this.selectedKeys.length == 0) {
       alert("Please select a tag classification level 3.");
+      return;
     } else {
-      if (this.tagClassificationLevel3List.includes(this.selectedKeys[0])) {
-        console.log(this.tagClassificationLevel3List.toString());
-        this.downloadTemplate();
-      } else {
+      if (!this.tagClassificationLevel3List.map(x => x["UID"]).includes(this.selectedKeys[0])) {
         alert("Please select a tag classification level 3.");
+        return;
       }
     }
 
@@ -155,7 +172,25 @@ export class ARMTemplateManagementComponent implements OnInit {
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
-  private downloadTemplate() {
+  private getUniquePropertyListForClassLevel3(mandatoryOnly: boolean): any[] {
+    return this.selectedClassPropertyList
+      .map(item => ({
+        PROPERTY_UID: item.PROPERTY_UID,
+        PROPERTY_DISPLAYNAME: item.PROPERTY_DISPLAYNAME,
+        IS_MANDATORY: item.IS_MANDATORY
+      }))
+      .filter((value, index, self) => {
+        const isMandatoryMatch = mandatoryOnly ? value.IS_MANDATORY === "Y" : true;
+
+        return index === self.findIndex(t => (
+          t.PROPERTY_UID === value.PROPERTY_UID &&
+          t.PROPERTY_DISPLAYNAME === value.PROPERTY_DISPLAYNAME &&
+          t.IS_MANDATORY === value.IS_MANDATORY
+        )) && isMandatoryMatch;
+    });
+  }
+
+  private async createWorkbook(mandatoryOnly: boolean, includeTagData: boolean): Promise<ExcelJS.Workbook> {
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Sheet');
 
@@ -295,9 +330,12 @@ export class ARMTemplateManagementComponent implements OnInit {
   private exportTemplate(workbook: ExcelJS.Workbook, fileName: string) {
     const _workbook = workbook;
 
-    workbook.xlsx.writeBuffer().then((buffer: any) => {
+    _workbook.xlsx.writeBuffer().then(buffer => {
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      saveAs(blob, `test.xlsx`);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      link.click();
     });
   }
 
@@ -321,12 +359,12 @@ export class ARMTemplateManagementComponent implements OnInit {
     return uids;
   }
 
-  public getTagClassificationLevel3List(classification: any): string[] {
+  public getTagClassificationLevel3List(classification: any): any[] {
     let uids: string[] = [];
 
     classification.forEach(item => {
       if (item.Level === 3) {
-        uids.push(item.UID);
+        uids.push(item);
       }
 
       if (item.ClassificationExpansions) {
@@ -410,24 +448,23 @@ export class ARMTemplateManagementComponent implements OnInit {
     return this.httpClient.get<any[]>(url);
   }
 
-  /* File dialog */
-  public dialogClose(status: string): void {
-    if (status === "yes") {
-      if (this.isFileSelectionValid()) {
-        this.dialogOpened = false;
-        this.convertToCSV();
-      }
-    } else {
-      this.dialogOpened = false;
+  public getCompletenessTagDetails(classList: string[], propertyUIDList: string[]): Observable<any[]> {
+    const url = `${this.settingsService.settings.customApiUrl}/CompletenessDetails`;
+    const body = {
+      "config": this.createConfigUID,
+      "classificationName": classList,
+      "propertyUID": propertyUIDList
     }
+
+    return this.httpClient.post<any[]>(url, body);
   }
 
-  public dialogOpen(): void {
-    this.dialogOpened = true;
-    this.uploadValidationMessage = "";
-    this.files = null;
+  public getConfigs(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Configs`;
+    return this.httpClient.get(url);
   }
 
+  /* File dialog */
   public isFileSelectionValid(): boolean {
     this.uploadValidationMessage = "";
 
@@ -487,8 +524,7 @@ export class ARMTemplateManagementComponent implements OnInit {
     const arrayBuffer = await file.arrayBuffer();
     await workbook.xlsx.load(arrayBuffer);
 
-      const firstSheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[firstSheetName];
+    const worksheet = workbook.worksheets[0]; // 첫 번째 시트 사용
 
     let tagNumberRowIndex: number | null = null;
     let lastRowIndex = worksheet.rowCount;
@@ -563,20 +599,14 @@ export class ARMTemplateManagementComponent implements OnInit {
       })
     );
 
-      const csvBlob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvString], { type: 'text/csv; charset=utf-8' });
+    const csvContent = [
+      header.join(','),
+      ...rows.map(row => row.join(','))
+    ].join('\n');
 
-      const url = window.URL.createObjectURL(csvBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      const formattedDate = new Date().toISOString().split('T')[0].replace(/-/g, '');
-      // TODO:
-      const classificationName = "todo";
-      a.download = `tag_template_${classificationName}_${formattedDate}.csv`;
-      a.click();
-      window.URL.revokeObjectURL(url);
-    };
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
 
-    reader.readAsArrayBuffer(file);
+    saveAs(blob, 'invertedData.csv');
   }
 
   private getPropertyDefUIDForSDVByPropertyName(propertyName: string): string {

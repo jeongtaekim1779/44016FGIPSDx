@@ -19,9 +19,8 @@ namespace ARMCustomAPI
             // Serilog
             Log.Logger = new LoggerConfiguration()
                                 .WriteTo.Console()
-                                .WriteTo.File("logs/app_log.txt", rollingInterval: RollingInterval.Day) // 하루 단위로 로그 분할
+                                .WriteTo.File("logs/app_log_.txt", rollingInterval: RollingInterval.Day)
                                 .CreateLogger();
-
             builder.Host.UseSerilog();
             // End of Serilog
 
