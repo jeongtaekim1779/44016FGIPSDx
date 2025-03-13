@@ -7,6 +7,7 @@
         <button kendoButton (click)="onConvertClicked()" themeColor="primary" class="arm-button" [svgIcon]="fileCsvSVG" style="margin-left: 3px;" [rounded]="'none'">
             CONVERT TO LOADING TEMPLATE
         </button>
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
     </div>
     <div style="height: calc(100vh - 40px); display: flex; padding: 0px 10px 20px 10px;">
         <div style="flex: 1; overflow: auto; min-height: 0; padding: 9px; height: 100%">
@@ -84,28 +85,3 @@
         </div>
     </div>
 </div>
-
-<kendo-dialog
-      title="Convert to csv loading template..."
-      *ngIf="dialogOpened"
-      (close)="dialogClose('cancel')"
-      [minWidth]="600"
-      [width]="800"
-    >
-      <p style="margin: 30px;">
-        <kendo-fileselect [(ngModel)]="files"> </kendo-fileselect>
-        <span style="font-size: 13px;">
-            Please upload a file and click OK button to convert it into a CSV format file that can be loaded directly into SDx.
-            <br>*Allowed exntensions are: {{ allowedExtensions.join(', ') }}<br>
-        </span>
-        <span style="font-size: 13px; color:red;">
-            {{ uploadValidationMessage.length > 0? "- " + uploadValidationMessage : ""}}
-        </span>
-      </p>
-      <kendo-dialog-actions>
-        <button kendoButton (click)="dialogClose('no')">No</button>
-        <button kendoButton (click)="dialogClose('yes')" themeColor="primary">
-          Yes
-        </button>
-      </kendo-dialog-actions>
-    </kendo-dialog>

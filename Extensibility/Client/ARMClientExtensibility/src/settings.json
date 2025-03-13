@@ -14,6 +14,7 @@
   "viObjectDefs": [
     {
       "objectName": "CWP List",
+      "allowUpdate": true,
       "classDefName" : "ARMCWP",
       "columnSetName": "ARMCWP",
       "namePropertyDef": "ARMCWPCWPCode",
@@ -22,6 +23,7 @@
     },
     {
       "objectName": "CWP Index",
+      "allowUpdate": true,
       "classDefName" : "ARMCWPComponent",
       "columnSetName": "ARMCWPComponent",
       "namePropertyDef": "ARMCWPComponentCWPCode",
@@ -36,6 +38,7 @@
     },
     {
       "objectName": "Procurement",
+      "allowUpdate": true,
       "classDefName": "ARMProcurement",
       "columnSetName": "ARMProcurement",
       "namePropertyDef": "ARMProcurementMRPO",
@@ -44,6 +47,7 @@
     },
     {
       "objectName": "PO",
+      "allowUpdate": true,
       "classDefName" : "ARMPOComponent",
       "columnSetName": "ARMPOComponent",
       "namePropertyDef": "ARMPOIndexMRPO",
@@ -57,6 +61,7 @@
     },
     {
       "objectName": "4D Pipeline",
+      "allowUpdate": true,
       "classDefName": "ARM4DPipeline",
       "columnSetName": "ARM4DPipeline",
       "namePropertyDef": "ARM4DPipeline4DNumber",
@@ -67,6 +72,7 @@
     },
     {
       "objectName": "4D Equipment",
+      "allowUpdate": true,
       "classDefName": "ARM4DEquipment",
       "columnSetName": "ARM4DEquipment",
       "namePropertyDef": "ARM4DEquipment4DNumber",
@@ -77,6 +83,7 @@
     },
     {
       "objectName": "5D Object Civil",
+      "allowUpdate": true,
       "classDefName" : "ARM5DObjectCivil",
       "columnSetName": "ARM5DCivil",
       "namePropertyDef": "ARM5DObjCivilName",
@@ -87,6 +94,7 @@
     },
     {
       "objectName": "5D Object Steel Struture",
+      "allowUpdate": true,
       "classDefName" : "ARM5DObjectSteelStructure",
       "columnSetName": "ARM5DSteelStructure",
       "namePropertyDef": "ARM5DObjSteelStructureConsistencyTag",
@@ -97,12 +105,22 @@
     },
     {
       "objectName": "5D Object Mechanical",
+      "allowUpdate": true,
       "classDefName" : "ARM5DObjectMechanical",
       "columnSetName": "ARM5DMechanical",
       "namePropertyDef": "ARM5DObjMechanicalItemNo",
       "relDefCreationList": [
         { "reldef": "ARM5DMechanicalFDWTag", "viObjectClassDefName": "ARM5DObjectMechanical", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjMechanicalItemNo" }
       ],
+      "nestedPropertyList": []
+    },
+    {
+      "objectName": "5D Object Piping",
+      "allowUpdate": false,
+      "classDefName" : "ARM5DObjectPiping",
+      "columnSetName": "ARM5DPiping",
+      "namePropertyDef": "ARM5DObjPipingCategories",
+      "relDefCreationList": [],
       "nestedPropertyList": []
     }
   ]
