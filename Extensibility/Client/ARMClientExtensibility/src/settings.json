@@ -23,7 +23,7 @@
     },
     {
       "objectName": "CWP Index",
-      "allowUpdate": true,
+      "allowUpdate": false,
       "classDefName" : "ARMCWPComponent",
       "columnSetName": "ARMCWPComponent",
       "namePropertyDef": "ARMCWPComponentCWPCode",
