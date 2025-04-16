@@ -87,9 +87,12 @@
     height: 100vh; /* 화면 전체를 차지하도록 설정 */
   }
   .content {
-    padding: 0px;
+    /* padding: 0px; */
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
+    flex:1;
+    height: 100%;
+    overflow: hidden;
   }
   img {
     width: 120px;

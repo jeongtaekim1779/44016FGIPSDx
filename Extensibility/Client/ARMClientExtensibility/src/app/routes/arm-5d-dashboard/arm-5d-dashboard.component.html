@@ -37,7 +37,7 @@
         <div style="width: 100%; height: 100vh;">
           <kendo-chart [title]="chart5DObjectTitle"
                        style="width: 100%; height: 95vh;"
-                       (seriesClick)="onSeriesClick($event)">
+                       (seriesClick)="onChartItemClick($event)">
             <kendo-chart-legend position="bottom"></kendo-chart-legend>
             <kendo-chart-series>
               <kendo-chart-series-item type="pie"
@@ -57,7 +57,12 @@
     <div class="container_left">
       <div class="top-box">
         <div class="example-config"
-             style="display: inline-flex; width: 30%;">
+             style="display: inline-flex;width: 100%;justify-content: flex-end;margin-right: 10px;">
+             <div [hidden]="!isAdministrator">
+              <button kendoButton themeColor="base" (click)="refresh5DObjectData()" [rounded]="'none'" [fillMode]="'outline'" >
+                  Refresh 5D Object Data
+              </button>
+          </div>
         </div>
       </div>
       <div class="bottom-box">
@@ -68,10 +73,21 @@
                                   [selected]="true">
                 <ng-template kendoTabContent>
                   <div class="content">
-                    <kendo-grid [kendoGridBinding]="_5DObjects"
+                    <kendo-grid [data]="_5DObjectList"
                                 [sortable]="true"
                                 [resizable]="true"
-                                [filter]="filter">
+                                [pageable]="true"
+                                [filter]="filter"
+                                [pageSize]="pageSize"
+                                [skip]="skip"
+                                [pageable]="{
+                                  buttonCount: buttonCount,
+                                  info: info,
+                                  type: type,
+                                  previousNext: previousNext,
+                                  position: position
+                                }"
+                                (pageChange)="pageChange5DObject($event)" style="width:100%; height:100%;overflow: hidden;">
                       <ng-template kendoGridToolbarTemplate>
                         <button type="button"
                                 kendoGridExcelCommand
@@ -79,12 +95,12 @@
                           Export to Excel
                         </button>
                       </ng-template>
-                      <kendo-grid-column *ngFor="let column of columnItems"
+                      <kendo-grid-column *ngFor="let column of columnItemsFor5D"
                                          field="{{ column.CI_Name }}"
                                          title="{{ column.CI_Description }}"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-excel fileName="{{tab5DObjectTitle}}.xlsx">
-                        <kendo-excelexport-column *ngFor="let column of columnItems"
+                                         [width]="['Discipline', 'Ratio (%)', '3D Matching', 'Dry Weight (kg)', 'Code', 'Name','CWP Code', 'Book No', 'ISO No', 'PipeRun', 'Length (mm)', 'Spool', 'Weld No', 'Support Assembly'].includes(column.CI_Description) ? 0 : 250"></kendo-grid-column>
+                      <kendo-grid-excel fileName="{{tab5DObjectTitle}}_5DList.xlsx" [fetchData]="all5DObjectData">
+                        <kendo-excelexport-column *ngFor="let column of columnItemsFor5D"
                                                   field="{{ column.CI_Name }}"
                                                   title="{{ column.CI_Description }}">
                         </kendo-excelexport-column>
@@ -96,9 +112,20 @@
               <kendo-tabstrip-tab title="Tags">
                 <ng-template kendoTabContent>
                   <div class="content">
-                    <kendo-grid [data]="tagList"
+                    <kendo-grid [data]="_TagList"
                                 [sortable]="true"
-                                [resizable]="true">
+                                [resizable]="true"
+                                [pageable]="true"
+                                [pageSize]="pageSize"
+                                [skip]="skip"
+                                [pageable]="{
+                                  buttonCount: buttonCount,
+                                  info: info,
+                                  type: type,
+                                  previousNext: previousNext,
+                                  position: position
+                                }"
+                                (pageChange)="pageChangeTag($event)" style="width:100%; height:100%;overflow: hidden;">
                       <ng-template kendoGridToolbarTemplate>
                         <button type="button"
                                 kendoGridExcelCommand
@@ -107,83 +134,47 @@
                         </button>
                       </ng-template>
                       <kendo-grid-column field="Name"
-                                         title="Name"
-                                         [width]="200"></kendo-grid-column>
+                                         title="Tag Number"
+                                         [width]="250"></kendo-grid-column>
                       <kendo-grid-column field="Description"
                                          title="Description"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="SecurityCodeName"
-                                         title="SecurityCodeName"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="Config"
-                                         title="Config"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="Class"
-                                         title="Class"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="ARMTagClassName"
-                                         title="ARMTagClassName"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="DomainUID"
-                                         title="DomainUID"
-                                         [width]="200"></kendo-grid-column>
+                                         [width]="250"></kendo-grid-column>
+                      <kendo-grid-column field="SDAItemClassification"
+                                         title="Tag Class Name"
+                                         [width]="250"></kendo-grid-column>
+                      <kendo-grid-column field="ARMTagDiscipline"
+                                         title="Discipline"
+                                         [width]="250"></kendo-grid-column>
+                      <kendo-grid-column field="ARMSENADiscipline"
+                                         title="SENA Discipline"
+                                         [width]="250"></kendo-grid-column>
                       <kendo-grid-column field="CreationDate"
-                                         title="CreationDate"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="CreationUser"
-                                         title="CreationUser"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="LastUpdatedDate"
-                                         title="LastUpdatedDate"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-column field="UID"
-                                         title="UID"
+                                         title="Creation Date"
                                          [width]="250"></kendo-grid-column>
-                      <kendo-grid-column field="UniqueKey"
-                                         title="UniqueKey"
+                      <kendo-grid-column field="LastUpdateDate"
+                                         title="Last Updated"
                                          [width]="250"></kendo-grid-column>
-                      <kendo-grid-column field="OBID"
-                                         title="OBID"
-                                         [width]="200"></kendo-grid-column>
-                      <kendo-grid-excel fileName="Tags.xlsx">
+                      <kendo-grid-excel fileName="{{tab5DObjectTitle}}_TagList.xlsx" [fetchData]="allTagData">
                         <kendo-excelexport-column field="Name"
-                                                  title="Name">
+                                                  title="Tag Number">
                         </kendo-excelexport-column>
                         <kendo-excelexport-column field="Description"
                                                   title="Description">
                         </kendo-excelexport-column>
-                        <kendo-excelexport-column field="SecurityCodeName"
-                                                  title="SecurityCodeName">
+                        <kendo-excelexport-column field="SDAItemClassification"
+                                                  title="Tag Class Name">
                         </kendo-excelexport-column>
-                        <kendo-excelexport-column field="Config"
-                                                  title="Config">
+                        <kendo-excelexport-column field="ARMTagDiscipline"
+                                                  title="Discipline">
                         </kendo-excelexport-column>
-                        <kendo-excelexport-column field="Class"
-                                                  title="Class">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="ARMTagClassName"
-                                                  title="ARMTagClassName">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="DomainUID"
-                                                  title="DomainUID">
+                        <kendo-excelexport-column field="ARMSENADiscipline"
+                                                  title="SENA Discipline">
                         </kendo-excelexport-column>
                         <kendo-excelexport-column field="CreationDate"
-                                                  title="CreationDate">
+                                                  title="Creation Date">
                         </kendo-excelexport-column>
-                        <kendo-excelexport-column field="CreationUser"
-                                                  title="CreationUser">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="LastUpdatedDate"
-                                                  title="LastUpdatedDate">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="UID"
-                                                  title="UID">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="UniqueKey"
-                                                  title="UniqueKey">
-                        </kendo-excelexport-column>
-                        <kendo-excelexport-column field="OBID"
-                                                  title="OBID">
+                        <kendo-excelexport-column field="LastUpdateDate"
+                                                  title="Last Updated">
                         </kendo-excelexport-column>
                       </kendo-grid-excel>
                     </kendo-grid>

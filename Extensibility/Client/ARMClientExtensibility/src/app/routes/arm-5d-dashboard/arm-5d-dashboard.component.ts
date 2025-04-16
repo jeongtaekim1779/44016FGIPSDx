@@ -13,6 +13,10 @@ import { IntlService } from "@progress/kendo-angular-intl";
 import { CompositeFilterDescriptor, FilterDescriptor, GroupDescriptor, filterBy, groupBy } from '@progress/kendo-data-query';
 import { SVGIcon, chevronDoubleUpIcon, fileExcelIcon, questionCircleIcon } from "@progress/kendo-svg-icons";
 import { NotificationService } from "@progress/kendo-angular-notification";
+import { GridDataResult, PageChangeEvent, PagerPosition, PagerType } from "@progress/kendo-angular-grid";
+import { ExcelExportData } from "@progress/kendo-angular-excel-export";
+import { process } from "@progress/kendo-data-query";
+import { Router } from "@angular/router";
 
 interface PieData {
   category: string;
@@ -31,6 +35,19 @@ export class ARM5DDashboardComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   //#region variables
+  public isAdministrator: boolean = false;
+
+  public _5DObjectList: GridDataResult;
+  public _TagList: GridDataResult;
+
+  public type: PagerType = "input";
+  public buttonCount = 10;
+  public info = true;
+  public previousNext = true;
+  public position: PagerPosition = "bottom";
+
+  public pageSize = 100;
+  public skip = 0;
 
 
   public discipline: string;
@@ -40,14 +57,14 @@ export class ARM5DDashboardComponent implements OnInit {
   public configList: any[] = [];
   public currentCreateConfigUID: string = "";
 
-  public columnItems: any[] = [];
+  public columnItemsFor5D: any[] = [];
 
   public tab5DObjectTitle: string = '';
   public chart5DObjectTitle: string = '';
   public _5DObjects: any[];
   public _5DObjectsFiltered: any[];
 
-  public tagList: any[];
+  public _Tags: any[];
   public tagNameList: any[];
 
   public chartCategoryData: any[];
@@ -75,13 +92,16 @@ export class ARM5DDashboardComponent implements OnInit {
     private settingsService: SettingsService,
     private httpClient: HttpClient,
     private intl: IntlService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private router: Router
   ) {
-    //this.clientCommunicationService.showLoadingIndicator(false);
+    this.clientCommunicationService.showLoadingIndicator(false);
     //Get Discipline5DObject
     this.settingsDiscipline5DObject = this.settingsService.settings.discipline5DObject;
     this.disciplineList = this.settingsDiscipline5DObject["discipline5DObjectList"];
     this.labelContent = this.labelContent.bind(this);
+    this.all5DObjectData = this.all5DObjectData.bind(this);
+    this.allTagData = this.allTagData.bind(this);
   }
 
   ngOnInit(): void {
@@ -117,28 +137,67 @@ export class ARM5DDashboardComponent implements OnInit {
       console.error('Error:', error);
     }
 
+    // get roles
+    try {
+      const result = await firstValueFrom(this.getRoles());
+      if (result && result["value"]) {
+        const userRoles = result["value"];
+
+        const idx = userRoles.findIndex(x => x["RoleUID"] === "RL_SENA" && x["Selected"] === true);
+        if (idx > -1) {
+          this.isAdministrator = true;
+        }
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+
     this.clientCommunicationService.showLoadingIndicator(false);
   }
 
   //#region Event Start
 
   public selectionChange(value: any): void {
-    //console.log("selectionChange ===> ", value);
-    this.resetFilters();
+    console.log("selectionChange ===> ", value);
+
     this.tab5DObjectTitle = value;
     this.discipline = value;
     if("Civil" == value){
       this.loadColumnSetsAndColumItems("ARM5DCivil");
-      this.search5DObjects();
     }
     else if("Steel Structure" == value){
       this.loadColumnSetsAndColumItems("ARM5DSteelStructure");
-      this.search5DObjects();
     }
     else if("Mechanical" == value){
       this.loadColumnSetsAndColumItems("ARM5DMechanical");
-      this.search5DObjects();
     }
+    else if("Piping" == value){
+      this.loadColumnSetsAndColumItems("ARM5DPiping");
+    }
+    //this.search5DObjectsByCustomAPI();
+    this.progressTest();
+
+    //#region OLD
+    // this.resetFilters();
+    // this.tab5DObjectTitle = value;
+    // this.discipline = value;
+    // if("Civil" == value){
+    //   this.loadColumnSetsAndColumItems("ARM5DCivil");
+    //   this.search5DObjects();
+    // }
+    // else if("Steel Structure" == value){
+    //   this.loadColumnSetsAndColumItems("ARM5DSteelStructure");
+    //   this.search5DObjects();
+    // }
+    // else if("Mechanical" == value){
+    //   this.loadColumnSetsAndColumItems("ARM5DMechanical");
+    //   this.search5DObjects();
+    // }
+    // else if("Piping" == value){
+    //   this.loadColumnSetsAndColumItems("ARM5DPiping");
+    //   this.search5DObjects();
+    // }
+    //#endreigon OLD
   }
 
   public labelContent(args: SeriesLabelsContentArgs): string {
@@ -162,6 +221,9 @@ export class ARM5DDashboardComponent implements OnInit {
     else if(this.discipline == "Mechanical"){
       field = "ARM5DObjMechanicalCategories"
     }
+    else if(this.discipline == "Piping"){
+      field = "ARM5DObjPipingCategories"
+    }
 
     this.resetFilters();
     const nameFilter: FilterDescriptor = {
@@ -177,11 +239,13 @@ export class ARM5DDashboardComponent implements OnInit {
 
   public onTabSelect(e: SelectEvent): void {
     //console.log(e);
-    this.showNotification(`Tab selected by [ ${e.title} ].`)
-    // if(1 == e.index){
-    //   //Set Tags to Grid
-    //   this.setTagsToGrid();
-    // }
+    this.showNotification(`Tab selected by [ ${e.title} ].`);
+  }
+
+  public onChartItemClick(event: SeriesClickEvent) {
+    const category = event.category;
+    this.get5DObjectsAndTagsByChartCategory(category);
+    this.showNotification(`Filter done by [ ${event.category} ].`);
   }
   //#endregion Event End
 
@@ -210,6 +274,9 @@ export class ARM5DDashboardComponent implements OnInit {
     else if("Mechanical" == this.discipline){
       categories = this._5DObjects.map(obj => obj['ARM5DObjMechanicalCategories']);
     }
+    else if("Piping" == this.discipline){
+      categories = this._5DObjects.map(obj => obj['ARM5DObjPipingCategories']);
+    }
 
     //const categories = this._5DObjects.map(obj => obj['ARM5DObjCivilCategories']);
     this.distinctCategories = Array.from(new Set(categories));
@@ -224,6 +291,9 @@ export class ARM5DDashboardComponent implements OnInit {
     }
     else if("Mechanical" == this.discipline){
       this.totalCost = this._5DObjects.reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjMechanicalTotalCost']), 0);
+    }
+    else if("Piping" == this.discipline){
+      this.totalCost = this._5DObjects.reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjPipingTotalCost']), 0);
     }
   }
 
@@ -242,6 +312,11 @@ export class ARM5DDashboardComponent implements OnInit {
       this.calTotalCost = this._5DObjects
       .filter(obj => obj['ARM5DObjMechanicalCategories'] === category) // Filter by 'category'
       .reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjMechanicalTotalCost']), 0); // Sum the costs
+    }
+    else if("Piping" == this.discipline){
+      this.calTotalCost = this._5DObjects
+      .filter(obj => obj['ARM5DObjPipingCategories'] === category) // Filter by 'category'
+      .reduce((sum, obj) => sum + this.convertStringToNumber(obj['ARM5DObjPipingTotalCost']), 0); // Sum the costs
     }
   }
 
@@ -291,8 +366,8 @@ export class ARM5DDashboardComponent implements OnInit {
             (response) => {
               if (response || response["value"] || response["value"][0]) {
 
-                this.columnItems = response["value"];
-                //console.log('this.columnItems === > ', this.columnItems);
+                this.columnItemsFor5D = response["value"];
+                console.log('this.columnItemsFor5D === > ', this.columnItemsFor5D);
             }
           },
           (error) => {
@@ -321,10 +396,13 @@ export class ARM5DDashboardComponent implements OnInit {
     else if("Mechanical" == this.discipline){
       tagListFrom5DObjects = this._5DObjects.map(item => item.ARM5DMechanicalFDWTag_12);
     }
+    else if("Piping" == this.discipline){
+      tagListFrom5DObjects = this._5DObjects.map(item => item.ARM5DPipingFDWTag_12);
+    }
     //console.log('tagListFrom5DObjects ===> ', tagListFrom5DObjects);
     const tagsBy5DObjectsRels = tagListFrom5DObjects.map(subArray => subArray[0]);
     //console.log("tagsBy5DObjectsRels ===> ", tagsBy5DObjectsRels);
-    this.tagList = tagsBy5DObjectsRels;
+    this._Tags = tagsBy5DObjectsRels;
   }
 
   public async search5DObjects(): Promise<void> {
@@ -343,6 +421,10 @@ export class ARM5DDashboardComponent implements OnInit {
     else if ("Mechanical" == this.discipline) {
       objInterface = "IARM5DObjectMechanical";
       objRelName = "ARM5DMechanicalFDWTag";
+    }
+    else if ("Piping" == this.discipline) {
+      objInterface = "IARM5DObjectPiping";
+      objRelName = "ARM5DPipingFDWTag";
     }
 
     let _5DObjectList: any[];
@@ -408,6 +490,14 @@ export class ARM5DDashboardComponent implements OnInit {
     return this.httpClient.get(url);
   }
 
+  public getRoles(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/User/Roles`;
+    const headers = new HttpHeaders({
+      "SPFConfigUID": this.currentCreateConfigUID
+    });
+    return this.httpClient.get(url, {headers});
+  }
+
   public getColumnSet(columnSetName: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq '${columnSetName}'&$top=1000`;
     return this.httpClient.get(url);
@@ -438,4 +528,300 @@ export class ARM5DDashboardComponent implements OnInit {
   }
 
   //#endregion API_Call End
+
+  //#region Custom API Start
+  async progressTest(): Promise<void> {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    this.search5DObjectsByCustomAPI();
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  public async search5DObjectsByCustomAPI(): Promise<void> {
+
+    this.clientCommunicationService.showLoadingIndicator(true);
+
+    //Chart
+    this.loadChartDataByCustomAPI();
+    //5DObject
+    (await
+      //5DObject
+      this.get5DObjectDataByCustomAPI("")).subscribe(
+      (response) => {
+        //const _5DDataList = response["Data"];
+        const _5DDataList = response;
+        if (_5DDataList) {
+          this._5DObjects =  _5DDataList;
+          console.log("this._5DObjects result ===> ", this._5DObjects);
+          this.skip = 0;
+          this.load5DObjectItems();
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+      }
+    );
+    //Tag
+    (await
+      //Tag
+      this.getTagDataByCustomAPI("")).subscribe(
+      (response) => {
+        //const _tagDataList = response["Data"];
+        const _tagDataList = response;
+        if (_tagDataList) {
+          this._Tags =  _tagDataList;
+          console.log("this.tagList result ===> ", this._Tags);
+          this.skip = 0;
+          this.loadTagItems();
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+      }
+    );
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  public async get5DObjectsAndTagsByChartCategory(category: String): Promise<void> {
+    this.clientCommunicationService.showLoadingIndicator(true);
+
+    //5DObject
+    (await
+      //5DObject
+      this.get5DObjectDataByCustomAPI(category)).subscribe(
+      (response) => {
+        const _5DDataList = response;
+        if (_5DDataList) {
+          this._5DObjects =  _5DDataList;
+          console.log("this._5DObjects result ===> ", this._5DObjects);
+          this.skip = 0;
+          this.load5DObjectItems();
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+      }
+    );
+    //Tag
+    (await
+      //Tag
+      this.getTagDataByCustomAPI(category)).subscribe(
+      (response) => {
+        const _tagDataList = response;
+        if (_tagDataList) {
+          this._Tags =  _tagDataList;
+          console.log("this.tagList result ===> ", this._Tags);
+          this.skip = 0;
+          this.loadTagItems();
+        }
+      },
+      (error) => {
+        console.error('Error:', error);
+      }
+    );
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+
+
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  public async loadChartDataByCustomAPI() {
+    try {
+      const result = await firstValueFrom(await this.getChartDataByCustomAPI());
+      console.log("loadChartData result ===> ", result);
+      if (result) {
+        this.pieDataTemp = [];
+        for (const chart of result) {
+          const { CATEGORY: category, VALUE: percentage, TEXT: text } = chart;
+          const newData = { category, value: percentage, text };
+          this.pieDataTemp.push(newData);
+        }
+
+        console.log("Transformed Data ===> ", this.pieDataTemp);
+        this.chart5DObjectTitle = '[ ' + this.discipline + ' ] (5D) by Category';
+        this.pieData = this.pieDataTemp;
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+
+  public async getChartDataByCustomAPI(): Promise<Observable<any[]>> {
+    let callAPITypeName = "";
+    if ("Civil" == this.discipline) {
+      callAPITypeName = "Civil5DDetails";
+    }
+    else if ("Steel Structure" == this.discipline) {
+      callAPITypeName = "SteelStructure5DDetails";
+    }
+    else if ("Mechanical" == this.discipline) {
+      callAPITypeName = "Mechanical5DDetails";
+    }
+    else if ("Piping" == this.discipline) {
+      callAPITypeName = "Piping5DDetails";
+    }
+    const url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}/chart?config=${this.currentCreateConfigUID}&discipline=${this.discipline}`;
+    console.log("getChartDataByCustomAPI() url ===> ", url);
+    return this.httpClient.get<any[]>(url);
+  }
+
+  public async get5DObjectDataByCustomAPI(category: String): Promise<Observable<any[]>> {
+    let callAPITypeName = "";
+    if ("Civil" == this.discipline) {
+      callAPITypeName = "Civil5DDetails";
+    }
+    else if ("Steel Structure" == this.discipline) {
+      callAPITypeName = "SteelStructure5DDetails";
+    }
+    else if ("Mechanical" == this.discipline) {
+      callAPITypeName = "Mechanical5DDetails";
+    }
+    else if ("Piping" == this.discipline) {
+      callAPITypeName = "Piping5DDetails";
+    }
+
+    let url = '';
+    if (0 == category.length) {
+      url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}?config=${this.currentCreateConfigUID}`;
+    } else {
+      url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}/${this.currentCreateConfigUID}/${category}`;
+    }
+
+    //const url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}/paged?config=${this.currentCreateConfigUID}&pageNumber=1&pageSize=100`;
+    //const url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}?config=${this.currentCreateConfigUID}`;
+    console.log("get5DObjectDataByCustomAPI() url ===> ", url);
+    return this.httpClient.get<any[]>(url);
+  }
+
+  public async getTagDataByCustomAPI(category: String): Promise<Observable<any[]>> {
+    //const url = `${this.settingsService.settings.customApiUrl}/TagDetails/paged?config=${this.currentCreateConfigUID}&discipline=${this.discipline}&category=${category}&pageNumber=1&pageSize=100`;
+    const url = `${this.settingsService.settings.customApiUrl}/TagDetails?config=${this.currentCreateConfigUID}&discipline=${this.discipline}&category=${category}`;
+    console.log("getTagDataByCustomAPI() url ===> ", url);
+    return this.httpClient.get<any[]>(url);
+  }
+
+  //#endregion Custom API End
+
+  public pageChange5DObject({ skip, take }: PageChangeEvent): void {
+    this.skip = skip;
+    this.pageSize = take;
+    this.load5DObjectItems();
+  }
+
+  public load5DObjectItems(): void {
+    this._5DObjectList = {
+      data: this._5DObjects.slice(this.skip, this.skip + this.pageSize),
+      total: this._5DObjects.length,
+    };
+  }
+
+  public pageChangeTag({ skip, take }: PageChangeEvent): void {
+    this.skip = skip;
+    this.pageSize = take;
+    this.loadTagItems();
+  }
+
+  public loadTagItems(): void {
+    this._TagList = {
+      data: this._Tags.slice(this.skip, this.skip + this.pageSize),
+      total: this._Tags.length,
+    };
+  }
+
+  public all5DObjectData(): ExcelExportData {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    console.log("all5DObjectData() this._5DObjects ===> ", this._5DObjects);
+    const result: ExcelExportData = {
+      data: process(this._5DObjects, {}).data
+    };
+    this.clientCommunicationService.showLoadingIndicator(false);
+
+    return result;
+  }
+
+  public getAllTagData(): ExcelExportData {
+    //this.clientCommunicationService.showLoadingIndicator(true);
+    console.log("allTagData() this._Tags ===> ", this._Tags);
+    const result: ExcelExportData = {
+      data: process(this._Tags, {}).data
+    };
+    //this.clientCommunicationService.showLoadingIndicator(false);
+
+    return result;
+  }
+
+  // public async allTagData(): Promise<ExcelExportData> {
+  //   this.clientCommunicationService.showLoadingIndicator(true);
+  //   console.log("allTagData() this._Tags ===> ", this._Tags);
+  //   const result: ExcelExportData = {
+  //     data: process(this._Tags, {}).data
+  //   };
+  //   this.clientCommunicationService.showLoadingIndicator(false);
+
+  //   return result;
+  // }
+
+  public async allTagData() {
+    this.clientCommunicationService.showLoadingIndicator(true);
+    const result = await this.getAllTagData();
+
+    this.clientCommunicationService.showLoadingIndicator(false);
+
+    return result;
+  }
+
+  public refresh5DObjectData() {
+    const isSelectedDiscipline = this.discipline;
+    if(isSelectedDiscipline){
+      const userConfirmed = window.confirm('Updating the Selected Discipline 5D Object data will take about a minute. Do you want to continue?');
+
+      if (userConfirmed) {
+        this.clientCommunicationService.showLoadingIndicator(true);
+        this.refresh5DObjectDataCustomAPI().subscribe({
+          next: (response) => {
+            alert("The request was completed successfully. Click OK to refresh the current screen.");
+            this.clientCommunicationService.showLoadingIndicator(false);
+            this.reset();
+          },
+          error: (error) => {
+            alert("An error occured.");
+            console.error('Error refreshing data:', error);
+            this.clientCommunicationService.showLoadingIndicator(false);
+          },
+        });
+      }
+    } else{
+      alert("Please, select [Discipline].");
+    }
+  }
+
+  public refresh5DObjectDataCustomAPI(): Observable<any[]> {
+    let callAPITypeName = "";
+    if ("Civil" == this.discipline) {
+      callAPITypeName = "Civil5DDataBatchUpdate";
+    }
+    else if ("Steel Structure" == this.discipline) {
+      callAPITypeName = "SteelStructure5DDataBatchUpdate";
+    }
+    else if ("Mechanical" == this.discipline) {
+      callAPITypeName = "Mechanical5DDataBatchUpdate";
+    }
+    else if ("Piping" == this.discipline) {
+      callAPITypeName = "Piping5DDataBatchUpdate";
+    }
+
+    const url = `${this.settingsService.settings.customApiUrl}/${callAPITypeName}/public?config=${this.currentCreateConfigUID}`;
+    console.error('refresh5DObjectDataCustomAPI() - url:', url);
+    return this.httpClient.post<any[]>(url, null);
+  }
+
+  reset() {
+    const currentUrl = this.router.url;
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigateByUrl(currentUrl);
+    });
+  }
+
 }

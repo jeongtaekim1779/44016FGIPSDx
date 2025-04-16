@@ -9,6 +9,7 @@ import { DropDownsModule } from "@progress/kendo-angular-dropdowns";
 import { ExcelModule, GridModule } from "@progress/kendo-angular-grid";
 import { LayoutModule } from "@progress/kendo-angular-layout";
 import { ChartModule, KENDO_CHARTS } from "@progress/kendo-angular-charts";
+import { ButtonModule } from "@progress/kendo-angular-buttons";
 
 
 /**
@@ -16,7 +17,7 @@ import { ChartModule, KENDO_CHARTS } from "@progress/kendo-angular-charts";
  *
  */
 @NgModule({
-  imports: [ARM5DDashboardRoutingModule, CommonModule, GridModule, DropDownsModule, LabelModule, LayoutModule, ChartModule, ExcelModule],
+  imports: [ARM5DDashboardRoutingModule, CommonModule, GridModule, DropDownsModule, LabelModule, LayoutModule, ChartModule, ExcelModule, ButtonModule],
   declarations: [ARM5DDashboardComponent]
 })
 export class ARM5DDashboardModule {}

@@ -334,8 +334,6 @@ export class ARMLoadObjectComponent implements OnInit {
           const result = await firstValueFrom(this.getObjects(`I${this.selectedFile.classDefName}`, this.selectedFile.namePropertyDef, objectNamesInRange, 0));
           if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
             existingTagObjectChunkList = result["value"];
-          } else {
-            continue;
           }
         } catch (error) {}
       }
