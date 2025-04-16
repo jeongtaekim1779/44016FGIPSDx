@@ -3,6 +3,7 @@
     public class ViObjectDef
     {
         public string objectName { get; set; }
+        public bool allowUpdate { get; set; }
         public string classDefName { get; set; }
         public string columnSetName { get; set; }
         public string namePropertyDef { get; set; }

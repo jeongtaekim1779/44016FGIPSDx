@@ -19,17 +19,17 @@ namespace ARMCustomAPI.Services
         private readonly string serverUrl;
         public static string configUID;
 
-        //private const string tokenUrl = "https://trial-2950311.okta.com/oauth2/ausmolv1xrX22blxD697/v1/token";
-        //private const string grantType = "client_credentials";
-        //private const string clientId = "0oaojf9beoOpfSfUP697";
-        //private const string clientSecret = "sR1fengAboUlY0ZDmROLF0cAaNukw9jU1YUSglYzzU9L5nVy8YD3ut9D0PpX8jN-";
-        //private const string scope = "E1E1D89D-F9A8-45E1-B037-738A9E6C34A2 ingr.api";
-
-        private const string tokenUrl = "https://WIN-1QS4TKUDF7B.ingrnet.com/sam/oauth/connect/token";
+        private const string tokenUrl = "https://trial-2950311.okta.com/oauth2/ausmolv1xrX22blxD697/v1/token";
         private const string grantType = "client_credentials";
-        private const string clientId = "SDxClient";
-        private const string clientSecret = "o#V0B9tX^azee~CFLbQDcv=xs5LFh$CkNeaxJwPl4EPKXczjXM$ISdO*$nMvC@G2";
-        private const string scope = "E908E7E5-CB2F-4719-A087-9B3D48801C25 ingr.api";
+        private const string clientId = "0oaojf9beoOpfSfUP697";
+        private const string clientSecret = "sR1fengAboUlY0ZDmROLF0cAaNukw9jU1YUSglYzzU9L5nVy8YD3ut9D0PpX8jN-";
+        private const string scope = "E1E1D89D-F9A8-45E1-B037-738A9E6C34A2 ingr.api";
+
+        //private const string tokenUrl = "https://WIN-1QS4TKUDF7B.ingrnet.com/sam/oauth/connect/token";
+        //private const string grantType = "client_credentials";
+        //private const string clientId = "SDxClient";
+        //private const string clientSecret = "o#V0B9tX^azee~CFLbQDcv=xs5LFh$CkNeaxJwPl4EPKXczjXM$ISdO*$nMvC@G2";
+        //private const string scope = "E908E7E5-CB2F-4719-A087-9B3D48801C25 ingr.api";
 
         public static string accessToken = "";
 

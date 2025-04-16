@@ -1,35 +1,20 @@
 ﻿using ARMCustomAPI.Models;
 using ARMCustomAPI.Services;
-using Azure;
 using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Drawing.Diagrams;
-using DocumentFormat.OpenXml.Office.Y2022.FeaturePropertyBag;
-using DocumentFormat.OpenXml.Office2010.Excel;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System.Collections.Generic;
 using System.Data;
-using System.IO;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices.JavaScript;
-using System.Security.AccessControl;
-using System.Text.Json.Nodes;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using Path = System.IO.Path;
 
 namespace ARMCustomAPI.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class ProcessViReportObjectConroller : ControllerBase
+    public class ProcessViReportObjectController : ControllerBase
     {
-        private readonly ILogger<ProcessViReportObjectConroller> _logger;
+        private readonly ILogger<ProcessViReportObjectController> _logger;
         private readonly IConfiguration _configuration;
         private readonly SDxWebAPIService _SDxWebAPIService;
         
@@ -40,7 +25,7 @@ namespace ARMCustomAPI.Controllers
         private List<ViObjectDef> viObjectSettings = new List<ViObjectDef>();
         private int currentVIObjectIndex = 0;
 
-        public ProcessViReportObjectConroller(ILogger<ProcessViReportObjectConroller> logger, IConfiguration configuration, SDxWebAPIService SDxWebAPIService)
+        public ProcessViReportObjectController(ILogger<ProcessViReportObjectController> logger, IConfiguration configuration, SDxWebAPIService SDxWebAPIService)
         {
             _logger = logger;
             _configuration = configuration;
@@ -197,6 +182,7 @@ namespace ARMCustomAPI.Controllers
 
             List<Dictionary<string, string>> columnItems = viObjectSettings[currentVIObjectIndex].columnItems;
             string classDefName = viObjectSettings[currentVIObjectIndex].classDefName;
+            bool allowUpdate = viObjectSettings[currentVIObjectIndex].allowUpdate;
             string interfaceDefName = $"I{classDefName}";
             string namePropertyDef = viObjectSettings[currentVIObjectIndex].namePropertyDef;
             string namePropertyNameInRow = GetHeaderNameByPropertyUID(columnItems, namePropertyDef);
@@ -209,10 +195,11 @@ namespace ARMCustomAPI.Controllers
              */
             for (int i = 0; i < dataRows.Count; i++)
             {
+                _logger.LogInformation($" 🟢 Start index: {i} / {dataRows[i][namePropertyIndex]}");
                 string viObjectOBID = "";
 
                 // Get tag list for every 100 tags to check tag existence in SDx
-                if (i % 100 == 0)
+                if (allowUpdate && (i % 100 == 0))
                 {
                     List<string> objectNamesInRange = new List<string>();
                     int startIndex = i;
@@ -251,6 +238,7 @@ namespace ARMCustomAPI.Controllers
                     if (response.IsSuccessStatusCode)
                     {
                         viObjectOBID = existingTagOBID;
+                        _logger.LogInformation($" 🟢 {i}/{dataRows.Count - 1} Object updated: {dataRows[i][namePropertyIndex]}");
                     }
                     else
                     {
@@ -270,6 +258,7 @@ namespace ARMCustomAPI.Controllers
                         var responseContent = response.Content.ReadAsStringAsync().Result;
                         JObject jsonResponse = JObject.Parse(responseContent);
                         viObjectOBID = jsonResponse["OBID"].ToString();
+                        _logger.LogInformation($" 🟢 {i}/{dataRows.Count - 1} Object created: {dataRows[i][namePropertyIndex]}");
                     }
                     else
                     {
@@ -356,34 +345,79 @@ namespace ARMCustomAPI.Controllers
                             JObject jsonResponse = JObject.Parse(responseContent);
                             var result = jsonResponse["value"];
 
-                            if ((int)jsonResponse["@odata.count"] > 0 && (int)jsonResponse["@odata.count"] <= 1000)
+                            // @odata.count 체크
+                            if (jsonResponse.ContainsKey("@odata.count") && jsonResponse["@odata.count"].Type == JTokenType.Integer)
                             {
-                                tagOBIDList.AddRange(result.Select(x => x["OBID"].ToString()));
-                            }
-                            else if ((int)jsonResponse["@odata.count"] > 1000)
-                            {
-                                int apiCallCount = (int)Math.Ceiling((double)((int)result["@odata.count"] - 1000) / 1000);
+                                int odataCount = (int)jsonResponse["@odata.count"];
 
-                                for (int k = 0; k < apiCallCount; k++)
+                                if (odataCount > 0 && odataCount <= 1000)
                                 {
-                                    int skipCount = (k + 1) * 1000;
-                                    var responseAdditionalCall = _SDxWebAPIService.GetObject("IFDWTag", tagPropertyUID, tagPropertyValue, skipCount);
+                                    tagOBIDList.AddRange(result.Select(x => x["OBID"].ToString()));
+                                }
+                                else if (odataCount > 1000)
+                                {
+                                    int apiCallCount = (int)Math.Ceiling((double)(odataCount - 1000) / 1000);
 
-                                    if (responseAdditionalCall.IsSuccessStatusCode)
+                                    for (int k = 0; k < apiCallCount; k++)
                                     {
-                                        var responseContentAdditionalCall = responseAdditionalCall.Content.ReadAsStringAsync().Result;
-                                        JObject jsonResponseAdditionalCall = JObject.Parse(responseContentAdditionalCall);
-                                        var resultAdditionalCall = jsonResponseAdditionalCall["value"];
+                                        int skipCount = (k + 1) * 1000;
+                                        var responseAdditionalCall = _SDxWebAPIService.GetObject("IFDWTag", tagPropertyUID, tagPropertyValue, skipCount);
 
-                                        if ((int)jsonResponseAdditionalCall["@odata.count"] > 0)
+                                        if (responseAdditionalCall.IsSuccessStatusCode)
                                         {
-                                            tagOBIDList.AddRange(resultAdditionalCall.Select(x => x["OBID"].ToString()));
+                                            var responseContentAdditionalCall = responseAdditionalCall.Content.ReadAsStringAsync().Result;
+                                            JObject jsonResponseAdditionalCall = JObject.Parse(responseContentAdditionalCall);
+                                            var resultAdditionalCall = jsonResponseAdditionalCall["value"];
+
+                                            // @odata.count 체크
+                                            if (jsonResponseAdditionalCall.ContainsKey("@odata.count") && jsonResponseAdditionalCall["@odata.count"].Type == JTokenType.Integer)
+                                            {
+                                                int additionalOdataCount = (int)jsonResponseAdditionalCall["@odata.count"];
+
+                                                if (additionalOdataCount > 0)
+                                                {
+                                                    tagOBIDList.AddRange(resultAdditionalCall.Select(x => x["OBID"].ToString()));
+                                                }
+                                            }
                                         }
                                     }
-
                                 }
                             }
                         }
+                        //if (response.IsSuccessStatusCode)
+                        //{
+                        //    var responseContent = response.Content.ReadAsStringAsync().Result;
+                        //    JObject jsonResponse = JObject.Parse(responseContent);
+                        //    var result = jsonResponse["value"];
+
+                        //    if ((int)jsonResponse["@odata.count"] > 0 && (int)jsonResponse["@odata.count"] <= 1000)
+                        //    {
+                        //        tagOBIDList.AddRange(result.Select(x => x["OBID"].ToString()));
+                        //    }
+                        //    else if ((int)jsonResponse["@odata.count"] > 1000)
+                        //    {
+                        //        int apiCallCount = (int)Math.Ceiling((double)((int)result["@odata.count"] - 1000) / 1000);
+
+                        //        for (int k = 0; k < apiCallCount; k++)
+                        //        {
+                        //            int skipCount = (k + 1) * 1000;
+                        //            var responseAdditionalCall = _SDxWebAPIService.GetObject("IFDWTag", tagPropertyUID, tagPropertyValue, skipCount);
+
+                        //            if (responseAdditionalCall.IsSuccessStatusCode)
+                        //            {
+                        //                var responseContentAdditionalCall = responseAdditionalCall.Content.ReadAsStringAsync().Result;
+                        //                JObject jsonResponseAdditionalCall = JObject.Parse(responseContentAdditionalCall);
+                        //                var resultAdditionalCall = jsonResponseAdditionalCall["value"];
+
+                        //                if ((int)jsonResponseAdditionalCall["@odata.count"] > 0)
+                        //                {
+                        //                    tagOBIDList.AddRange(resultAdditionalCall.Select(x => x["OBID"].ToString()));
+                        //                }
+                        //            }
+
+                        //        }
+                        //    }
+                        //}
                     }
                     tagOBIDListToRelate.Add(new CreateRelUIDList
                     {
@@ -395,9 +429,11 @@ namespace ARMCustomAPI.Controllers
 
                 // Create relationships
                 int totalTagOBIDCount = tagOBIDListToRelate.Sum(item => item.tagOBIDList.Count);
-
+                _logger.LogInformation($" 🟢 {i}/{dataRows.Count - 1} Rel found: {totalTagOBIDCount} / {dataRows[i][namePropertyIndex]}");
                 if (totalTagOBIDCount > 0)
                 {
+                    bool hasFailure = false;
+
                     try
                     {
                         for (int j = 0; j < tagOBIDListToRelate.Count; j++)
@@ -412,13 +448,21 @@ namespace ARMCustomAPI.Controllers
                             if (!response.IsSuccessStatusCode)
                             {
                                 failedRowCount++;
-                                failedRows.Add(dataRows[i]);
-                                return;
+                                failedRows.Add(dataRows[i]);                               
+                                hasFailure = true;
+                                _logger.LogWarning($"❌ Relationship creation failed for {relDef} / {relViObjectOBID} / {JsonConvert.SerializeObject(relTagOBIDList)}");
+                            }
+                            else
+                            {
+                                _logger.LogInformation($"  🟢 Rel created {tagOBIDListToRelate.Count - 1}: {relDef} / {relViObjectOBID} / {JsonConvert.SerializeObject(relTagOBIDList)}");
                             }
                         }
 
-                        successRowCount++;
-                        successRows.Add(dataRows[i]);
+                        if (!hasFailure)
+                        {
+                            successRowCount++;
+                            successRows.Add(dataRows[i]);
+                        }
                     }
                     catch (Exception ex)
                     {
