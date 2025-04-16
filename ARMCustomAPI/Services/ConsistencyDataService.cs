@@ -194,12 +194,69 @@ namespace ARMCustomAPI.Services
                 		AND DOCREV.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                 		AND DOCREVSTATE.STRVALUE IN ('e1WORKING', 'e1CURRENT')
                 		AND DOCVERLATEST.STRVALUE = 'False'
-                		AND FILEEXT.UID2 = 'FT_mdb2'
+                		AND FILEEXT.UID2 = 'FT_zvf'
                 ";
 
             var resultTagSP3DRels = await _dbContext
                 .ConsistencyTagDocRel
                 .FromSqlRaw(queryTagSP3DRels)
+                .AsNoTracking()
+                .ToListAsync();
+
+            var queryTagSP3DRelsForCivilAndArchitecture = @"
+                    SELECT DISTINCT DOCREV.CONFIG AS CONFIG
+                	, DOCREV.OBJUID AS DOCUID
+                	, TAGOBJPR.STRVALUE AS TAGUID
+                	FROM DOCOBJ AS DOCREV
+                		INNER JOIN DOCOBJPR AS DOCREVSTATE
+                			ON DOCREV.OBID = DOCREVSTATE.OBJOBID
+                			AND DOCREVSTATE.PROPERTYDEFUID = 'SPFRevState'
+                			AND DOCREVSTATE.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DOCREL DOCREVVER
+                			ON DOCREV.OBJUID = DOCREVVER.UID1
+                			AND DOCREVVER.DEFUID = 'SPFRevisionVersions'
+                			AND DOCREVVER.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DOCOBJ AS DOCVER
+                			ON DOCREVVER.UID2 = DOCVER.OBJUID
+                		INNER JOIN DOCOBJPR AS DOCVERLATEST
+                			ON DOCVER.OBID = DOCVERLATEST.OBJOBID
+                			AND DOCVERLATEST.PROPERTYDEFUID = 'SPFIsDocVersionSuperseded'
+                			AND DOCVERLATEST.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAREL AS DOCVERFILE
+                			ON DOCVER.OBJUID = DOCVERFILE.UID2
+                			AND DOCVERFILE.DEFUID = 'SPFFileComposition'
+                			AND DOCVERFILE.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAOBJ AS FILEOBJ
+                			ON DOCVERFILE.UID1 = FILEOBJ.OBJUID
+                			AND FILEOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAREL AS FILEEXT
+                			ON FILEOBJ.OBJUID = FILEEXT.UID1
+                			AND FILEEXT.DEFUID = 'SPFFileFileType'
+                			AND FILEEXT.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAREL AS DOCREVTAG
+                			ON DOCREV.OBJUID = DOCREVTAG.UID1
+                			AND DOCREVTAG.DEFUID = 'FDWDocRevTag'
+                			AND DOCREVTAG.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAOBJ AS TAGOBJ
+                			ON DOCREVTAG.UID2 = TAGOBJ.OBJUID
+                			AND TAGOBJ.OBJDEFUID = 'FDWTAG'
+                			AND TAGOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		INNER JOIN DATAOBJPR AS TAGOBJPR
+                			ON TAGOBJ.OBID = TAGOBJPR.OBJOBID
+                			AND TAGOBJPR.PROPERTYDEFUID = 'ARMConsistencyTag'
+                			AND TAGOBJPR.TERMINATIONDATE = '9999/12/31-23:59:59:999'							
+                	WHERE DOCREV.OBJDEFUID = 'FDWDocumentRevision'
+                		AND DOCREV.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                		AND DOCREVSTATE.STRVALUE IN ('e1WORKING', 'e1CURRENT')
+                		AND DOCVERLATEST.STRVALUE = 'False'
+                		AND FILEEXT.UID2 = 'FT_zvf'
+						AND TAGOBJPR.STRVALUE != ''
+						AND TAGOBJPR.STRVALUE != 'N/A'
+                ";
+
+            var resultTagSP3DRelsForCivilAndArchitecture = await _dbContext
+                .ConsistencyTagDocRel
+                .FromSqlRaw(queryTagSP3DRelsForCivilAndArchitecture)
                 .AsNoTracking()
                 .ToListAsync();
 
@@ -209,6 +266,11 @@ namespace ARMCustomAPI.Services
             var dictionaryTagSP3DRels = resultTagSP3DRels
                 .GroupBy(item => (item.CONFIG, item.TAGUID))
                 .ToDictionary(group => group.Key, group => group.First());
+            var dictionaryTagSP3DRelsForCivilAndArchitecture = resultTagSP3DRelsForCivilAndArchitecture
+                .GroupBy(item => (item.CONFIG, item.TAGUID))
+                .ToDictionary(group => group.Key, group => group.First());
+
+            List<string> ignoreSPIDList = new List<string>() { "Electrical", "Civil", "Architecture" };
             foreach (var masterTagRow in consistencyRawData)
             {
                 // UPDATE SPID_YN
@@ -222,23 +284,52 @@ namespace ARMCustomAPI.Services
                 }
 
                 // UPDATE S3D_YN
-                if (dictionaryTagSP3DRels.ContainsKey((masterTagRow.CONFIG, masterTagRow.UID)))
+                if (masterTagRow.DISCIPLINE == "Civil" || masterTagRow.DISCIPLINE == "Architecture")
                 {
-                    masterTagRow.S3D_YN = "Y";
+                    if (dictionaryTagSP3DRelsForCivilAndArchitecture.ContainsKey((masterTagRow.CONFIG, masterTagRow.NAME)))
+                    {
+                        masterTagRow.S3D_YN = "Y";
+                    }
+                    else
+                    {
+                        masterTagRow.S3D_YN = "N";
+                    }
                 }
                 else
                 {
-                    masterTagRow.S3D_YN = "N";
+                    if (dictionaryTagSP3DRels.ContainsKey((masterTagRow.CONFIG, masterTagRow.UID)))
+                    {
+                        masterTagRow.S3D_YN = "Y";
+                    }
+                    else
+                    {
+                        masterTagRow.S3D_YN = "N";
+                    }
                 }
 
+
                 // UPDATE EXT_YN
-                if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.SPID_YN == "Y" && masterTagRow.S3D_YN == "Y"))
+                if (ignoreSPIDList.Contains(masterTagRow.DISCIPLINE))
                 {
-                    masterTagRow.EXT_YN = "Y";
+                    if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.S3D_YN == "Y"))
+                    {
+                        masterTagRow.EXT_YN = "Y";
+                    }
+                    else
+                    {
+                        masterTagRow.EXT_YN = "N";
+                    }
                 }
                 else
                 {
-                    masterTagRow.EXT_YN = "N";
+                    if (masterTagRow.IGNORE_YN == "Y" || (masterTagRow.IGNORE_YN == "N" && masterTagRow.SPID_YN == "Y" && masterTagRow.S3D_YN == "Y"))
+                    {
+                        masterTagRow.EXT_YN = "Y";
+                    }
+                    else
+                    {
+                        masterTagRow.EXT_YN = "N";
+                    }
                 }
             }
 

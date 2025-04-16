@@ -1,4 +1,5 @@
 ﻿using ARMCustomAPI.Data;
+using ARMCustomAPI.Models;
 using ARMCustomAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -41,6 +42,19 @@ namespace ARMCustomAPI.Controllers
             }
 
             var data = await _completenessDataService.GetCompletenessDetailsByConfigAndDiscipline(config, discipline);
+            return Ok(data);
+        }
+
+        [Authorize]
+        [HttpPost]
+        public async Task<ActionResult<List<FGIP_TAG_COMPLETENESS_DETAILS>>> GetDataByConfigAndClassAndPropertyDef([FromBody] CompletenessDetailsRequest completenessDetailsRequest)
+        {
+            var config = completenessDetailsRequest.config;
+            var classificationName = completenessDetailsRequest.classificationName;
+            var propertyUID = completenessDetailsRequest.propertyUID;
+
+
+            var data = await _completenessDataService.GetDataByConfigAndClassAndPropertyDef(completenessDetailsRequest);
             return Ok(data);
         }
     }

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
+using ARMCustomAPI.Services._5D;
 
 namespace ARMCustomAPI
 {
@@ -54,13 +55,25 @@ namespace ARMCustomAPI
             // token validator end
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True"));
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True");
+                options.EnableSensitiveDataLogging();
+            });
+
             // 서비스 주입
             builder.Services.AddScoped<ConsistencyDataService>();   
             builder.Services.AddScoped<CompletenessDataService>();   
             builder.Services.AddScoped<AadService>();
             builder.Services.AddScoped<PbiEmbedService>();
             builder.Services.AddScoped<SDxWebAPIService>();
+
+            #region 5D
+            builder.Services.AddScoped<Civil5DDataService>();
+            builder.Services.AddScoped<Mechanical5DDataService>();
+            builder.Services.AddScoped<Piping5DDataService>();
+            builder.Services.AddScoped<SteelStructure5DDataService>();
+            builder.Services.AddScoped<TagDataService>();
+            #endregion 5D
 
             builder.Services.AddControllers().AddJsonOptions(options =>
             {
