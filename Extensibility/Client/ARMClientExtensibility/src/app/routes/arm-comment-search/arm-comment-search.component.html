@@ -1,0 +1,101 @@
+<div style="margin: 10px 20px; display: flex; flex-direction: column;height: 100dvh;">
+  <div style="flex: 15; margin: 10px; padding: 10px; background: #F2F5F7">
+    <div style="flex: 1; display: flex; flex-direction: row;">
+      <kendo-label class="search-label" text="Stage">
+        <kendo-textbox placeholder="Name"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Tag No.">
+        <kendo-textbox placeholder="Name2"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Area(Pkg)">
+        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Unit">
+        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      </kendo-label>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: row;">
+      <kendo-label class="search-label" text="Line/Equip. No.">
+        <kendo-textbox placeholder="Name"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Tag Category">
+        <kendo-textbox placeholder="Name2"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Tag Status">
+        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Confirm Status">
+        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      </kendo-label>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: row;">
+      <kendo-label class="search-label" text="Priority">
+        <kendo-textbox placeholder="Name"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Action By">
+        <kendo-textbox placeholder="Name2"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="Comment By">
+        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      </kendo-label>
+      <kendo-label class="search-label" text="">
+        <!-- Empty Label -->
+      </kendo-label>
+    </div>
+    <div style="height: 32px; display: flex; justify-content: flex-end;">
+      <button kendoButton [themeColor]="'primary'">Search</button>
+    </div>
+  </div>
+  <div style="flex: 85; margin: 10px;">
+    <div style="display: flex; justify-content: space-between; height: 32px; margin-bottom: 5px;">
+      <div>
+        <button kendoButton [themeColor]="'primary'">Create Tag</button>
+      </div>
+      <div style="display: flex; gap: 5px;">
+        <button kendoButton [themeColor]="'primary'">Create Tag List</button>
+        <button kendoButton>Edit</button>
+        <button kendoButton>Save</button>
+        <button kendoButton>Delete</button>
+      </div>
+    </div>
+    <kendo-grid #grid="kendoGrid"
+      class="tag-grid"
+      [kendoGridBinding]="gridData"
+      [pageSize]="100"
+      [pageable]="true"
+      [sortable]="true"
+      [reorderable]="true"
+      [resizable]="true"
+      [filterable]="true"
+      [style.height.%]="90">
+    <kendo-grid-checkbox-column
+      [width]="45"
+      [headerClass]="{ 'text-center': true }"
+      [class]="{ 'text-center': true }"
+      [resizable]="false"
+      [columnMenu]="false"
+      [showSelectAll]="true"
+    ></kendo-grid-checkbox-column>
+    <kendo-grid-column field="projectDate" title="Column 1"
+      [width] = "100"
+      [headerClass]= "'tag-grid-header'"
+      [class]="'grid-cell'"
+    ></kendo-grid-column>
+    <kendo-grid-column field="projectDate" title="Column 2"
+      [width] = "100"
+      [headerClass]= "'tag-grid-header'"
+      [class]="'grid-cell'"
+    ></kendo-grid-column>
+    <kendo-grid-column field="projectDate" title="Column 3"
+      [width] = "100"
+      [headerClass]= "'tag-grid-header'"
+      [class]="'grid-cell'"
+    ></kendo-grid-column>
+    <kendo-grid-column field="projectDate" title="Column 4"
+      [width] = "100"
+      [headerClass]= "'tag-grid-header'"
+      [class]="'grid-cell'"
+    ></kendo-grid-column>
+    </kendo-grid>
+  </div>
+</div>

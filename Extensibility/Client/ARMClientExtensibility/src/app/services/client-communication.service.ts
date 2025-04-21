@@ -20,7 +20,7 @@ export class ClientCommunicationService {
 
   public initialize(clientURL: string): void {
     if (window.self === window.top) {
-      throw new Error("Application must be hosted in Web Client");
+      // throw new Error("Application must be hosted in Web Client");
     }
 
     const url: string = new URL(clientURL).origin;
