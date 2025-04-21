@@ -10,11 +10,11 @@ import { SettingsService } from "./services/settings.service";
 /**
  * Defines all routes for the application and what to load when those routes are navigated to
  */
+// canActivate: [HostGuard],
+// canActivateChild: [HostGuard],
 const routes: Routes = [
   {
     path: "",
-    canActivate: [HostGuard],
-    canActivateChild: [HostGuard],
     children: [
       {
         path: "arm-template-magement",
@@ -44,6 +44,10 @@ const routes: Routes = [
         path: "arm-5d-dashboard",
         loadChildren: () => import("./routes/arm-5d-dashboard/arm-5d-dashboard.module").then((m) => m.ARM5DDashboardModule)
       },
+      {
+        path: "arm-comment-search",
+        loadChildren: () => import("./routes/arm-comment-search/arm-comment-search.module").then((m) => m.ARMCommentSearchModule)
+      }
     ]
   },
   {

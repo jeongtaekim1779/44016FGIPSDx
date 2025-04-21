@@ -1,6 +1,6 @@
 {
-  "clientUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEV",
-  "serverUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVServer/api",
+  "clientUrl": "https://WIN-1QS4TKUDF7B.ingrnet.com/FGIP0",
+  "serverUrl": "https://WIN-1QS4TKUDF7B.ingrnet.com/FGIPDEV0Server/api",
   "customApiUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVAPI",
   "_comment1": "****** objects settings for Inconsistency Report ******",
   "inconsistencyReport": {
