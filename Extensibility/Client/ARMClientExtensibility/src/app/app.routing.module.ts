@@ -45,9 +45,13 @@ const routes: Routes = [
         loadChildren: () => import("./routes/arm-5d-dashboard/arm-5d-dashboard.module").then((m) => m.ARM5DDashboardModule)
       },
       {
+        path: "arm-comment-create",
+        loadChildren: () => import("./routes/arm-comment-create/arm-comment-create.module").then((m) => m.ARMCommentCreateModule)
+      },
+      {
         path: "arm-comment-search",
         loadChildren: () => import("./routes/arm-comment-search/arm-comment-search.module").then((m) => m.ARMCommentSearchModule)
-      }
+      },
     ]
   },
   {

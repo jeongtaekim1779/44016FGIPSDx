@@ -1,0 +1,43 @@
+.title-span {
+  display: inline-block;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  color: #626880;
+}
+
+.k-input {
+  height: 28px;
+}
+
+.k-label {
+  width: 120px;
+}
+
+.k-filter-row {
+  height: 30px !important;
+}
+
+.k-filter-row td {
+  padding: 4px !important;
+}
+
+.kendogridfiltercell {
+  padding: 2px;
+}
+
+.search-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: #333;
+  font-weight: 600;
+  font-size: 12px;
+  flex: 1;
+  padding: 2px 10px;
+  font-family: Roboto, sans-serif;
+}
+
+.tag-grid {
+  overflow-y: hidden;
+}

@@ -2,45 +2,50 @@
   <div style="flex: 15; margin: 10px; padding: 10px; background: #F2F5F7">
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Stage">
-        <kendo-textbox placeholder="Name"></kendo-textbox>
+        <kendo-dropdownlist
+          textField="DisplayAs"
+          valueField="DisplayAs"
+          [data]="dataStage" [(ngModel)]="inputStage"></kendo-dropdownlist>
       </kendo-label>
-      <kendo-label class="search-label" text="Tag No.">
-        <kendo-textbox placeholder="Name2"></kendo-textbox>
+      <kendo-label class="search-label" text="Comment No.">
+        <kendo-textbox [(ngModel)]="inputCommentNo"></kendo-textbox>
       </kendo-label>
       <kendo-label class="search-label" text="Area(Pkg)">
-        <kendo-textbox placeholder="Name3"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputArea"></kendo-textbox>
       </kendo-label>
       <kendo-label class="search-label" text="Unit">
-        <kendo-textbox placeholder="Name3"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputUnit"></kendo-textbox>
       </kendo-label>
     </div>
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Line/Equip. No.">
-        <kendo-textbox placeholder="Name"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputLineEquipNo"></kendo-textbox>
       </kendo-label>
-      <kendo-label class="search-label" text="Tag Category">
-        <kendo-textbox placeholder="Name2"></kendo-textbox>
+      <kendo-label class="search-label" text="Comment Category">
+        <kendo-dropdownlist [(ngModel)]="inputCommentCategory"></kendo-dropdownlist>
       </kendo-label>
-      <kendo-label class="search-label" text="Tag Status">
-        <kendo-textbox placeholder="Name3"></kendo-textbox>
+      <kendo-label class="search-label" text="Comment Status">
+        <kendo-textbox [(ngModel)]="inputCommentStatus"></kendo-textbox>
       </kendo-label>
       <kendo-label class="search-label" text="Confirm Status">
-        <kendo-textbox placeholder="Name3"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputConfirmStatus"></kendo-textbox>
       </kendo-label>
     </div>
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Priority">
-        <kendo-textbox placeholder="Name"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputPriority"></kendo-textbox>
       </kendo-label>
       <kendo-label class="search-label" text="Action By">
-        <kendo-textbox placeholder="Name2"></kendo-textbox>
+        <div style="width: 100%; display: flex; align-items: center;">
+          <kendo-textbox [(ngModel)]="inputActionBy"></kendo-textbox>
+          <kendo-checkbox [(ngModel)]="checkboxActionBy" style="margin: 0px 5px 0 10px; align-self: center;"></kendo-checkbox>
+          <kendo-label text="R"></kendo-label>
+        </div>
       </kendo-label>
       <kendo-label class="search-label" text="Comment By">
-        <kendo-textbox placeholder="Name3"></kendo-textbox>
+        <kendo-textbox [(ngModel)]="inputCommentBy"></kendo-textbox>
       </kendo-label>
-      <kendo-label class="search-label" text="">
-        <!-- Empty Label -->
-      </kendo-label>
+      <kendo-label class="search-label" text=""><!-- Empty Label --></kendo-label>
     </div>
     <div style="height: 32px; display: flex; justify-content: flex-end;">
       <button kendoButton [themeColor]="'primary'">Search</button>
@@ -64,11 +69,11 @@
       [pageSize]="100"
       [pageable]="true"
       [sortable]="true"
-      [reorderable]="true"
       [resizable]="true"
       [filterable]="true"
       [style.height.%]="90">
     <kendo-grid-checkbox-column
+      [sticky]="true"
       [width]="45"
       [headerClass]="{ 'text-center': true }"
       [class]="{ 'text-center': true }"
@@ -77,11 +82,13 @@
       [showSelectAll]="true"
     ></kendo-grid-checkbox-column>
     <kendo-grid-column field="projectDate" title="Column 1"
+      [sticky]="true"
       [width] = "100"
       [headerClass]= "'tag-grid-header'"
       [class]="'grid-cell'"
     ></kendo-grid-column>
     <kendo-grid-column field="projectDate" title="Column 2"
+      [sticky]="true"
       [width] = "100"
       [headerClass]= "'tag-grid-header'"
       [class]="'grid-cell'"
