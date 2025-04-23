@@ -214,6 +214,7 @@
         [filterable]="true"
         [pageable]="true"
         [pageSize]="500"
+        (filterChange)="consistencyDetailsFilterChange($event)"
         [kendoGridBinding]="consistencyDetails">
         <ng-template kendoGridToolbarTemplate>
             <kendo-grid-spacer></kendo-grid-spacer>

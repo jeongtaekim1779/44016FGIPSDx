@@ -11,10 +11,9 @@ import { SVGIcon, fileExcelIcon, cancelIcon, pencilIcon, saveIcon, checkIcon} fr
 
 import { GridClipboardItem, GridComponent } from "@progress/kendo-angular-grid";
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { process } from "@progress/kendo-data-query";
+import { CompositeFilterDescriptor, filterBy, process } from "@progress/kendo-data-query";
 import { ExcelExportData } from "@progress/kendo-angular-excel-export";
 import { Router } from '@angular/router';
-
 interface ColumnSetting {
   field: string;
   title: string;
@@ -801,5 +800,9 @@ export class ARMInconsistencyReportComponent implements OnInit {
       "Accept": "application/vnd.intergraph.data+json"
     });
     return this.httpClient.patch(url, body, {headers});
+  }
+
+  public consistencyDetailsFilterChange(filter: CompositeFilterDescriptor): void {
+
   }
 }
