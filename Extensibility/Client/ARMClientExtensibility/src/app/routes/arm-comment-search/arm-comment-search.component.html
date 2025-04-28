@@ -5,7 +5,9 @@
         <kendo-dropdownlist
           textField="DisplayAs"
           valueField="DisplayAs"
-          [data]="dataStage" [(ngModel)]="inputStage"></kendo-dropdownlist>
+          [data]="dataStage"
+          [(ngModel)]="inputStage">
+        </kendo-dropdownlist>
       </kendo-label>
       <kendo-label class="search-label" text="Comment No.">
         <kendo-textbox [(ngModel)]="inputCommentNo"></kendo-textbox>
@@ -22,22 +24,47 @@
         <kendo-textbox [(ngModel)]="inputLineEquipNo"></kendo-textbox>
       </kendo-label>
       <kendo-label class="search-label" text="Comment Category">
-        <kendo-dropdownlist [(ngModel)]="inputCommentCategory"></kendo-dropdownlist>
+        <kendo-dropdownlist
+          textField="DisplayAs"
+          valueField="DisplayAs"
+          [data]="dataCategory"
+          [(ngModel)]="inputCommentCategory">
+        </kendo-dropdownlist>
       </kendo-label>
       <kendo-label class="search-label" text="Comment Status">
-        <kendo-textbox [(ngModel)]="inputCommentStatus"></kendo-textbox>
+        <kendo-dropdownlist
+          textField="DisplayAs"
+          valueField="DisplayAs"
+          [data]="dataStatus"
+          [(ngModel)]="inputCommentStatus">
+        </kendo-dropdownlist>
       </kendo-label>
       <kendo-label class="search-label" text="Confirm Status">
-        <kendo-textbox [(ngModel)]="inputConfirmStatus"></kendo-textbox>
+        <kendo-dropdownlist
+          textField="DisplayAs"
+          valueField="DisplayAs"
+          [data]="dataConfirmStatus"
+          [(ngModel)]="inputConfirmStatus">
+        </kendo-dropdownlist>
       </kendo-label>
     </div>
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Priority">
-        <kendo-textbox [(ngModel)]="inputPriority"></kendo-textbox>
+        <kendo-dropdownlist
+          textField="DisplayAs"
+          valueField="DisplayAs"
+          [data]="dataPriority"
+          [(ngModel)]="inputPriority">
+        </kendo-dropdownlist>
       </kendo-label>
       <kendo-label class="search-label" text="Action By">
         <div style="width: 100%; display: flex; align-items: center;">
-          <kendo-textbox [(ngModel)]="inputActionBy"></kendo-textbox>
+          <kendo-dropdownlist
+            textField="DisplayAs"
+            valueField="DisplayAs"
+            [data]="dataActionDiscipline"
+            [(ngModel)]="inputActionBy">
+          </kendo-dropdownlist>
           <kendo-checkbox [(ngModel)]="checkboxActionBy" style="margin: 0px 5px 0 10px; align-self: center;"></kendo-checkbox>
           <kendo-label text="R"></kendo-label>
         </div>
@@ -48,61 +75,74 @@
       <kendo-label class="search-label" text=""><!-- Empty Label --></kendo-label>
     </div>
     <div style="height: 32px; display: flex; justify-content: flex-end;">
-      <button kendoButton [themeColor]="'primary'">Search</button>
+      <button kendoButton style="margin-right: 4px;" (click)="onClearClicked()">Clear</button>
+      <button kendoButton [themeColor]="'primary'" (click)="onSearchClicked()">Search</button>
     </div>
   </div>
-  <div style="flex: 85; margin: 10px;">
-    <div style="display: flex; justify-content: space-between; height: 32px; margin-bottom: 5px;">
+  <div style="flex: 85; margin: 0px 10px 10px 10px;">
+    <!-- <div style="display: flex; justify-content: space-between; height: 32px; margin-bottom: 5px;">
       <div>
-        <button kendoButton [themeColor]="'primary'">Create Tag</button>
+        <button kendoButton [themeColor]="'primary'" (click)="onCreateTagClicked()">Create Tag</button>
       </div>
       <div style="display: flex; gap: 5px;">
-        <button kendoButton [themeColor]="'primary'">Create Tag List</button>
-        <button kendoButton>Edit</button>
-        <button kendoButton>Save</button>
-        <button kendoButton>Delete</button>
+        <button kendoButton [themeColor]="'primary'" (click)="onCreateTagListClicked()">Create Tag List</button>
+        <button kendoButton [disabled]="disableTransaction" (click)="onEditClicked()">Edit</button>
+        <button kendoButton [disabled]="disableTransaction" (click)="onSaveClicked()">Save</button>
+        <button kendoButton [disabled]="disableTransaction" (click)="onDeleteClicked()">Delete</button>
       </div>
-    </div>
+    </div> -->
     <kendo-grid #grid="kendoGrid"
       class="tag-grid"
-      [kendoGridBinding]="gridData"
+      [data]="gridData"
+      [size]="'small'"
       [pageSize]="100"
       [pageable]="true"
       [sortable]="true"
       [resizable]="true"
       [filterable]="true"
+      [selectable]="selectableSettings"
+      kendoGridSelectBy="OBID"
+      [(selectedKeys)]="selectedCommentOBIDs"
+      (selectionChange)="onGridSelectionChange($event)"
       [style.height.%]="90">
-    <kendo-grid-checkbox-column
-      [sticky]="true"
-      [width]="45"
-      [headerClass]="{ 'text-center': true }"
-      [class]="{ 'text-center': true }"
-      [resizable]="false"
-      [columnMenu]="false"
-      [showSelectAll]="true"
-    ></kendo-grid-checkbox-column>
-    <kendo-grid-column field="projectDate" title="Column 1"
-      [sticky]="true"
-      [width] = "100"
-      [headerClass]= "'tag-grid-header'"
-      [class]="'grid-cell'"
-    ></kendo-grid-column>
-    <kendo-grid-column field="projectDate" title="Column 2"
-      [sticky]="true"
-      [width] = "100"
-      [headerClass]= "'tag-grid-header'"
-      [class]="'grid-cell'"
-    ></kendo-grid-column>
-    <kendo-grid-column field="projectDate" title="Column 3"
-      [width] = "100"
-      [headerClass]= "'tag-grid-header'"
-      [class]="'grid-cell'"
-    ></kendo-grid-column>
-    <kendo-grid-column field="projectDate" title="Column 4"
-      [width] = "100"
-      [headerClass]= "'tag-grid-header'"
-      [class]="'grid-cell'"
-    ></kendo-grid-column>
+      <!-- grid buttons -->
+      <kendo-toolbar>
+        <kendo-toolbar-button
+          text="Add new"
+          kendoGridAddTool
+        ></kendo-toolbar-button>
+        <kendo-toolbar-spacer></kendo-toolbar-spacer>
+        <kendo-toolbar-button
+          text="Add new2"
+        ></kendo-toolbar-button>
+      </kendo-toolbar>
+      <!-- grid columns -->
+      <kendo-grid-checkbox-column
+        [locked]="true"
+        [width]="24"
+        [style]="{ 'text-align': 'center' }"
+        [resizable]="false"
+        [columnMenu]="false"
+        [showSelectAll]="true"
+        [headerStyle]="{ 'justify-content': 'center', 'align-content': 'center' }"
+      ></kendo-grid-checkbox-column>
+      <ng-container *ngFor="let column of gridColumnSettings; let i = index">
+        <kendo-grid-column *ngIf="column.columns.length === 0"
+          [locked]="(column.title === 'Comment Stage') || (column.title === 'Comment No.') ? true : false"
+          field="{{ column.field }}"
+          title="{{ column.title }}"
+          [width]="column.width * 7"
+          [headerClass]= "'tag-grid-single-header'">
+        </kendo-grid-column>
+        <kendo-grid-column-group *ngIf="column.columns.length > 0" title="{{ column.multiColumnTitle ?? ''}}" [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+          <kendo-grid-column *ngFor="let subColumn of column.columns"
+            field="{{ subColumn.field }}"
+            title="{{ subColumn.title }}"
+            [width]="subColumn.width * 7"
+            [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+          </kendo-grid-column>
+        </kendo-grid-column-group>
+      </ng-container>
     </kendo-grid>
   </div>
 </div>

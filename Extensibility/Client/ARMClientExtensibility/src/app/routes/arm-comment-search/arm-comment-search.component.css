@@ -26,7 +26,17 @@
   padding: 2px;
 }
 
-.k-dropdownlist {
+.k-button {
+  font-family: Roboto, sans-serif !important;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k-dropdownlist,
+.k-dropdownlist:hover,
+.k-dropdownlist:focus,
+.k-dropdownlist:active,
+.k-dropdownlist:focus-within {
   height: 28px;
   background-color: white;
   border-color: #D3D3D4;
@@ -42,8 +52,41 @@
   font-size: 12px;
   padding: 2px 14px;
   font-family: Roboto, sans-serif;
+  min-width: 250px;
 }
 
 .tag-grid {
   overflow-y: hidden;
 }
+
+.tag-grid-single-header {
+  text-align: center;
+  background-color: #F2F5F7;
+  justify-content: center;
+  align-content: center;
+}
+
+.tag-grid-multi-header {
+  text-align: center;
+  background-color: #b4d8e757 ;
+  justify-content: center;
+  align-content: center;
+}
+
+.tag-grid-multi-header2 {
+  text-align: center;
+  background-color: #F1F8E9;
+  justify-content: center;
+  align-content: center;
+}
+
+.k-grid .k-grid-content-locked,
+.k-grid .k-grid-header-locked,
+.k-grid .k-grid-header-locked .k-header,
+.k-grid .k-grid-content-locked td, .k-grid .k-grid-content-locked .k-table-td {
+  border-color: var(--kendo-color-border, rgba(33, 37, 41, .13)) !important;
+}
+
+/* .k-table-sm {
+  font-size: 12px;
+} */
