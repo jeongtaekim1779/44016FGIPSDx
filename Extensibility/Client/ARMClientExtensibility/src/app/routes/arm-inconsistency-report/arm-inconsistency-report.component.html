@@ -212,10 +212,13 @@
         [style.height]="'calc(100% - 40px)'"
         [size]="'small'"
         [filterable]="true"
+        [filter]="consistencyDetailsFilter"
+        (filterChange)="consistencyDetailsFilterChange($event)"
         [pageable]="true"
         [pageSize]="500"
-        (filterChange)="consistencyDetailsFilterChange($event)"
-        [kendoGridBinding]="consistencyDetails">
+        (pageChange)="consistencyDetailsPageChange($event)"
+        [skip]="consistencyDetailsSkip"
+        [data]="consistencyDetails">
         <ng-template kendoGridToolbarTemplate>
             <kendo-grid-spacer></kendo-grid-spacer>
             <button kendoGridExcelCommand type="button" [svgIcon]="excelSVG" [size]="'small'">

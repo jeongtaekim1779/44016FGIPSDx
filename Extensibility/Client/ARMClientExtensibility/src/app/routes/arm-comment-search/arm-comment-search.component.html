@@ -1,8 +1,10 @@
-<div style="margin: 10px 20px; display: flex; flex-direction: column;height: 100dvh;">
-  <div style="flex: 15; margin: 10px; padding: 10px; background: #F2F5F7">
+<div style="gap: 10px; margin: 10px 20px; display: flex; flex-direction: column;height: 100dvh;">
+  <!-- AREA #1 : search filter -->
+  <div style="flex: 15; padding: 8px; background: #F2F5F7">
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Stage">
         <kendo-dropdownlist
+          [defaultItem]="defaultItem"
           textField="DisplayAs"
           valueField="DisplayAs"
           [data]="dataStage"
@@ -25,6 +27,7 @@
       </kendo-label>
       <kendo-label class="search-label" text="Comment Category">
         <kendo-dropdownlist
+          [defaultItem]="defaultItem"
           textField="DisplayAs"
           valueField="DisplayAs"
           [data]="dataCategory"
@@ -33,6 +36,7 @@
       </kendo-label>
       <kendo-label class="search-label" text="Comment Status">
         <kendo-dropdownlist
+          [defaultItem]="defaultItem"
           textField="DisplayAs"
           valueField="DisplayAs"
           [data]="dataStatus"
@@ -41,6 +45,7 @@
       </kendo-label>
       <kendo-label class="search-label" text="Confirm Status">
         <kendo-dropdownlist
+          [defaultItem]="defaultItem"
           textField="DisplayAs"
           valueField="DisplayAs"
           [data]="dataConfirmStatus"
@@ -51,6 +56,7 @@
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Priority">
         <kendo-dropdownlist
+          [defaultItem]="defaultItem"
           textField="DisplayAs"
           valueField="DisplayAs"
           [data]="dataPriority"
@@ -60,6 +66,7 @@
       <kendo-label class="search-label" text="Action By">
         <div style="width: 100%; display: flex; align-items: center;">
           <kendo-dropdownlist
+          [defaultItem]="defaultItem"
             textField="DisplayAs"
             valueField="DisplayAs"
             [data]="dataActionDiscipline"
@@ -76,45 +83,44 @@
     </div>
     <div style="height: 32px; display: flex; justify-content: flex-end;">
       <button kendoButton style="margin-right: 4px;" (click)="onClearClicked()">Clear</button>
-      <button kendoButton [themeColor]="'primary'" (click)="onSearchClicked()">Search</button>
+      <button kendoButton themeColor="primary" (click)="onSearchClicked()">Search</button>
     </div>
   </div>
-  <div style="flex: 85; margin: 0px 10px 10px 10px;">
-    <!-- <div style="display: flex; justify-content: space-between; height: 32px; margin-bottom: 5px;">
-      <div>
-        <button kendoButton [themeColor]="'primary'" (click)="onCreateTagClicked()">Create Tag</button>
-      </div>
-      <div style="display: flex; gap: 5px;">
-        <button kendoButton [themeColor]="'primary'" (click)="onCreateTagListClicked()">Create Tag List</button>
-        <button kendoButton [disabled]="disableTransaction" (click)="onEditClicked()">Edit</button>
-        <button kendoButton [disabled]="disableTransaction" (click)="onSaveClicked()">Save</button>
-        <button kendoButton [disabled]="disableTransaction" (click)="onDeleteClicked()">Delete</button>
-      </div>
-    </div> -->
-    <kendo-grid #grid="kendoGrid"
+  <!-- AREA #2: grid -->
+  <div style="flex: 85;">
+    <kendo-grid #grid
       class="tag-grid"
+      [style.height.%]="95"
       [data]="gridData"
       [size]="'small'"
+      [rowHeight]="28"
       [pageSize]="100"
       [pageable]="true"
       [sortable]="true"
+      [sort]="gridSort"
+      (sortChange)="gridSortChanges($event)"
       [resizable]="true"
       [filterable]="true"
+      [filter]="gridFilter"
+      (filterChange)="gridFilterChange($event)"
       [selectable]="selectableSettings"
       kendoGridSelectBy="OBID"
       [(selectedKeys)]="selectedCommentOBIDs"
       (selectionChange)="onGridSelectionChange($event)"
-      [style.height.%]="90">
-      <!-- grid buttons -->
+      >
+      <!-- grid toolbar -->
       <kendo-toolbar>
-        <kendo-toolbar-button
-          text="Add new"
-          kendoGridAddTool
-        ></kendo-toolbar-button>
+        <kendo-toolbar-button [svgIcon]="tableAddSVG" (click)="onCreateCommentClicked()" themeColor="primary" text="Create Comment" ></kendo-toolbar-button>
+        <kendo-toolbar-button (click)="onAddNewCommentClicked()" [disabled]="disableAddNewComment" text="Add New Comment"></kendo-toolbar-button>
         <kendo-toolbar-spacer></kendo-toolbar-spacer>
-        <kendo-toolbar-button
-          text="Add new2"
-        ></kendo-toolbar-button>
+        <kendo-toolbar-button [svgIcon]="hyperlinkOpenSVG" themeColor="primary" (click)="onCreateCommentListClicked()" text="Create Comment List"></kendo-toolbar-button>
+        <kendo-toolbar-separator></kendo-toolbar-separator>
+        <kendo-toolbar-button [svgIcon]="editAnnotationsSVG" [disabled]="selectedCommentOBIDs.length === 0" (click)="onEditClicked()" text="Edit"></kendo-toolbar-button>
+        <kendo-toolbar-button [svgIcon]="undoSVG" [disabled]="formGroupEdit.length == 0" (click)="onUndoEditClicked()" text="Undo Edit"></kendo-toolbar-button>
+        <kendo-toolbar-button [svgIcon]="saveSVG" [disabled]="formGroupEdit.length == 0" (click)="onSaveClicked()" text="Save"></kendo-toolbar-button>
+        <kendo-toolbar-button [svgIcon]="commentsRemoveSVG" [disabled]="selectedCommentOBIDs.length === 0" (click)="onDeleteClicked()" text="Delete"></kendo-toolbar-button>
+        <kendo-toolbar-separator></kendo-toolbar-separator>
+        <kendo-toolbar-button text="Excel Export" kendoGridExcelTool></kendo-toolbar-button>
       </kendo-toolbar>
       <!-- grid columns -->
       <kendo-grid-checkbox-column
@@ -127,22 +133,92 @@
         [headerStyle]="{ 'justify-content': 'center', 'align-content': 'center' }"
       ></kendo-grid-checkbox-column>
       <ng-container *ngFor="let column of gridColumnSettings; let i = index">
+        <!-- single header columns -->
         <kendo-grid-column *ngIf="column.columns.length === 0"
           [locked]="(column.title === 'Comment Stage') || (column.title === 'Comment No.') ? true : false"
           field="{{ column.field }}"
           title="{{ column.title }}"
           [width]="column.width * 7"
           [headerClass]= "'tag-grid-single-header'">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <ng-container *ngIf="column.field === 'CI_ARMModelReviewCommentLineEquipNo'">
+              <span *ngIf="hasTagRelationships(dataItem)" style="display: flex; color:#0055b8; cursor: pointer;"
+                (click)="open3DModelWithTagOBID(dataItem)">
+                <img src="assets/FDWTag.svg" style="margin-right: 4px; vertical-align: middle; width: 18px; height: 18px;" alt="SVG Image" />
+                <u>{{ dataItem[column.field] }}</u>
+              </span>
+              <span *ngIf="!hasTagRelationships(dataItem)" style="display: flex;">
+                <img src="assets/FDWTag.svg" style="margin-right: 4px; vertical-align: middle; width: 18px; height: 18px;" alt="SVG Image" />
+                {{ dataItem[column.field] }}
+              </span>
+            </ng-container>
+            <span *ngIf="column.field !== 'CI_ARMModelReviewCommentLineEquipNo'">{{ dataItem[column.field] }}</span>
+          </ng-template>
+          <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(column.field)">
+            <kendo-dropdownlist
+              [defaultItem]="defaultItem"
+              textField="DisplayAs"
+              valueField="DisplayAs"
+              [data]="getEnumDataByColumnItemUID(column.field)"
+              [formControl]="formGroup.get(column.field)"
+              [ngClass]="{
+                'k-invalid': formGroupCreate.get(column.field)?.invalid && formGroupCreate.get(column.field)?.touched
+              }"
+              >
+            </kendo-dropdownlist>
+          </ng-template>
         </kendo-grid-column>
-        <kendo-grid-column-group *ngIf="column.columns.length > 0" title="{{ column.multiColumnTitle ?? ''}}" [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+        <!-- multi header columns -->
+        <kendo-grid-column-group *ngIf="column.columns.length > 0"
+          title="{{ column.multiColumnTitle ?? ''}}"
+          [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+          <kendo-grid-column
+            field="{{ column.field }}"
+            title="{{ column.title.replace(column.multiColumnTitle + ' ', '') }}"
+            [width]="column.width * 7"
+            [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span>{{ dataItem[column.field] }}</span>
+            </ng-template>
+            <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(column.field)">
+              <kendo-dropdownlist
+                [defaultItem]="defaultItem"
+                textField="DisplayAs"
+                valueField="DisplayAs"
+                [data]="getEnumDataByColumnItemUID(column.field)"
+                [formControl]="formGroup.get(column.field)"
+                [ngClass]="{
+                  'k-invalid': formGroupCreate.get(column.field)?.invalid && formGroupCreate.get(column.field)?.touched
+                }"
+                >
+              </kendo-dropdownlist>
+            </ng-template>
+          </kendo-grid-column>
           <kendo-grid-column *ngFor="let subColumn of column.columns"
             field="{{ subColumn.field }}"
-            title="{{ subColumn.title }}"
+            title="{{ subColumn.title.replace(column.multiColumnTitle + ' ', '') }}"
             [width]="subColumn.width * 7"
             [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+              <span>{{ dataItem[subColumn.field] }}</span>
+            </ng-template>
+            <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(subColumn.field)">
+              <kendo-dropdownlist
+                [defaultItem]="defaultItem"
+                textField="DisplayAs"
+                valueField="DisplayAs"
+                [data]="getEnumDataByColumnItemUID(subColumn.field)"
+                [formControl]="formGroup.get(subColumn.field)"
+                [ngClass]="{
+                  'k-invalid': formGroupCreate.get(subColumn.field)?.invalid && formGroupCreate.get(subColumn.field)?.touched
+                }"
+                >
+              </kendo-dropdownlist>
+            </ng-template>
           </kendo-grid-column>
         </kendo-grid-column-group>
       </ng-container>
+      <kendo-grid-excel fileName="Export.xlsx"></kendo-grid-excel>
     </kendo-grid>
   </div>
 </div>

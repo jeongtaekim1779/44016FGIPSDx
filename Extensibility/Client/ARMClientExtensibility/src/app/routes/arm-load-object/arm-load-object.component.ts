@@ -34,6 +34,11 @@ interface nestedDef {
   tagPropertyUID: string;
 }
 
+interface viReportSettings {
+  propertyName: string;
+  tagPropertyName: string;
+}
+
 interface selectedFile {
   gridColumns: any[],
   fileName: string;
@@ -42,7 +47,8 @@ interface selectedFile {
   namePropertyDef: string;
   allowUpdate: boolean;
   relDefCreationList: relDefCreationList[],
-  nestedPropertyList: nestedDef[]
+  nestedPropertyList: nestedDef[],
+  viReportSettings: viReportSettings[]
 }
 
 @Component({
@@ -69,7 +75,8 @@ export class ARMLoadObjectComponent implements OnInit {
     namePropertyDef: "",
     allowUpdate: true,
     relDefCreationList: [],
-    nestedPropertyList: []
+    nestedPropertyList: [],
+    viReportSettings: []
   };
   public isImportTemplateButtonDisabled: boolean = false;
 
@@ -224,6 +231,7 @@ export class ARMLoadObjectComponent implements OnInit {
       this.selectedFile.namePropertyDef = this.viObjectDefs[index]["namePropertyDef"];
       this.selectedFile.relDefCreationList = this.viObjectDefs[index]["relDefCreationList"];
       this.selectedFile.nestedPropertyList = this.viObjectDefs[index]["nestedPropertyList"];
+      this.selectedFile.viReportSettings = this.viObjectDefs[index]["viReportSettings"];
     }
 
     return isValid;
@@ -316,6 +324,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
     const relDefCreationList = this.selectedFile.relDefCreationList;
     const nestedPropertyList = this.selectedFile.nestedPropertyList;
+    const viReportSettings = this.selectedFile.viReportSettings;
     const allowUpdate = this.selectedFile.allowUpdate;
 
     let existingTagObjectChunkList: any = [];
@@ -338,12 +347,14 @@ export class ARMLoadObjectComponent implements OnInit {
         } catch (error) {}
       }
 
+      let viObject: any;
       let viObjectOBID: string = "";
       const findExistingTagObject: any = existingTagObjectChunkList.find(x => x.Name === gridRow[this.selectedFile.namePropertyDef]);
 
       // 1. Create object
       // Update when VI Report Object already exists
       if (findExistingTagObject) {
+        viObject = findExistingTagObject["OBID"];
         viObjectOBID = findExistingTagObject["OBID"];
         try {
           const result = await firstValueFrom(this.updateVIReportObject(viObjectOBID, gridRow));
@@ -366,6 +377,7 @@ export class ARMLoadObjectComponent implements OnInit {
           continue;
         }
 
+        // skip rel creation if relDefCreationList is not defined
         if (relDefCreationList.length === 0) {
           gridRow["columnResultRelCreated"] = "Skipped";
           this.progressBarCurrentValue++;
@@ -377,7 +389,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
       // 2. create rels
       let createRelUIDList: createRelUIDList[] = [];
-
+      let _viObject: any;
       for (let relDefIdx = 0; relDefIdx < relDefCreationList.length; relDefIdx++) {
         let _viObjectOBID: string = "";
         let _tagOBIDList: string[] = [];
@@ -387,6 +399,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
         // 1. set vi object OBID
         if (this.selectedFile.classDefName == viObjectClassDefName) {
+          _viObject = viObject;
           _viObjectOBID = viObjectOBID;
         } else {
           try {
@@ -394,6 +407,7 @@ export class ARMLoadObjectComponent implements OnInit {
 
             const result = await firstValueFrom(this.getObject(viObjectInterfaceName, "Name", viObjectNamePropertyValue, 0));
             if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
+              _viObject = result["value"][0];
               _viObjectOBID = result["value"][0]["OBID"];
             } else {
               continue;
@@ -461,6 +475,19 @@ export class ARMLoadObjectComponent implements OnInit {
             const result = await firstValueFrom(this.createVIReportObjectTagRelBulk(reldef, viObjectOBID, currentRelRow.tagOBIDList));
             successRelReatedCount = successRelReatedCount + currentRelRow.tagOBIDList.length;
           } catch (error) { }
+
+          // ADDED
+
+          if (viReportSettings.length > 0) {
+            for (const _tagOBID of currentRelRow.tagOBIDList) {
+              const viReportPropertyName: string = this.selectedFile.viReportSettings[0].tagPropertyName;
+              const viReportPropertyValue: string = _viObject[this.selectedFile.viReportSettings[0].propertyName];
+
+              try {
+                const resultTag = await firstValueFrom(this.updateTagProperty(_tagOBID, viReportPropertyName, viReportPropertyValue));
+              } catch (error) { }
+            }
+          }
         }
         gridRow["columnResultRelCreated"] = "Success"
         gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
@@ -503,10 +530,27 @@ export class ARMLoadObjectComponent implements OnInit {
     return this.httpClient.patch(url, body, { headers });
   }
 
+  public updateTagProperty(objectOBID: string, propertyName: string, propertyValue: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${objectOBID}')`;
+
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+      "SPFConfigUID": this.currentCreateConfigUID
+    });
+
+    const body = {
+      [propertyName]: propertyValue
+    };
+
+    return this.httpClient.patch(url, body, { headers });
+  }
+
   public getObject(objInterface: string, property: string, value: string, skip: number): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$top=1000&$count=true&$filter=Interfaces eq '${objInterface}' and ${property} eq '${value}'`;
     const headers = new HttpHeaders({
-      "spfconfiguid": this.currentCreateConfigUID
+      "spfconfiguid": this.currentCreateConfigUID,
+      'Accept': 'application/json,application/vnd.intergraph.data+json'
     });
 
     return this.httpClient.get(url, { headers });

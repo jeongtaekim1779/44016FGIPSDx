@@ -19,7 +19,8 @@
       "columnSetName": "ARMCWP",
       "namePropertyDef": "ARMCWPCWPCode",
       "relDefCreationList": [],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": []
     },
     {
       "objectName": "CWP Index",
@@ -34,7 +35,8 @@
         { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Consistency Tag", "tagPropertyUID": "ARMConsistencyTag" },
         { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Name", "tagPropertyUID": "Name" },
         { "viObjectPropertyNameForTagValue": "ARMCWPComponentIndexCategories", "viObjectPropertyNameForTagValueNew": "ARMCWPComponentItemNo", "excelValue": "Book No", "tagPropertyUID": "ARMBookNo" }
-      ]
+      ],
+      "viReportSettings": [{ "propertyName": "ARMCWPConstructionStatus", "tagPropertyName": "ARMTagCWPConstructionStatus" }]
     },
     {
       "objectName": "Procurement",
@@ -43,7 +45,8 @@
       "columnSetName": "ARMProcurement",
       "namePropertyDef": "ARMProcurementMRPO",
       "relDefCreationList": [],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": []
     },
     {
       "objectName": "PO",
@@ -57,7 +60,8 @@
       "nestedPropertyList": [
         { "viObjectPropertyNameForTagValue": "ARMPOIndexIndexCategory", "viObjectPropertyNameForTagValueNew": "ARMPOIndexIndexValue", "excelValue": "Commodity Code", "tagPropertyUID": "ARMCommodityCode" },
         { "viObjectPropertyNameForTagValue": "ARMPOIndexIndexCategory", "viObjectPropertyNameForTagValueNew": "ARMPOIndexIndexValue", "excelValue": "Name", "tagPropertyUID": "Name" }
-      ]
+      ],
+      "viReportSettings": [{ "propertyName": "ARMProcurementActualStatus", "tagPropertyName": "ARMTagProcurementActualStatus" }]
     },
     {
       "objectName": "4D Pipeline",
@@ -68,7 +72,8 @@
       "relDefCreationList": [
         { "reldef": "ARM4DPipelineFDWTag", "viObjectClassDefName": "ARM4DPipeline", "tagPropertyUID": "ARM4DNumber", "viObjectPropertyNameForTagValue": "ARM4DPipeline4DNumber" }
       ],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM4DPipeline4DStatus", "tagPropertyName": "ARMTag4DPipeline4DStatus" }]
     },
     {
       "objectName": "4D Equipment",
@@ -79,7 +84,8 @@
       "relDefCreationList": [
         { "reldef": "ARM4DEquipmentFDWTag", "viObjectClassDefName": "ARM4DEquipment", "tagPropertyUID": "ARM4DNumber", "viObjectPropertyNameForTagValue": "ARM4DEquipment4DNumber" }
       ],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM4DEquipment4DStatus", "tagPropertyName": "ARMTag4DEquipment4DStatus" }]
     },
     {
       "objectName": "5D Object Civil",
@@ -90,7 +96,8 @@
       "relDefCreationList": [
         { "reldef": "ARM5DCivilFDWTag", "viObjectClassDefName": "ARM5DObjectCivil", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjCivilName" }
       ],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM5DObjCivilCategories", "tagPropertyName": "ARMTag5DObjCivilCategories" }]
     },
     {
       "objectName": "5D Object Steel Struture",
@@ -101,7 +108,8 @@
       "relDefCreationList": [
         { "reldef": "ARM5DSteelStructureFDWTag", "viObjectClassDefName": "ARM5DObjectSteelStructure", "tagPropertyUID": "ARMConsistencyTag", "viObjectPropertyNameForTagValue": "ARM5DObjSteelStructureConsistencyTag" }
       ],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM5DObjSteelStructureCategories", "tagPropertyName": "ARMTag5DObjSteelStructureCategories" }]
     },
     {
       "objectName": "5D Object Mechanical",
@@ -112,7 +120,8 @@
       "relDefCreationList": [
         { "reldef": "ARM5DMechanicalFDWTag", "viObjectClassDefName": "ARM5DObjectMechanical", "tagPropertyUID": "Name", "viObjectPropertyNameForTagValue": "ARM5DObjMechanicalItemNo" }
       ],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM5DObjMechanicalCategories", "tagPropertyName": "ARMTag5DObjMechanicalCategories" }]
     },
     {
       "objectName": "5D Object Piping",
@@ -121,7 +130,8 @@
       "columnSetName": "ARM5DPiping",
       "namePropertyDef": "ARM5DObjPipingCategories",
       "relDefCreationList": [],
-      "nestedPropertyList": []
+      "nestedPropertyList": [],
+      "viReportSettings": [{ "propertyName": "ARM5DObjPipingCategories", "tagPropertyName": "ARMTag5DObjPipingCategories" }]
     }
   ]
 }

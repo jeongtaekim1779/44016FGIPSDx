@@ -3,6 +3,7 @@ import { MessageService } from "primeng/api";
 import { from, Observable } from "rxjs";
 
 import { IContextInfo } from "../interfaces/icontext-info";
+import { ObjectItem } from "../classes/object-item";
 
 /**
  * Contains all logic to securely communicate with the web client.
@@ -20,7 +21,7 @@ export class ClientCommunicationService {
 
   public initialize(clientURL: string): void {
     if (window.self === window.top) {
-      // throw new Error("Application must be hosted in Web Client");
+      throw new Error("Application must be hosted in Web Client");
     }
 
     const url: string = new URL(clientURL).origin;
@@ -68,6 +69,17 @@ export class ClientCommunicationService {
         summary: "Error",
         detail: e,
         sticky: true
+      });
+    });
+  }
+
+  public addItemsToActionMenu(objects: Array<ObjectItem>, open: boolean = true): void {
+    return this.client.send("actionMenu", { objects, open }).catch((e) => {
+      this.messageService.add({
+        severity: "error",
+        summary: "Error",
+        detail: e,
+        sticky: true,
       });
     });
   }

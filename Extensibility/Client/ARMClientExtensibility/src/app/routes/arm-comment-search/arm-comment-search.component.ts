@@ -1,5 +1,5 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Component, OnInit, ViewEncapsulation } from "@angular/core";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { MessageService } from "primeng/api";
 
 import { IContextInfo } from "../../interfaces/icontext-info";
@@ -7,9 +7,15 @@ import { ClientCommunicationService } from "../../services/client-communication.
 import { SettingsService } from "../../services/settings.service";
 import { Observable, firstValueFrom } from "rxjs";
 import { SelectableSettings, SelectionEvent } from "@progress/kendo-angular-grid";
+import { AbstractControl, FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { SortDescriptor, orderBy, CompositeFilterDescriptor, filterBy } from "@progress/kendo-data-query";
+import { ObjectItem } from "../../classes/object-item";
+import { SVGIcon, tableAddIcon, saveIcon, undoIcon, editAnnotationsIcon, commentsRemoveIcon, hyperlinkOpenIcon } from "@progress/kendo-svg-icons";
+
 interface ColumnSetting {
   field: string;
   title: string;
+  propertyDef: string;
   multiColumnTitle: string | null;
   width: number;
   mandatory?: boolean;
@@ -27,6 +33,17 @@ export class ARMCommentSearchComponent implements OnInit {
   public contextInfo: string;
   private contextInfoResponse: IContextInfo;
 
+  @ViewChild('grid') grid;
+  public actionMenuItems : Array<ObjectItem> = [];
+
+  // ICONs
+  public tableAddSVG: SVGIcon = tableAddIcon;
+  public saveSVG: SVGIcon = saveIcon;
+  public hyperlinkOpenSVG: SVGIcon = hyperlinkOpenIcon;
+  public undoSVG: SVGIcon = undoIcon;
+  public editAnnotationsSVG: SVGIcon = editAnnotationsIcon;
+  public commentsRemoveSVG: SVGIcon = commentsRemoveIcon;
+
   // DROPDOWNLIST binding data
   public dataStage: any[] = [];
   public dataCategory: any[] = [];
@@ -34,6 +51,12 @@ export class ARMCommentSearchComponent implements OnInit {
   public dataPriority: any[] = [];
   public dataConfirmStatus: any[] = [];
   public dataActionDiscipline: any[] = [];
+  public dataBoolean: any[] = [{DisplayAs: "Y"}, {DisplayAs: "N"}];
+  public defaultItem: { text: string; value: number; DisplayAs: string } = {
+    text: "Select size...",
+    value: null,
+    DisplayAs: null,
+  };
 
   // INPUT & DROPDOWNLIST current input values
   public inputStage: string = "";
@@ -49,11 +72,17 @@ export class ARMCommentSearchComponent implements OnInit {
   public checkboxActionBy: boolean = true;
   public inputCommentBy: string = "";
 
-  // Etc.
+  // BUTTON controls
+  public disableAddNewComment: boolean = true;
   public disableTransaction: boolean = true;
+  // Etc.
+  public gridDataOriginal: any[] = [];
   public gridData: any[] = [];
   public gridColumnSettings: ColumnSetting[] = [];
   public gridColumns: ColumnSetting[] = [];
+  public gridODataSearchFilter: string = "";
+  public formGroupCreate: FormGroup;
+  public formGroupEdit: FormGroup[] = [];
 
   // Grid-Selection
   public selectedCommentOBIDs: any[] = [];
@@ -61,14 +90,33 @@ export class ARMCommentSearchComponent implements OnInit {
     enabled: true,
     mode: "multiple",
   };
+  public gridSort: SortDescriptor[] = [];
+  public gridFilter: CompositeFilterDescriptor = {
+    logic: "and",
+    filters: []
+  };
+
+  //
+  public enumMap: { columnItemUid: string[], uid: string, target: string }[] = [
+    { columnItemUid: ['CI_ARMModelReviewCommentStage'], uid: 'e1CommentStage', target: 'dataStage' },
+    { columnItemUid: ['CI_ARMModelReviewCommentCategory'], uid: 'e1CommentCategory', target: 'dataCategory' },
+    { columnItemUid: ['CI_ARMModelReviewCommentStatus'], uid: 'e1CommentStatus', target: 'dataStatus' },
+    { columnItemUid: ['CI_ARMModelReviewCommentPriority'], uid: 'e1CommentPriority', target: 'dataPriority' },
+    { columnItemUid: ['CI_ARMModelReviewCommentConfirmStatus'], uid: 'e1CommentConfirmStatus', target: 'dataConfirmStatus' },
+    { columnItemUid: ['CI_ARMModelReviewCommentActionByMain', 'CI_ARMModelReviewCommentActionByRelated1', 'CI_ARMModelReviewCommentActionByRelated2', 'CI_ARMModelReviewCommentActionByRelated3'], uid: 'e1CommentActionDiscipline', target: 'dataActionDiscipline' },
+    { columnItemUid: ['CI_ARMModelReviewCommentConfirmStatus'], uid: 'e1CommentConfirmStatus', target: 'dataConfirmStatus' },
+    { columnItemUid: ['CI_ARMModelReviewCommentActionByRelated1YN', 'CI_ARMModelReviewCommentActionByRelated2YN', 'CI_ARMModelReviewCommentActionByRelated3YN'], uid: '', target: 'dataBoolean' },
+  ];
 
   constructor(
     private clientCommunicationService: ClientCommunicationService,
     private messageService: MessageService,
     private settingsService: SettingsService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private formBuilder: FormBuilder
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
+    this.formGroupCreate = this.formBuilder.group({});
   }
 
   ngOnInit(): void {
@@ -92,24 +140,17 @@ export class ARMCommentSearchComponent implements OnInit {
   }
 
   private getEnumListsAndBindDropDownListAsync() {
-    const enumMap: { uid: string, target: string }[] = [
-      { uid: 'e1CommentStage', target: 'dataStage' },
-      { uid: 'e1CommentCategory', target: 'dataCategory' },
-      { uid: 'e1CommentStatus', target: 'dataStatus' },
-      { uid: 'e1CommentPriority', target: 'dataPriority' },
-      { uid: 'e1CommentConfirmStatus', target: 'dataConfirmStatus' },
-      { uid: 'e1CommentActionDiscipline', target: 'dataActionDiscipline' }
-    ];
-
     const collator = new Intl.Collator(undefined, { numeric: true });
 
-    enumMap.forEach(item => {
-      this.getEnumList(item.uid).subscribe(result => {
-        if (result?.Items) {
-          const sorted = result.Items.sort((a, b) => collator.compare(a.DisplayAs, b.DisplayAs));
-          (this as any)[item.target] = sorted;  // `target`을 string으로 처리
-        }
-      });
+    this.enumMap.forEach(item => {
+      if (item.uid) {
+        this.getEnumList(item.uid).subscribe(result => {
+          if (result?.Items) {
+            const sorted = result.Items.sort((a, b) => collator.compare(a.DisplayAs, b.DisplayAs));
+            (this as any)[item.target] = sorted;  // `target`을 string으로 처리
+          }
+        });
+      }
     });
   }
 
@@ -162,9 +203,10 @@ export class ARMCommentSearchComponent implements OnInit {
         const _columnSize = _linkProperties.find(y => y.propertyDefUID === "SPFColumnSize")?.propertyValue;
 
         let newColumnSetting: ColumnSetting = {
-          field: columnItemDef["CI_Name"],
+          field: columnItemDef["UID"],
           width: Number(_columnSize),
           title: _title ?? "No title",
+          propertyDef: columnItemDef["Name"],
           multiColumnTitle: columnItemDef["CI_Description"],
           type: "text",
           mandatory: _mandatory? (_mandatory.toLowerCase() === 'true') : false,
@@ -188,6 +230,10 @@ export class ARMCommentSearchComponent implements OnInit {
 
     console.log("⭐ gridColumnSettings: ");
     console.log(this.gridColumnSettings);
+
+    console.log("⭐ gridColumns: ");
+    console.log(this.gridColumns);
+
   }
 
   public onClearClicked(): void {
@@ -205,54 +251,418 @@ export class ARMCommentSearchComponent implements OnInit {
     this.inputCommentBy = "";
   }
 
-  public onSearchClicked(): void {
-    this.gridData = [];
+  public onSearchClicked(showMessage: boolean = true): void {
+    // clear action menu
+    this.actionMenuItems = [];
+    this.clientCommunicationService.addItemsToActionMenu(this.actionMenuItems, false);
+    this.gridUndoEdit();
+    this.selectedCommentOBIDs = [];
+    this.setGridODataSearchFilter();
     this.clientCommunicationService.showLoadingIndicator(true);
     this.getModelReviewCommentObject().subscribe(result => {
       this.clientCommunicationService.showLoadingIndicator(false);
       if (result?.value) {
-        this.gridData = result["value"];
+        let _data = result["value"];
+        // update boolean type true and false to Y and N
+        for (let _row of _data) {
+          for (let _col in _row) {
+            if (_col.endsWith("YN") && _row[_col] !== null) {
+              _row[_col] = _row[_col] ? "Y" : "N";
+            }
+          }
+        }
+        this.gridDataOriginal = _data;
+        this.gridData = _data;
       }
 
-      this.messageService.add({
-        severity: "info",
-        summary: "Info",
-        detail: `${result["@odata.count"]} data found.`,
-        sticky: false,
-        life: 2500
-      });
+      if (showMessage) {
+        this.messageService.add({
+          severity: "info",
+          summary: "Info",
+          detail: `${result["@odata.count"]} data found.`,
+          sticky: false,
+          life: 2500
+        });
+      }
     });
   }
 
-  public onGridSelectionChange(event: SelectionEvent) {
-    console.log(this.selectedCommentOBIDs);
-    console.log(event);
+  private setGridODataSearchFilter(): void {
+    this.gridODataSearchFilter = "Interfaces eq 'IARMModelReviewComment'";
 
-    if (this.selectedCommentOBIDs.length > 0) {
-      this.disableTransaction = false;
-    } else {
-      this.disableTransaction = true;
+    if (this.inputStage["DisplayName"]) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentStage eq '${encodeURIComponent(this.inputStage["DisplayName"])}'`;
+    }
+
+    if (this.inputCommentNo) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentNo eq '${encodeURIComponent(this.inputCommentNo)}'`;
+    }
+
+    if (this.inputArea) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentArea eq '${encodeURIComponent(this.inputArea)}'`;
+    }
+
+    if (this.inputUnit) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentUnit eq '${encodeURIComponent(this.inputUnit)}'`;
+    }
+
+    if (this.inputLineEquipNo) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentLineEquipNo eq '${encodeURIComponent(this.inputLineEquipNo)}'`;
+    }
+
+    if (this.inputCommentCategory["DisplayName"]) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentCategory eq '${encodeURIComponent(this.inputCommentCategory["DisplayName"])}'`;
+    }
+
+    if (this.inputCommentStatus["DisplayName"]) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentStatus eq '${encodeURIComponent(this.inputCommentStatus["DisplayName"])}'`;
+    }
+
+    if (this.inputConfirmStatus["DisplayName"]) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentConfirmStatus eq '${encodeURIComponent(this.inputConfirmStatus["DisplayName"])}'`;
+    }
+
+    if (this.inputPriority["DisplayName"]) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentPriority eq '${encodeURIComponent(this.inputPriority["DisplayName"])}'`;
+    }
+
+    if (this.inputActionBy["DisplayName"]) {
+      if (this.checkboxActionBy) {
+        let _filter = ` and (CI_ARMModelReviewCommentActionByMain eq '${encodeURIComponent(this.inputActionBy["DisplayName"])}'`;
+        _filter += ` or CI_ARMModelReviewCommentActionByRelated1 eq '${encodeURIComponent(this.inputActionBy["DisplayName"])}'`;
+        _filter += ` or CI_ARMModelReviewCommentActionByRelated2 eq '${encodeURIComponent(this.inputActionBy["DisplayName"])}'`;
+        _filter += ` or CI_ARMModelReviewCommentActionByRelated3 eq '${encodeURIComponent(this.inputActionBy["DisplayName"])}'`;
+        _filter += `)`;
+        this.gridODataSearchFilter += _filter;
+      } else {
+        this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentActionByMain eq '${encodeURIComponent(this.inputActionBy["DisplayName"])}'`;
+      }
+    }
+
+    if (this.inputCommentBy) {
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentCommentBy eq '${encodeURIComponent(this.inputCommentBy)}'`;
     }
   }
 
-  public onCreateTagClicked(): void {
-    alert("onCreateTagClicked");
+  public onGridSelectionChange(event: SelectionEvent) {
+    this.actionMenuItems = [];
+
+    if (this.selectedCommentOBIDs.length > 0) {
+      this.disableTransaction = false;
+      this.selectedCommentOBIDs.forEach(x => {
+        this.actionMenuItems.push({
+          name: x,
+          obid: x,
+          config: [this.contextInfoResponse.configs.create]
+        });
+      });
+
+    } else {
+    }
+    this.disableTransaction = true;
+
+    this.clientCommunicationService.addItemsToActionMenu(this.actionMenuItems, false);
   }
 
-  public onCreateTagListClicked(): void {
-    alert("onCreateTagListClicked");
+  public gridFilterChange(filter: CompositeFilterDescriptor): void {
+    this.gridFilter = filter;
+    this.gridData = filterBy(this.gridDataOriginal, this.gridFilter);
+    this.gridUndoEdit();
+  }
+
+  public gridSortChanges(sort: SortDescriptor[]): void {
+    this.gridSort = sort;
+    this.gridData = orderBy(this.gridDataOriginal, this.gridSort);
+    this.gridUndoEdit();
+  }
+
+  public async onAddNewCommentClicked() {
+    if (this.formGroupCreate.invalid) {
+      this.formGroupCreate.markAllAsTouched();
+      this.messageService.add({
+        severity: "error",
+        summary: "Error",
+        detail: `Some required fields are missing. Please complete all required fields.`,
+        sticky: false,
+        life: 2500
+      });
+    } else {
+      const _form = this.formGroupCreate["value"];
+      const _body = {};
+      _body["Class"] = "ARMModelReviewComment";
+      _body["Name"] = _form["CI_ARMModelReviewCommentNo"];
+
+      for (const element in _form) {
+        const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
+
+        if (_propertyDef) {
+          if (this.checkIsEnumByColumnItemUID(element)) {
+            if (_propertyDef.endsWith("YN")) {
+              if (_form[element]?.DisplayAs) {
+                _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
+              }
+            } else {
+              _body[_propertyDef] = _form[element]?.DisplayAs;
+            }
+          } else {
+            _body[_propertyDef] = _form[element];
+          }
+        }
+      }
+
+      try {
+        const result = await firstValueFrom(this.createModelReviewCommentObject(_body));
+
+        if (result) {
+          this.messageService.add({
+            severity: "success",
+            summary: "Success",
+            detail: `The comment was successfully created.`,
+            sticky: false,
+            life: 2500
+          });
+          this.grid.closeRow(this.grid.activeRowIndex);
+          this.onSearchClicked(false);
+        }
+      } catch (error) {
+        console.error('Add Error:', error);
+        this.messageService.add({
+          severity: "error",
+          summary: "Error",
+          detail: `Cannot create new comment: ${error.error.error.message}`,
+          sticky: false,
+          life: 2500
+        });
+      }
+    }
+  }
+
+  private getPropertyDefFromDisplayItemUID(displayItemUID: string): string {
+    const findItem = this.gridColumns.find(x => x["field"] === displayItemUID);
+
+    if (findItem) {
+      return findItem["propertyDef"]?.toString();
+    } else {
+      return "";
+    }
+  }
+
+  public getFormGroup(row: any = null): FormGroup {
+    let _formGroup: FormGroup = this.formBuilder.group({});
+
+    // for obid
+    if (row) {
+      _formGroup.addControl("OBID", this.formBuilder.control(row?.OBID? row.OBID : null, []));
+    }
+
+    for (const gridColumn of this.gridColumns) {
+      let validators = [];
+      const _field = gridColumn["field"];
+      const _value = row? row[_field] : null;
+
+      // set CI_ARMModelReviewCommentNo disabled when updating
+      if (row && _field === "CI_ARMModelReviewCommentNo") continue;
+
+      // if SPFCellMandatoryInd == true => add required validation
+      if (gridColumn["mandatory"]) {
+        validators.push(Validators.required);
+      }
+
+      // if displayItem's UID ends with "date" => add date validation
+      if (_field?.toLowerCase().endsWith("date")) {
+        validators.push(this.dateFormatValidator);
+      }
+
+      // if enum def found => add enum validation
+      const enumItem = this.getEnumByColumnItemUID(_field);
+
+      if (enumItem) {
+        const enumValues = this[enumItem.target];
+        _formGroup.addControl(_field, this.formBuilder.control(_value, validators));
+        this[enumItem.target] = enumValues;
+      }
+      else {
+        // Enum이 없는 경우는 그냥 일반 FormControl 추가
+        _formGroup.addControl(_field, this.formBuilder.control(_value, validators));
+      }
+    }
+
+    return _formGroup;
+  }
+
+  public onCreateCommentClicked(): void {
+    this.formGroupCreate = this.getFormGroup();
+
+    this.disableAddNewComment = false;
+    this.grid.addRow(this.formGroupCreate);
+  }
+
+  public checkIsEnumByColumnItemUID(columnItemUid: string): boolean {
+    return this.enumMap.some(e => e.columnItemUid.includes(columnItemUid));
+  }
+
+  public getEnumByColumnItemUID(columnItemUid: string) {
+    return this.enumMap.find(e => e.columnItemUid.includes(columnItemUid));
+  }
+
+  public getEnumDataByColumnItemUID(columnItemUid: string) {
+    const enumItem = this.enumMap.find(e => e.columnItemUid.includes(columnItemUid));
+    if (!enumItem) return [];
+
+    const targetName = enumItem.target;
+    return this[targetName] || [];
+  }
+
+  private dateFormatValidator(control: AbstractControl) {
+    const value = control.value;
+
+    if (!value) return null;
+
+    // const regex = /^\d{4}[-/]\d{2}[-/]\d{2}$/;
+    const regex = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
+    const valid = regex.test(value);
+
+    return valid ? null : { invalidDateFormat: true };
+  }
+
+  public onCreateCommentListClicked(): void {
+    alert("onCreateCommentListClicked");
   }
 
   public onEditClicked(): void {
-    alert("onEditClicked");
+    let _form;
+    let rowIndex: number = 0;
+    for (const row of this.gridData) {
+      if (this.selectedCommentOBIDs.includes(row["OBID"])) {
+        _form = this.getFormGroup(row);
+        this.formGroupEdit.push(_form);
+        this.grid.editRow(rowIndex, _form);
+      }
+      rowIndex++;
+    }
   }
 
-  public onSaveClicked(): void {
-    alert("onSaveClicked");
+  public onUndoEditClicked(): void {
+    this.gridUndoEdit();
   }
 
-  public onDeleteClicked(): void {
-    alert("onDeleteClicked");
+  private gridUndoEdit(): void {
+    // close all current editing rows
+    for (let index: number = 0; index < this.gridData.length; index++) {
+      this.grid.closeRow(index);
+    }
+    this.formGroupEdit = [];
+  }
+
+  public async onSaveClicked() {
+    if (confirm(`Are you sure you want to update selected ${this.formGroupEdit.length} item(s)?`)) {
+      this.clientCommunicationService.showLoadingIndicator(true);
+      let isInvalid: boolean = false;
+
+      // validation before updating
+      this.formGroupEdit.forEach(x => {
+        x.markAllAsTouched();
+        if (x.invalid) {
+          isInvalid = true;
+        }
+      });
+
+      if (isInvalid) {
+        this.messageService.add({
+          severity: "error",
+          summary: "Error",
+          detail: `Some required fields are missing. Please complete all required fields.`,
+          sticky: false,
+          life: 2500
+        });
+      } else {
+        // call update api
+        for (const editForm of this.formGroupEdit) {
+          const _form = editForm["value"];
+          const _body = {};
+
+          const obid: string = _form["OBID"];
+          for (const element in _form) {
+            const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
+
+            if (_propertyDef) {
+              if (this.checkIsEnumByColumnItemUID(element)) {
+                if (_propertyDef.endsWith("YN")) {
+                  if (_form[element]?.DisplayAs) {
+                    _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
+                  }
+                } else {
+                  _body[_propertyDef] = _form[element]?.DisplayAs;
+                }
+              } else {
+                _body[_propertyDef] = _form[element];
+              }
+            }
+          }
+
+          try {
+            const result = await firstValueFrom(this.updateModelReviewCommentObject(obid, _body));
+          } catch (error) {
+            console.error('Add Error:', error);
+            this.messageService.add({
+              severity: "error",
+              summary: "Error",
+              detail: `Cannot update comments: ${error.error.error.message}`,
+              sticky: false,
+              life: 2500
+            });
+          }
+        }
+
+        this.messageService.add({
+          severity: "success",
+          summary: "Success",
+          detail: `${this.formGroupEdit.length} comments were successfully updated.`,
+          sticky: false,
+          life: 2500
+        });
+        // this.grid.addRow(this.grid.activeRowIndex);
+        this.onSearchClicked(false);
+        this.formGroupEdit = [];
+        this.clientCommunicationService.showLoadingIndicator(false);
+      }
+    }
+  }
+
+  public async onDeleteClicked() {
+    const removeItems: any[] = this.gridData.filter(x => this.selectedCommentOBIDs.includes(x["OBID"]));
+    const removeItemsName: string = removeItems.map(x => x["Name"]).join(', ');
+    if (confirm(`Are you sure you want to delete selected ${removeItems.length} item(s)?: ${removeItemsName}`)) {
+      this.clientCommunicationService.showLoadingIndicator(true);
+
+      for (const obid of this.selectedCommentOBIDs) {
+        try {
+          const result = await firstValueFrom(this.deleteModelReviewCommentObject(obid));
+        } catch (error) {
+          console.error('Delete Error:', error);
+        }
+      }
+
+      this.messageService.add({
+        severity: "success",
+        summary: "Success",
+        detail: `${removeItems.length} comments were successfully deleted.`,
+        sticky: false,
+        life: 2500
+      });
+
+      this.onSearchClicked(false);
+
+      this.clientCommunicationService.showLoadingIndicator(false);
+    }
+  }
+
+  public hasTagRelationships(tagRow: any): boolean {
+    return tagRow["ARMModelReviewCommentFDWTag_12"]?.length > 0;
+  }
+
+  public async open3DModelWithTagOBID(tagRow: any) {
+    console.log(tagRow["ARMModelReviewCommentFDWTag_12"]);
   }
 
   /* sdx ootb apis */
@@ -265,11 +675,6 @@ export class ARMCommentSearchComponent implements OnInit {
     return this.httpClient.get(url, {headers});
   }
 
-  public getColumnSetARMModelReviewComment(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq 'ARMModelReviewComment'&$top=1000`;
-    return this.httpClient.get(url);
-  }
-
   public getSPFColumnSetColumnItem12(columnSetOBID: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${columnSetOBID}')/SPFColumnSetColumnItem_12?$top=1000&$orderby=OrderValue`;
     return this.httpClient.get(url);
@@ -277,20 +682,57 @@ export class ARMCommentSearchComponent implements OnInit {
 
   public getAllLinkInterfacePropertiesForObject(columnSetOBID: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/GetAllLinkInterfacePropertiesForObject`;
+    const headers = new HttpHeaders({
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+    });
     const body = `{
       "ObjectID": "${columnSetOBID}",
       "RelDefUIDWithDirection": "+SPFColumnSetColumnItem",
       "ColumnSetUID": "CS_ColumnItemWithRelListEdit"
     }`;
-    return this.httpClient.post(url, body);
+    return this.httpClient.post(url, body, {headers});
   }
 
+  private getColumnSetARMModelReviewComment(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq 'ARMModelReviewComment'&$top=1000`;
+    return this.httpClient.get(url);
+  }
+
+  // Review Comment CRUD
   private getModelReviewCommentObject(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARMModelReviewComment'&$count=true`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=${this.gridODataSearchFilter}&$count=true&$expand=ARMModelReviewCommentFDWTag_12&$orderby=LastUpdatedDate desc`;
+    const headers = new HttpHeaders({
+      'Accept': 'application/vnd.intergraph.columnset.CS_ARMModelReviewComment+json',
+    });
+
+    return this.httpClient.get(url, {headers});
+  }
+
+  private deleteModelReviewCommentObject(obid: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${obid}')`;
+    const headers = new HttpHeaders({
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+      'spfdeletetransition': 'Deleted',
+    });
+
+    return this.httpClient.delete(url, {headers});
+  }
+
+  private createModelReviewCommentObject(body: any): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects`;
     const headers = new HttpHeaders({
       'Accept': 'application/json,application/vnd.intergraph.data+json',
     });
 
-    return this.httpClient.get(url, {headers});
+    return this.httpClient.post(url, body, {headers});
+  }
+
+  private updateModelReviewCommentObject(obid: string, body: any): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${obid}')`;
+    const headers = new HttpHeaders({
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+    });
+
+    return this.httpClient.patch(url, body, {headers});
   }
 }
