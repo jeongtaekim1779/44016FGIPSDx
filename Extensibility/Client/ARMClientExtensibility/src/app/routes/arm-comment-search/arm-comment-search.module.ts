@@ -9,13 +9,14 @@ import { GridModule, ExcelModule } from "@progress/kendo-angular-grid";
 import { ButtonsModule } from "@progress/kendo-angular-buttons";
 import { DropDownListModule } from "@progress/kendo-angular-dropdowns";
 import { ToolBarModule } from '@progress/kendo-angular-toolbar';
-
+import { ReactiveFormsModule } from '@angular/forms';
+import { IconsModule } from '@progress/kendo-angular-icons';
 /**
  * Import the modules that are used for the AreaExampleComponent
  *
  */
 @NgModule({
-  imports: [ARMCommentSearchRoutingModule, CommonModule, FormsModule, LabelModule, InputsModule, GridModule, ExcelModule, ButtonsModule, DropDownListModule, ToolBarModule ],
+  imports: [ARMCommentSearchRoutingModule, CommonModule, FormsModule, LabelModule, InputsModule, GridModule, ExcelModule, ButtonsModule, DropDownListModule, ToolBarModule, ReactiveFormsModule, IconsModule ],
   declarations: [ARMCommentSearchComponent]
 })
 export class ARMCommentSearchModule {}

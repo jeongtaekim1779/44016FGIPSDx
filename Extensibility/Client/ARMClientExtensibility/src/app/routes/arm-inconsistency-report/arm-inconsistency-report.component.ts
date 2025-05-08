@@ -9,7 +9,7 @@ import { Observable, firstValueFrom } from "rxjs";
 import { SeriesLabels } from "@progress/kendo-angular-charts";
 import { SVGIcon, fileExcelIcon, cancelIcon, pencilIcon, saveIcon, checkIcon} from "@progress/kendo-svg-icons";
 
-import { GridClipboardItem, GridComponent } from "@progress/kendo-angular-grid";
+import { GridClipboardItem, GridComponent, GridDataResult, PageChangeEvent } from "@progress/kendo-angular-grid";
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { CompositeFilterDescriptor, filterBy, process } from "@progress/kendo-data-query";
 import { ExcelExportData } from "@progress/kendo-angular-excel-export";
@@ -56,13 +56,18 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   public consistencySummary: any[] = [];
   public consistencyGridData: any[] = [];
-  public consistencyDetails: any[] = [];
+  public consistencyDetails: GridDataResult;
   public consistencyChartData: any[] = [];
   public originalConsistencyDetails: any[] = [];
   public consistencyDetailsForm: FormGroup;
   public consistencyColumns: ColumnSetting[];
   public consistencyOriginalColumns: ColumnSetting[];
   public openConsistencyDialog: boolean = false;
+  public consistencyDetailsFilter: CompositeFilterDescriptor = {
+    logic: "and",
+    filters: []
+  };
+  public consistencyDetailsSkip = 0;
 
   public completenessAlreadyLoaded: boolean = false;
 
@@ -424,14 +429,22 @@ export class ARMInconsistencyReportComponent implements OnInit {
   // Inconsistency Report modal
   public async showConsistencyDetailModal(projectUID: string, discipline: string) {
     this.openConsistencyDialog = true;
-    this.consistencyDetails = [];
     this.consistencyColumns = [];
+    this.consistencyDetailsFilter = {
+      logic: "and",
+      filters: []
+    };
+    this.consistencyDetailsSkip = 0;
     this.clientCommunicationService.showLoadingIndicator(true);
 
     try {
       const result = await firstValueFrom(this.getConsistencyTagDetails(projectUID, discipline));
       if (result) {
-        this.consistencyDetails = result;
+        this.originalConsistencyDetails = result;
+        this.consistencyDetails = {
+          data: result.slice(this.consistencyDetailsSkip, this.consistencyDetailsSkip + 500),
+          total: result.length,
+        };
         this.consistencyDetailsForm = this.formBuilder.group({
           formArray: new FormArray([])
         });
@@ -672,12 +685,15 @@ export class ARMInconsistencyReportComponent implements OnInit {
     this.isConsistencyModalEditMode = !this.isConsistencyModalEditMode;
     this.clientCommunicationService.showLoadingIndicator(true);
     if (this.isConsistencyModalEditMode) {
-      this.originalConsistencyDetails = [...this.consistencyDetails];
+      // this.originalConsistencyDetails = [...this.consistencyDetails.data];
+      this.consistencyDetailsForm = this.formBuilder.group({
+        formArray: new FormArray([])
+      });
       this.resetForm();
       this.editAllRows();
     } else {
       this.closeAllRows();
-      this.consistencyDetails = this.originalConsistencyDetails;
+      this.consistencyDetails.data = this.originalConsistencyDetails.slice(this.consistencyDetailsSkip, this.consistencyDetailsSkip + 500);
     }
     this.clientCommunicationService.showLoadingIndicator(false);
   }
@@ -727,7 +743,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
   private resetForm() {
     // clear form array and create a new form group for each product
     this.fa.clear();
-    this.consistencyDetails.forEach((x, i) => {
+    this.consistencyDetails.data.forEach((x, i) => {
         this.fa.push(this.createFormGroup(x));
     });
   }
@@ -748,14 +764,14 @@ export class ARMInconsistencyReportComponent implements OnInit {
 
   private editAllRows() {
     // set all rows to edit mode to display form fields
-    this.consistencyDetails.forEach((x, i) => {
+    this.consistencyDetails.data.forEach((x, i) => {
         this.gridConsistencyDetails.editRow(i, this.fa.controls[i]);
     });
   }
 
   private closeAllRows() {
     // close all rows to display readonly view of data
-    this.consistencyDetails.forEach((x, i) => {
+    this.consistencyDetails.data.forEach((x, i) => {
         this.gridConsistencyDetails.closeRow(i);
     });
   }
@@ -764,7 +780,7 @@ export class ARMInconsistencyReportComponent implements OnInit {
     this.clientCommunicationService.showLoadingIndicator(true);
     let dataToExport = [];
     if (this.selectedFeatureIdx == 0) {
-      dataToExport = this.consistencyDetails;
+      dataToExport = this.originalConsistencyDetails;
     } else {
       dataToExport = this.completenessDetails;
     }
@@ -803,6 +819,21 @@ export class ARMInconsistencyReportComponent implements OnInit {
   }
 
   public consistencyDetailsFilterChange(filter: CompositeFilterDescriptor): void {
+    this.consistencyDetailsFilter = filter;
+    this.consistencyDetails.data = filterBy(this.originalConsistencyDetails, this.consistencyDetailsFilter).slice(this.consistencyDetailsSkip, this.consistencyDetailsSkip + 500);
+    this.consistencyDetailsForm = this.formBuilder.group({
+      formArray: new FormArray([])
+    });
 
+    this.isConsistencyModalEditMode = false;
+    this.closeAllRows();
+  }
+
+  public consistencyDetailsPageChange(event: PageChangeEvent): void {
+    this.consistencyDetailsSkip = event.skip;
+    this.consistencyDetails.data = filterBy(this.originalConsistencyDetails, this.consistencyDetailsFilter).slice(this.consistencyDetailsSkip, this.consistencyDetailsSkip + 500);
+    this.consistencyDetailsForm = this.formBuilder.group({
+      formArray: new FormArray([])
+    });
   }
 }
