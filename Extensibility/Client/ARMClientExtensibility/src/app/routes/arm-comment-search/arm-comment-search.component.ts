@@ -11,6 +11,7 @@ import { AbstractControl, FormBuilder, FormGroup, Validators } from "@angular/fo
 import { SortDescriptor, orderBy, CompositeFilterDescriptor, filterBy } from "@progress/kendo-data-query";
 import { ObjectItem } from "../../classes/object-item";
 import { SVGIcon, tableAddIcon, saveIcon, undoIcon, editAnnotationsIcon, commentsRemoveIcon, hyperlinkOpenIcon } from "@progress/kendo-svg-icons";
+import { Router } from "@angular/router";
 
 interface ColumnSetting {
   field: string;
@@ -36,7 +37,7 @@ export class ARMCommentSearchComponent implements OnInit {
   @ViewChild('grid') grid;
   public actionMenuItems : Array<ObjectItem> = [];
 
-  // ICONs
+  // SVG Icons
   public tableAddSVG: SVGIcon = tableAddIcon;
   public saveSVG: SVGIcon = saveIcon;
   public hyperlinkOpenSVG: SVGIcon = hyperlinkOpenIcon;
@@ -72,10 +73,11 @@ export class ARMCommentSearchComponent implements OnInit {
   public checkboxActionBy: boolean = true;
   public inputCommentBy: string = "";
 
-  // BUTTON controls
+  // Button controls
   public disableAddNewComment: boolean = true;
   public disableTransaction: boolean = true;
-  // Etc.
+
+  // Grid
   public gridDataOriginal: any[] = [];
   public gridData: any[] = [];
   public gridColumnSettings: ColumnSetting[] = [];
@@ -83,20 +85,26 @@ export class ARMCommentSearchComponent implements OnInit {
   public gridODataSearchFilter: string = "";
   public formGroupCreate: FormGroup;
   public formGroupEdit: FormGroup[] = [];
-
-  // Grid-Selection
+  // Grid Selection
   public selectedCommentOBIDs: any[] = [];
   public selectableSettings: SelectableSettings = {
     enabled: true,
     mode: "multiple",
   };
+  // Grid Sort, Filter
   public gridSort: SortDescriptor[] = [];
   public gridFilter: CompositeFilterDescriptor = {
     logic: "and",
     filters: []
   };
 
-  //
+  // Dialog
+  public openTagViewAndMarkupDialog: boolean = false;
+  public tagDocumentRel: any[] = [];
+  public selectedTag: any;
+  public selectedDocument: any;
+
+  // Pre-defined enum list
   public enumMap: { columnItemUid: string[], uid: string, target: string }[] = [
     { columnItemUid: ['CI_ARMModelReviewCommentStage'], uid: 'e1CommentStage', target: 'dataStage' },
     { columnItemUid: ['CI_ARMModelReviewCommentCategory'], uid: 'e1CommentCategory', target: 'dataCategory' },
@@ -113,7 +121,8 @@ export class ARMCommentSearchComponent implements OnInit {
     private messageService: MessageService,
     private settingsService: SettingsService,
     private httpClient: HttpClient,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private router: Router
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
     this.formGroupCreate = this.formBuilder.group({});
@@ -255,6 +264,8 @@ export class ARMCommentSearchComponent implements OnInit {
     // clear action menu
     this.actionMenuItems = [];
     this.clientCommunicationService.addItemsToActionMenu(this.actionMenuItems, false);
+
+    this.grid.closeRow(this.grid.activeRowIndex);
     this.gridUndoEdit();
     this.selectedCommentOBIDs = [];
     this.setGridODataSearchFilter();
@@ -276,13 +287,7 @@ export class ARMCommentSearchComponent implements OnInit {
       }
 
       if (showMessage) {
-        this.messageService.add({
-          severity: "info",
-          summary: "Info",
-          detail: `${result["@odata.count"]} data found.`,
-          sticky: false,
-          life: 2500
-        });
+        this.clientCommunicationService.showMessage(`${result["@odata.count"]} comments found.`);
       }
     });
   }
@@ -379,61 +384,51 @@ export class ARMCommentSearchComponent implements OnInit {
   public async onAddNewCommentClicked() {
     if (this.formGroupCreate.invalid) {
       this.formGroupCreate.markAllAsTouched();
-      this.messageService.add({
-        severity: "error",
-        summary: "Error",
-        detail: `Some required fields are missing. Please complete all required fields.`,
-        sticky: false,
-        life: 2500
-      });
-    } else {
-      const _form = this.formGroupCreate["value"];
-      const _body = {};
-      _body["Class"] = "ARMModelReviewComment";
-      _body["Name"] = _form["CI_ARMModelReviewCommentNo"];
+      this.clientCommunicationService.showMessage(`Some required fields are missing or invalid. Please complete all required fields.`);
+      return;
+    }
 
-      for (const element in _form) {
-        const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
-
-        if (_propertyDef) {
-          if (this.checkIsEnumByColumnItemUID(element)) {
-            if (_propertyDef.endsWith("YN")) {
-              if (_form[element]?.DisplayAs) {
-                _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
-              }
-            } else {
-              _body[_propertyDef] = _form[element]?.DisplayAs;
+    // build body
+    const _form = this.formGroupCreate["value"];
+    const _body = {};
+    _body["Class"] = "ARMModelReviewComment";
+    _body["Name"] = _form["CI_ARMModelReviewCommentNo"];
+    for (const element in _form) {
+      const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
+      if (_propertyDef) {
+        if (this.checkIsEnumByColumnItemUID(element)) {
+          if (_propertyDef.endsWith("YN")) {
+            if (_form[element]?.DisplayAs) {
+              _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
             }
           } else {
-            _body[_propertyDef] = _form[element];
+            _body[_propertyDef] = _form[element]?.DisplayAs;
           }
+        } else {
+          _body[_propertyDef] = _form[element];
         }
       }
+    }
 
-      try {
-        const result = await firstValueFrom(this.createModelReviewCommentObject(_body));
-
-        if (result) {
-          this.messageService.add({
-            severity: "success",
-            summary: "Success",
-            detail: `The comment was successfully created.`,
-            sticky: false,
-            life: 2500
-          });
-          this.grid.closeRow(this.grid.activeRowIndex);
-          this.onSearchClicked(false);
-        }
-      } catch (error) {
-        console.error('Add Error:', error);
-        this.messageService.add({
-          severity: "error",
-          summary: "Error",
-          detail: `Cannot create new comment: ${error.error.error.message}`,
-          sticky: false,
-          life: 2500
-        });
+    // update body to add a tag rel if tag exists
+    try {
+      const result = await firstValueFrom(this.getObjectByName("IFDWTag", _body["ARMModelReviewCommentLineEquipNo"]));
+      if (result && result["value"] && result["value"][0]) {
+        const tagOBID: string = result["value"][0]["OBID"];
+        _body["ARMModelReviewCommentFDWTag_12@odata.bind"] = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${tagOBID}')`;
       }
+    } catch (error) { }
+
+    // send request to the server
+    try {
+      const result = await firstValueFrom(this.createModelReviewCommentObject(_body));
+      if (result) {
+        this.clientCommunicationService.showMessage(`The comment was successfully created.`);
+        this.onSearchClicked(false);
+      }
+    } catch (error) {
+      console.error('Add Error:', error);
+      this.clientCommunicationService.showMessage(`Cannot create new comment: ${error.error.error.message}`);
     }
   }
 
@@ -526,7 +521,7 @@ export class ARMCommentSearchComponent implements OnInit {
   }
 
   public onCreateCommentListClicked(): void {
-    alert("onCreateCommentListClicked");
+    this.router.navigate(['/arm-comment-create']);
   }
 
   public onEditClicked(): void {
@@ -555,77 +550,93 @@ export class ARMCommentSearchComponent implements OnInit {
   }
 
   public async onSaveClicked() {
+    // validation before updating
+    this.formGroupEdit.forEach(x => x.markAllAsTouched());
+
+    const hasInvalid = this.formGroupEdit.some(x => x.invalid);
+    if (hasInvalid) {
+      this.clientCommunicationService.showMessage('Some required fields are missing or invalid. Please complete all required fields.');
+      return;
+    }
+    // let isInvalid: boolean = false;
+    // this.formGroupEdit.forEach(x => {
+    //   x.markAllAsTouched();
+    //   if (x.invalid) {
+    //     isInvalid = true;
+    //   }
+    // });
+
+    // if (isInvalid) {
+    //   this.clientCommunicationService.showMessage(`Some required fields are missing. Please complete all required fields.`);
+    //   return;
+    // }
+
     if (confirm(`Are you sure you want to update selected ${this.formGroupEdit.length} item(s)?`)) {
       this.clientCommunicationService.showLoadingIndicator(true);
-      let isInvalid: boolean = false;
 
-      // validation before updating
-      this.formGroupEdit.forEach(x => {
-        x.markAllAsTouched();
-        if (x.invalid) {
-          isInvalid = true;
-        }
-      });
+      let hasUpdated: boolean = false;
+      for (const editForm of this.formGroupEdit) {
+        const _form = editForm["value"];
+        const _body = {};
+        const commentOBID: string = _form["OBID"];
 
-      if (isInvalid) {
-        this.messageService.add({
-          severity: "error",
-          summary: "Error",
-          detail: `Some required fields are missing. Please complete all required fields.`,
-          sticky: false,
-          life: 2500
-        });
-      } else {
-        // call update api
-        for (const editForm of this.formGroupEdit) {
-          const _form = editForm["value"];
-          const _body = {};
-
-          const obid: string = _form["OBID"];
-          for (const element in _form) {
-            const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
-
-            if (_propertyDef) {
-              if (this.checkIsEnumByColumnItemUID(element)) {
-                if (_propertyDef.endsWith("YN")) {
-                  if (_form[element]?.DisplayAs) {
-                    _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
-                  }
-                } else {
-                  _body[_propertyDef] = _form[element]?.DisplayAs;
+        const originalData = this.gridDataOriginal.find(x => x["OBID"] == _form["OBID"]);
+        for (const element in _form) {
+          if (originalData[element] === _form[element]) continue;
+          const _propertyDef = this.getPropertyDefFromDisplayItemUID(element);
+          if (_propertyDef) {
+            if (this.checkIsEnumByColumnItemUID(element)) {
+              if (_propertyDef.endsWith("YN")) {
+                if (_form[element]?.DisplayAs) {
+                  _body[_propertyDef] = _form[element].DisplayAs === "Y" ? true : false;
                 }
               } else {
-                _body[_propertyDef] = _form[element];
+                _body[_propertyDef] = _form[element]?.DisplayAs;
               }
+            } else {
+              _body[_propertyDef] = _form[element];
             }
-          }
-
-          try {
-            const result = await firstValueFrom(this.updateModelReviewCommentObject(obid, _body));
-          } catch (error) {
-            console.error('Add Error:', error);
-            this.messageService.add({
-              severity: "error",
-              summary: "Error",
-              detail: `Cannot update comments: ${error.error.error.message}`,
-              sticky: false,
-              life: 2500
-            });
           }
         }
 
-        this.messageService.add({
-          severity: "success",
-          summary: "Success",
-          detail: `${this.formGroupEdit.length} comments were successfully updated.`,
-          sticky: false,
-          life: 2500
-        });
-        // this.grid.addRow(this.grid.activeRowIndex);
-        this.onSearchClicked(false);
-        this.formGroupEdit = [];
-        this.clientCommunicationService.showLoadingIndicator(false);
+        // skip if there is no change
+        if (Object.keys(_body).length === 0) continue;
+
+        // update body to add a tag rel if tag exists
+        try {
+          const result = await firstValueFrom(this.getObjectByName("IFDWTag", _body["ARMModelReviewCommentLineEquipNo"]));
+          if (result && result["value"] && result["value"][0]) {
+            const tagOBID: string = result["value"][0]["OBID"];
+            _body["ARMModelReviewCommentFDWTag_12@odata.bind"] = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${tagOBID}')`;
+          }
+        } catch (error) { }
+
+        // delete existing tag rel
+        if (originalData["ARMModelReviewCommentFDWTag_12"].length > 0 && (originalData["ARMModelReviewCommentLineEquipNo"] !== _body["ARMModelReviewCommentLineEquipNo"])) {
+          try {
+            const result = await firstValueFrom(this.deleteRelationship(commentOBID, "ARMModelReviewCommentFDWTag_12"));
+          } catch (error) { }
+        }
+
+        // call api
+        try {
+          const result = await firstValueFrom(this.updateModelReviewCommentObject(commentOBID, _body));
+          hasUpdated = true;
+        } catch (error) {
+          console.error('Add Error:', error);
+          this.clientCommunicationService.showMessage(`Cannot update comments: ${error.error.error.message}`);
+        }
       }
+
+      if (hasUpdated) {
+        this.clientCommunicationService.showMessage(`Comments has been successfully updated.`);
+      } else {
+        this.clientCommunicationService.showMessage(`No changes were identified. The data remains the same as before.`);
+      }
+
+      this.onSearchClicked(false);
+      this.formGroupEdit = [];
+      this.clientCommunicationService.showLoadingIndicator(false);
     }
   }
 
@@ -643,16 +654,8 @@ export class ARMCommentSearchComponent implements OnInit {
         }
       }
 
-      this.messageService.add({
-        severity: "success",
-        summary: "Success",
-        detail: `${removeItems.length} comments were successfully deleted.`,
-        sticky: false,
-        life: 2500
-      });
-
+      this.clientCommunicationService.showMessage(`${removeItems.length} comments were successfully deleted.`);
       this.onSearchClicked(false);
-
       this.clientCommunicationService.showLoadingIndicator(false);
     }
   }
@@ -661,8 +664,64 @@ export class ARMCommentSearchComponent implements OnInit {
     return tagRow["ARMModelReviewCommentFDWTag_12"]?.length > 0;
   }
 
-  public async open3DModelWithTagOBID(tagRow: any) {
-    console.log(tagRow["ARMModelReviewCommentFDWTag_12"]);
+  public async onTagRelationshipClicked(commentRow: any) {
+    const tagObject = commentRow["ARMModelReviewCommentFDWTag_12"][0];
+    const tagOBID = tagObject["OBID"];
+    if (!tagOBID) return;
+
+    this.clientCommunicationService.showLoadingIndicator(true);
+    this.tagDocumentRel = [];
+    this.selectedTag = tagObject;
+    this.openTagViewAndMarkupDialog = true;
+
+    try {
+      const result = await firstValueFrom(this.getObjectByOBID(tagOBID, "EDG_SPFNTagToDocument"));
+      if (result && result["value"]) {
+        const _documents = result["value"].filter(x => x["Name"]?.toLowerCase().includes("s3d"));
+        this.tagDocumentRel = _documents;
+      }
+    } catch (error) { }
+    this.clientCommunicationService.showLoadingIndicator(false);
+  }
+
+  public async open3DModelForTagAndDocument(documentRow: any) {
+    this.selectedDocument = documentRow;
+
+    try {
+      const result = await firstValueFrom(this.getObjectByOBID(documentRow["OBID"], "EDG_SPFViewableFiles"));
+      if (result && result["value"]) {
+        const _binzFile = result["value"].find(x => x["Name"]?.toLowerCase().includes("binz"));
+
+        if (_binzFile) {
+          const url = this.buildViewAndMarkupURL(_binzFile);
+          window.open(url);
+        }
+      }
+    } catch (error) { }
+  }
+
+  private buildViewAndMarkupURL(binzFile: any): string {
+    let result: string = "";
+    const baseURL: string = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
+
+    result += baseURL;
+    result += `apiParam1=FRAME;`;
+    result += `apiParam3=True;`;
+    result += `apiParam4=${encodeURIComponent(`ISPFDocumentRevision=SPFRevState=e1WORKING|e1CURRENT`)};`;
+    result += `apiParam7=CS_CopyToLocalColumnSet;`;
+    result += `apiParam13=IFDWTag;`;
+    result += `apiParam15=False;`;
+    result += `apiParam16=${encodeURIComponent(`CS_MarkupLayerManager`)};`;
+
+    result += `config=${encodeURIComponent(`["${this.contextInfoResponse.configs.create}"]`)};`;
+    result += `MethodOBID=${encodeURIComponent(`000EXVA`)};`;
+    result += `ContextObjectOBIDs=${encodeURIComponent(`["${this.selectedDocument["OBID"]}"]`)};`;
+    result += `data=${encodeURIComponent(`{"selectUIDs":["${this.selectedTag["UID"]}"]}`)};`;
+    result += `DisplayName=${encodeURIComponent(`View ${this.selectedTag["Name"]} in ${this.selectedDocument["Name"]}`)};`;
+    result += `file=${encodeURIComponent(`{"obid":"${binzFile["OBID"]}","name":"${binzFile["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"SPFDesignFile","queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+    result += `fileComposition=${encodeURIComponent(`{"obid":"${this.selectedDocument["OBID"]}","name":"${this.selectedDocument["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"FDWDocumentVersion","data":{"Description":"${this.selectedDocument["CI_Description"]}","UID":"${this.selectedDocument["UID"]}"},"queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+
+    return result;
   }
 
   /* sdx ootb apis */
@@ -696,6 +755,40 @@ export class ARMCommentSearchComponent implements OnInit {
   private getColumnSetARMModelReviewComment(): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/ColumnSets?$filter=Name eq 'ARMModelReviewComment'&$top=1000`;
     return this.httpClient.get(url);
+  }
+
+  private getObjectByName(interfaceDef: string, name: string): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq '${interfaceDef}' and Name eq '${name}'&$count=true`;
+    const headers = new HttpHeaders({
+      "spfconfiguid": this.contextInfoResponse.configs.create
+    });
+
+    return this.httpClient.get(url, { headers });
+  }
+
+  private getObjectByOBID(obid: string, relName?: string): Observable<any> {
+    let url = "";
+    if (relName) {
+      url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${obid}')/${relName}?&$count=true`;
+    } else {
+      url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${obid}')?&$count=true`;
+    }
+    const headers = new HttpHeaders({
+      "spfconfiguid": this.contextInfoResponse.configs.create
+    });
+
+    return this.httpClient.get(url, { headers });
+  }
+
+  private deleteRelationship(obid: string, relName: string): Observable<any> {
+    let url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${obid}')/${relName}/$ref`;
+
+    const headers = new HttpHeaders({
+      'Accept': 'application/json,application/vnd.intergraph.data+json',
+      'spfdeletetransition': 'Deleted'
+    });
+
+    return this.httpClient.delete(url, { headers });
   }
 
   // Review Comment CRUD

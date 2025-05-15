@@ -143,7 +143,7 @@
           <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
             <ng-container *ngIf="column.field === 'CI_ARMModelReviewCommentLineEquipNo'">
               <span *ngIf="hasTagRelationships(dataItem)" style="display: flex; color:#0055b8; cursor: pointer;"
-                (click)="open3DModelWithTagOBID(dataItem)">
+                (click)="onTagRelationshipClicked(dataItem)">
                 <img src="assets/FDWTag.svg" style="margin-right: 4px; vertical-align: middle; width: 18px; height: 18px;" alt="SVG Image" />
                 <u>{{ dataItem[column.field] }}</u>
               </span>
@@ -156,7 +156,6 @@
           </ng-template>
           <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(column.field)">
             <kendo-dropdownlist
-              [defaultItem]="defaultItem"
               textField="DisplayAs"
               valueField="DisplayAs"
               [data]="getEnumDataByColumnItemUID(column.field)"
@@ -182,7 +181,6 @@
             </ng-template>
             <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(column.field)">
               <kendo-dropdownlist
-                [defaultItem]="defaultItem"
                 textField="DisplayAs"
                 valueField="DisplayAs"
                 [data]="getEnumDataByColumnItemUID(column.field)"
@@ -204,7 +202,6 @@
             </ng-template>
             <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(subColumn.field)">
               <kendo-dropdownlist
-                [defaultItem]="defaultItem"
                 textField="DisplayAs"
                 valueField="DisplayAs"
                 [data]="getEnumDataByColumnItemUID(subColumn.field)"
@@ -222,3 +219,38 @@
     </kendo-grid>
   </div>
 </div>
+
+<kendo-dialog
+  themeColor="dark"
+  title="Select a document to view in 3D model"
+  *ngIf="openTagViewAndMarkupDialog"
+  (close)="openTagViewAndMarkupDialog = false"
+  [minWidth]="400"
+  [width]="660">
+  <p style="text-align: center;">
+    <ng-container *ngIf="tagDocumentRel.length === 0">
+      <span>No 3D documents were found for the tag.</span>
+    </ng-container>
+    <ng-container *ngIf="tagDocumentRel.length > 0">
+      <kendo-grid #grid
+        class="tag-grid"
+        [data]="tagDocumentRel"
+        [size]="'small'"
+        [rowHeight]="28">
+        <kendo-grid-column [width]="50" field="No." title="No.">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            {{ rowIndex + 1 }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column [width]="200" field="Name" title="Name">
+          <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+            <span style="color:#0055b8; cursor: pointer;" (click)="open3DModelForTagAndDocument(dataItem)">
+              <u>{{ dataItem["Name"] }}</u>
+            </span>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column [width]="350" field="CI_Description" title="Description" />
+      </kendo-grid>
+    </ng-container>
+  </p>
+</kendo-dialog>

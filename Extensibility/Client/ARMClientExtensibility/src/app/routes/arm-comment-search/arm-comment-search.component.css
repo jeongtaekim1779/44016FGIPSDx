@@ -31,6 +31,7 @@
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   gap: 4px;
+  height: 28px;
 }
 
 .k-dropdownlist,
@@ -99,4 +100,13 @@ td span {
   text-overflow: ellipsis;
   width: 100%;
   margin-left: 5px;
+}
+
+/* dialog */
+.k-window-title {
+  font-size: 14px;
+}
+
+.k-dialog-titlebar {
+  height: 20px;
 }
