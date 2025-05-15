@@ -5,4 +5,5 @@ export interface ISettings {
   viObjectDefs: any[];
   inconsistencyReport: any;
   discipline5DObject: any;
+  modelReviewCommentHeaders: any[];
 }

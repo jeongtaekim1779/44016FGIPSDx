@@ -133,5 +133,9 @@
       "nestedPropertyList": [],
       "viReportSettings": [{ "propertyName": "ARM5DObjPipingCategories", "tagPropertyName": "ARMTag5DObjPipingCategories" }]
     }
+  ],
+  "modelReviewCommentHeaders": [
+    [ "Comment Stage", "Comment No.", "Area(Pkg.)", "Unit", "Line / Equip. No.", "Comment Category", "Comment Status", "Priority", "Rev.", "Comment", "", "", "", "", "Comment Clear", "", "", "", "Confirm", "", "", "", "Action By", "", "", "", "", "", "", "", "", "", "Remark" ],
+    [ "", "", "", "", "", "", "", "", "", "Plan", "Description", "View", "By", "Date", "SECL Resolution", "View", "By", "Date", "Status", "Description", "By", "Date", "Main", "Related-1", "Plan Date", "Y/N", "Related-2", "Plan Date", "Y/N", "Related-3", "Plan Date", "Y/N", "" ]
   ]
 }
