@@ -8,6 +8,8 @@ import { SettingsService } from "../../services/settings.service";
 import { Observable, firstValueFrom } from "rxjs";
 import { SVGIcon, fileAddIcon } from "@progress/kendo-svg-icons";
 import * as XLSX from 'xlsx';
+import { process } from "@progress/kendo-data-query";
+import { ExcelExportData } from "@progress/kendo-angular-excel-export";
 
 interface ColumnSetting {
   field: string;
@@ -59,6 +61,7 @@ export class ARMCommentCreateComponent implements OnInit {
     private httpClient: HttpClient
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
+    this.allData = this.allData.bind(this);
   }
 
   ngOnInit(): void {
@@ -293,7 +296,7 @@ export class ARMCommentCreateComponent implements OnInit {
       // successfully processed
       this.selectedFile = file;
       this.buildGridData();
-      // this.disableAddFileButton = true;
+      this.currentProcessingRowIndex = 0;
       this.disableStartLoadingButton = false;
       this.clientCommunicationService.showMessage(`The file "${this.selectedFile.name}" has been loaded successfully. Click "Start loading" to continue.`);
       input.value = '';
@@ -397,6 +400,10 @@ export class ARMCommentCreateComponent implements OnInit {
 
         newRow[property] = value;
 
+        // if date format is like 'dd/MM/YYYY', replace all '/' to "-"
+        if (property.toLowerCase().endsWith("date") && value) {
+          newRow[property] = value.replaceAll("/", "-");
+        }
       }
       this.gridData.push(newRow);
     }
@@ -443,6 +450,14 @@ export class ARMCommentCreateComponent implements OnInit {
     return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
   }
 
+  public allData(): ExcelExportData {
+    const result: ExcelExportData = {
+      data: process(this.gridData, {}).data
+    };
+
+    return result;
+  }
+
   /* sdx ootb apis */
   private getObjectByName(interfaceDef: string, name: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq '${interfaceDef}' and Name eq '${name}'&$count=true`;
@@ -468,7 +483,7 @@ export class ARMCommentCreateComponent implements OnInit {
   private getModelReviewCommentObjects(names: string[]): Observable<any> {
     const filterValues = names.map(value => `Name eq '${value}'`).join(" or ");
     const filterQuery = `Interfaces eq 'IARMModelReviewComment' and (${filterValues})`;
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=${filterQuery}&$count=true&$expand=ARMModelReviewCommentFDWTag_12`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=${filterQuery}&$count=true&$expand=ARMModelReviewCommentFDWTag_12&$top=1000`;
     const headers = new HttpHeaders({
       'Accept': 'application/vnd.intergraph.columnset.CS_ARMModelReviewComment+json',
     });

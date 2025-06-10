@@ -1,0 +1,128 @@
+<div style="display: flex; flex-direction: column; width: 100%; height: 100dvh">
+  <!-- (selectionChange)="onSelectionChange($event)" -->
+  <!-- kendoGanttSelectable
+  [(selectedKeys)]="selectedKeys" -->
+  <kendo-gantt [style.height.%]="100"
+               [kendoGanttFlatBinding]="taskData"
+               idField="ID"
+               parentIdField="PARENT_TASK_ID"
+               [taskModelFields]="dataModelFields"
+               kendoGanttExpandable
+               [initiallyExpanded]="false"
+               [(expandedKeys)]="expandedKeys"
+               [currentTimeMarker]="true"
+               [columnsResizable]="true"
+               kendoGanttSelectable
+               [(selectedKeys)]="selectedKeys"
+               [activeView]="activeView"
+               [rowClass]="rowClass">
+    <!-- columns -->
+    <kendo-gantt-column field="ACTIVITY_ID"
+                        title="Activity ID"
+                        [width]="250"
+                        [expandable]="true">
+      <ng-template kendoGanttCellTemplate
+                   let-dataItem>
+        <ng-container *ngIf="!dataItem.HASCHILD && (dataItem.TAG || dataItem.CWP_CODE); else hasChildContent">
+          <span (click)="openTagDialog(dataItem)" style="color:#0055b8; cursor: pointer;"><u>{{ dataItem.ACTIVITY_ID }}</u></span>
+        </ng-container>
+        <ng-template #hasChildContent>{{ dataItem.ACTIVITY_ID }}</ng-template>
+      </ng-template>
+    </kendo-gantt-column>
+    <kendo-gantt-column field="ACTIVITY_NAME"
+                        title="Activity Name"
+                        [width]="200">
+      <ng-template kendoGanttCellTemplate
+                   let-dataItem>
+        <ng-container *ngIf="!dataItem.HASCHILD && (dataItem.TAG || dataItem.CWP_CODE); else hasChildContent">
+          <span (click)="openTagDialog(dataItem)" style="color:#0055b8; cursor: pointer;"><u>{{ dataItem.ACTIVITY_NAME }}</u></span>
+        </ng-container>
+        <ng-template #hasChildContent>{{ dataItem.ACTIVITY_NAME }}</ng-template>
+      </ng-template>
+    </kendo-gantt-column>
+    <kendo-gantt-column field="ORIGINAL_DURATION"
+                        title="Original Duration"
+                        [width]="70"></kendo-gantt-column>
+    <kendo-gantt-column field="BL_PROJECT_EARLY_START"
+                        title="BL Project Early Start"
+                        format="dd-MMM-yy"
+                        [width]="80"></kendo-gantt-column>
+    <kendo-gantt-column field="BL_PROJECT_EARLY_FINISH"
+                        title="BL Project Early Finish"
+                        format="dd-MMM-yy"
+                        [width]="80"></kendo-gantt-column>
+    <kendo-gantt-column field="START"
+                        title="Start"
+                        [width]="85"></kendo-gantt-column>
+    <kendo-gantt-column field="FINISH"
+                        title="Finish"
+                        [width]="85"></kendo-gantt-column>
+    <kendo-gantt-column field="TOTAL_FLOAT"
+                        title="Total Float"
+                        [width]="60"></kendo-gantt-column>
+    <!-- toolbar -->
+    <ng-template kendoGanttToolbarTemplate position="top">
+      <div class="toolbar-top">
+        <div>
+          <kendo-textbox [clearButton]="true" rounded="none" placeholder="Activity ID" style="width: 300px;" fillMode="flat" [(ngModel)]="inputActivityId"></kendo-textbox>
+          <button kendoButton rounded="none" themeColor="primary" style="margin-left: 10px" (click)="onSearchClicked()">SEARCH</button>
+        </div>
+        <kendo-gantt-view-selector
+          [views]="views"
+          [(activeView)]="activeView"
+        ></kendo-gantt-view-selector>
+      </div>
+
+    </ng-template>
+    <!-- view -->
+    <kendo-gantt-timeline-year-view></kendo-gantt-timeline-year-view>
+    <kendo-gantt-timeline-month-view [currentTimeMarker]="true"
+                                     [timelineHeadersDateFormat]="{
+        groupHeaderDateFormat: 'MMM, yyyy',
+        columnHeaderDateFormat: 'dd-MM'
+      }">
+    </kendo-gantt-timeline-month-view>
+    <ng-template kendoGanttSummaryTaskTemplate
+                 let-dataItem
+                 let-elementWidth="elementWidth">
+      <div class="summary-task-content">
+        {{ dataItem.ACTIVITY_ID }}
+      </div>
+    </ng-template>
+    <ng-template kendoGanttTaskTemplate
+                 let-dataItem
+                 let-elementWidth="elementWidth">
+      <div class="task-content">
+        {{ dataItem.ACTIVITY_ID }}
+      </div>
+    </ng-template>
+  </kendo-gantt>
+
+  <!-- Dialog - Select a document to view in 3D model -->
+  <kendo-dialog themeColor="dark"
+                title="Select a tag or CWP code to view in 3D model"
+                *ngIf="openObjectDialog"
+                (close)="openObjectDialog = false"
+                [minWidth]="650"
+                [width]="650">
+    <div><span style="font-size: 14px; font-weight: 500; color: #0055b8;">{{this.selectedTask["ACTIVITY_ID"]}}</span></div>
+    <div><span style="font-size: 12px; color: #0055b8;">{{this.selectedTask["ACTIVITY_NAME"]}}</span></div>
+    <kendo-grid [kendoGridBinding]="dialogTagDocGridData"
+                [size]="'small'"
+                [rowHeight]="28"
+                [pageSize]="10"
+                [pageable]="true"
+                [height]="400"
+                style="margin-top: 10px;">
+      <kendo-grid-column [headerClass]="'tag-grid-single-header'" [class]="'grid-cell'" [width]="50" field="No" title="No" ></kendo-grid-column>
+      <kendo-grid-column [headerClass]="'tag-grid-single-header'" [width]="150" field="Tag_Name" title="Tag Name"></kendo-grid-column>
+      <kendo-grid-column [headerClass]="'tag-grid-single-header'" [width]="340" field="Document_Name" title="Related Documents"></kendo-grid-column>
+      <kendo-grid-column [headerClass]="'tag-grid-single-header'" [class]="'grid-cell'" [width]="50" field="View" title="View">
+        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+          <button kendoButton class="button-hyperlink" size="small" [svgIcon]="hyperlinkOpenSVG" themeColor="primary"
+            (click)="onViewDocumentClicked(dataItem)"></button>
+        </ng-template>
+      </kendo-grid-column>
+    </kendo-grid>
+  </kendo-dialog>
+</div>

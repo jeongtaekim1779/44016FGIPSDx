@@ -107,6 +107,18 @@ td span {
   font-size: 14px;
 }
 
-.k-dialog-titlebar {
+.k-dialog-titlebar, kendo-window-titlebar {
   height: 20px;
+}
+
+/* thumbnail */
+.thumbnail {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+/* pager dropdownlist*/
+.k-pager-sm .k-pager-sizes .k-dropdown-list, .k-pager-sm .k-pager-sizes .k-dropdown, .k-pager-sm .k-pager-sizes .k-dropdownlist, .k-pager-sm .k-pager-sizes>select {
+  width: 85px;
 }

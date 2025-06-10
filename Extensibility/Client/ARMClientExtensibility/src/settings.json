@@ -1,7 +1,7 @@
 {
   "clientUrl": "https://WIN-1QS4TKUDF7B.ingrnet.com/FGIP0",
   "serverUrl": "https://WIN-1QS4TKUDF7B.ingrnet.com/FGIPDEV0Server/api",
-  "customApiUrl": "https://digitaltwin.samsungena.co.kr/FGIPDEVAPI",
+  "customApiUrl": "https://WIN-1QS4TKUDF7B.ingrnet.com/FGIPDEVAPI",
   "_comment1": "****** objects settings for Inconsistency Report ******",
   "inconsistencyReport": {
     "disciplineList": ["Piping", "Electrical", "Instrument", "Civil", "Architecture", "Machinery", "Stationary", "Fire Fighting"],
@@ -129,7 +129,9 @@
       "classDefName" : "ARM5DObjectPiping",
       "columnSetName": "ARM5DPiping",
       "namePropertyDef": "ARM5DObjPipingCategories",
-      "relDefCreationList": [],
+      "relDefCreationList": [
+        { "reldef": "ARM5DPipingFDWTag", "viObjectClassDefName": "ARM5DObjectPiping", "tagPropertyUID": "ARMWBS", "viObjectPropertyNameForTagValue": "ARM5DObjPipingCategories" }
+      ],
       "nestedPropertyList": [],
       "viReportSettings": [{ "propertyName": "ARM5DObjPipingCategories", "tagPropertyName": "ARMTag5DObjPipingCategories" }]
     }

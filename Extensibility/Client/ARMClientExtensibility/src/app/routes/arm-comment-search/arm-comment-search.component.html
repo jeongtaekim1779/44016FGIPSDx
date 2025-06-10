@@ -1,6 +1,6 @@
-<div style="gap: 10px; margin: 10px 20px; display: flex; flex-direction: column;height: 100dvh;">
+<div style="gap: 10px; margin: 10px 20px; display: flex; flex-direction: column; height: 100%;">
   <!-- AREA #1 : search filter -->
-  <div style="flex: 15; padding: 8px; background: #F2F5F7">
+  <div style="height: 144px; padding: 8px; background: #F2F5F7; overflow-x: auto;">
     <div style="flex: 1; display: flex; flex-direction: row;">
       <kendo-label class="search-label" text="Stage">
         <kendo-dropdownlist
@@ -87,15 +87,23 @@
     </div>
   </div>
   <!-- AREA #2: grid -->
-  <div style="flex: 85;">
+  <div style="height: calc(100% - 164px); overflow-x: auto;">
     <kendo-grid #grid
       class="tag-grid"
-      [style.height.%]="95"
-      [data]="gridData"
+      [style.height.%]="100"
+      [kendoGridBinding]="gridData"
       [size]="'small'"
       [rowHeight]="28"
       [pageSize]="100"
       [pageable]="true"
+      [pageable]="{
+        buttonCount: 10,
+        info: true,
+        type: 'numeric',
+        pageSizes: [50, 100, 500, 1000],
+        previousNext: true,
+        position: 'bottom'
+      }"
       [sortable]="true"
       [sort]="gridSort"
       (sortChange)="gridSortChanges($event)"
@@ -171,6 +179,7 @@
         <kendo-grid-column-group *ngIf="column.columns.length > 0"
           title="{{ column.multiColumnTitle ?? ''}}"
           [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+          <!-- for the first column -->
           <kendo-grid-column
             field="{{ column.field }}"
             title="{{ column.title.replace(column.multiColumnTitle + ' ', '') }}"
@@ -192,13 +201,23 @@
               </kendo-dropdownlist>
             </ng-template>
           </kendo-grid-column>
+           <!-- for the other columns -->
           <kendo-grid-column *ngFor="let subColumn of column.columns"
             field="{{ subColumn.field }}"
             title="{{ subColumn.title.replace(column.multiColumnTitle + ' ', '') }}"
             [width]="subColumn.width * 7"
+            [filterable]="!subColumn.field.endsWith('View')"
             [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
             <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
-              <span>{{ dataItem[subColumn.field] }}</span>
+              <span *ngIf="subColumn.field.endsWith('View') === false">{{ dataItem[subColumn.field] }}</span>
+              <div *ngIf="subColumn.field.endsWith('View') === true && dataItem[subColumn.field]" style="display: flex; justify-content: center; align-items: center; height: 100%;">
+              <img
+                (click)="showThumbnail(dataItem[subColumn.field])"
+                class="thumbnail"
+                alt="Preview"
+                [src]="'assets/images/' + dataItem[subColumn.field]"
+                onerror="this.style.display='none';" />
+              </div>
             </ng-template>
             <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup" *ngIf="checkIsEnumByColumnItemUID(subColumn.field)">
               <kendo-dropdownlist
@@ -215,11 +234,29 @@
           </kendo-grid-column>
         </kendo-grid-column-group>
       </ng-container>
-      <kendo-grid-excel fileName="Export.xlsx"></kendo-grid-excel>
+      <kendo-grid-excel fileName="Export.xlsx" [fetchData]="allData"></kendo-grid-excel>
     </kendo-grid>
   </div>
+
+  <!-- Window - Show Thumbnail -->
+  <kendo-window
+  themeColor="dark"
+  *ngIf="openThumbnailDialog"
+  (close)="openThumbnailDialog = false"
+  [width]="500">
+  <kendo-window-titlebar>
+    <span class="k-window-title">View selecetd image</span>
+    <button kendoWindowMaximizeAction></button>
+    <button kendoWindowRestoreAction></button>
+    <button kendoWindowCloseAction></button>
+  </kendo-window-titlebar>
+  <p style="text-align: center;">
+    <img [src]="'assets/images/' + imageName" style="width: 100%; height: 100%">
+  </p>
+  </kendo-window>
 </div>
 
+<!-- Dialog - Select a document to view in 3D model -->
 <kendo-dialog
   themeColor="dark"
   title="Select a document to view in 3D model"
@@ -254,3 +291,5 @@
     </ng-container>
   </p>
 </kendo-dialog>
+
+
