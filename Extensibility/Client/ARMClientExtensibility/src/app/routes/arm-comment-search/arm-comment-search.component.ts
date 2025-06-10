@@ -12,6 +12,8 @@ import { SortDescriptor, orderBy, CompositeFilterDescriptor, filterBy } from "@p
 import { ObjectItem } from "../../classes/object-item";
 import { SVGIcon, tableAddIcon, saveIcon, undoIcon, editAnnotationsIcon, commentsRemoveIcon, hyperlinkOpenIcon } from "@progress/kendo-svg-icons";
 import { Router } from "@angular/router";
+import { ExcelExportData } from "@progress/kendo-angular-excel-export";
+import { process } from "@progress/kendo-data-query";
 
 interface ColumnSetting {
   field: string;
@@ -104,6 +106,10 @@ export class ARMCommentSearchComponent implements OnInit {
   public selectedTag: any;
   public selectedDocument: any;
 
+  // Dialog - Thumbnail
+  public openThumbnailDialog: boolean = false;
+  public imageName: string = "";
+
   // Pre-defined enum list
   public enumMap: { columnItemUid: string[], uid: string, target: string }[] = [
     { columnItemUid: ['CI_ARMModelReviewCommentStage'], uid: 'e1CommentStage', target: 'dataStage' },
@@ -126,6 +132,7 @@ export class ARMCommentSearchComponent implements OnInit {
   ) {
     this.clientCommunicationService.showLoadingIndicator(false);
     this.formGroupCreate = this.formBuilder.group({});
+    this.allData = this.allData.bind(this);
   }
 
   ngOnInit(): void {
@@ -194,6 +201,23 @@ export class ARMCommentSearchComponent implements OnInit {
         }
 
         this.buildGridColumnList(_columnItemDefList, _columnItemPropertyList);
+
+        // 4. Filtering Stage data by existing Stage data
+        try {
+          const result2 = await firstValueFrom(this.getModelReviewCommentObjectCommentStage());
+          if (result2 && result2["value"]) {
+            const distinctStages = Array.from(
+              new Set(result2["value"].map(item => item.CI_ARMModelReviewCommentStage))
+            );
+            this.dataStage = this.dataStage.filter(item =>
+              distinctStages.includes(item.DisplayAs)
+            );
+            console.log(distinctStages);
+            console.log(this.dataStage);
+          }
+        } catch (error) {
+          console.error('getModelReviewCommentObjectCommentStage Error:', error);
+        }
       }
     } catch (error) {
       console.error('Error:', error);
@@ -260,7 +284,7 @@ export class ARMCommentSearchComponent implements OnInit {
     this.inputCommentBy = "";
   }
 
-  public onSearchClicked(showMessage: boolean = true): void {
+  public async onSearchClicked(showMessage: boolean = true) {
     // clear action menu
     this.actionMenuItems = [];
     this.clientCommunicationService.addItemsToActionMenu(this.actionMenuItems, false);
@@ -270,10 +294,27 @@ export class ARMCommentSearchComponent implements OnInit {
     this.selectedCommentOBIDs = [];
     this.setGridODataSearchFilter();
     this.clientCommunicationService.showLoadingIndicator(true);
-    this.getModelReviewCommentObject().subscribe(result => {
+    this.getModelReviewCommentObject(0).subscribe(async result => {
       this.clientCommunicationService.showLoadingIndicator(false);
       if (result?.value) {
+        let totalCount = result["@odata.count"];
         let _data = result["value"];
+
+        // if data is more than 1000
+        if (totalCount && totalCount > 1000) {
+          const callCount = Math.ceil((totalCount - 1000) / 1000);
+          try {
+            for (let i = 0; i < callCount; i++) {
+              const result2 = await firstValueFrom(this.getModelReviewCommentObject((i + 1) * 1000));
+              if (result2 && result2["value"]) {
+                _data = [..._data, ...result2["value"]];
+              }
+            }
+          } catch (error) {
+            console.error('onSearchClicked Error:', error);
+          }
+        }
+
         // update boolean type true and false to Y and N
         for (let _row of _data) {
           for (let _col in _row) {
@@ -282,12 +323,18 @@ export class ARMCommentSearchComponent implements OnInit {
             }
           }
         }
+
+        // TODO: manually remove unmatching stage
+        if (this.inputStage["DisplayName"]) {
+          _data = _data.filter(x => x?.CI_ARMModelReviewCommentStage === this.inputStage["DisplayName"]);
+        }
+
         this.gridDataOriginal = _data;
         this.gridData = _data;
       }
 
       if (showMessage) {
-        this.clientCommunicationService.showMessage(`${result["@odata.count"]} comments found.`);
+        this.clientCommunicationService.showMessage(`${this.gridData.length} comments found.`);
       }
     });
   }
@@ -300,19 +347,19 @@ export class ARMCommentSearchComponent implements OnInit {
     }
 
     if (this.inputCommentNo) {
-      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentNo eq '${encodeURIComponent(this.inputCommentNo)}'`;
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentNo eq '*${encodeURIComponent(this.inputCommentNo)}*'`;
     }
 
     if (this.inputArea) {
-      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentArea eq '${encodeURIComponent(this.inputArea)}'`;
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentArea eq '*${encodeURIComponent(this.inputArea)}*'`;
     }
 
     if (this.inputUnit) {
-      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentUnit eq '${encodeURIComponent(this.inputUnit)}'`;
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentUnit eq '*${encodeURIComponent(this.inputUnit)}*'`;
     }
 
     if (this.inputLineEquipNo) {
-      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentLineEquipNo eq '${encodeURIComponent(this.inputLineEquipNo)}'`;
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentLineEquipNo eq '*${encodeURIComponent(this.inputLineEquipNo)}*'`;
     }
 
     if (this.inputCommentCategory["DisplayName"]) {
@@ -345,8 +392,13 @@ export class ARMCommentSearchComponent implements OnInit {
     }
 
     if (this.inputCommentBy) {
-      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentCommentBy eq '${encodeURIComponent(this.inputCommentBy)}'`;
+      this.gridODataSearchFilter += ` and CI_ARMModelReviewCommentCommentBy eq '*${encodeURIComponent(this.inputCommentBy)}*'`;
     }
+  }
+
+  private clearMenuItems() {
+    this.actionMenuItems = [];
+    this.clientCommunicationService.addItemsToActionMenu(this.actionMenuItems, false);
   }
 
   public onGridSelectionChange(event: SelectionEvent) {
@@ -370,12 +422,16 @@ export class ARMCommentSearchComponent implements OnInit {
   }
 
   public gridFilterChange(filter: CompositeFilterDescriptor): void {
+    this.clearMenuItems();
+    this.selectedCommentOBIDs = [];
     this.gridFilter = filter;
     this.gridData = filterBy(this.gridDataOriginal, this.gridFilter);
     this.gridUndoEdit();
   }
 
   public gridSortChanges(sort: SortDescriptor[]): void {
+    this.clearMenuItems();
+    this.selectedCommentOBIDs = [];
     this.gridSort = sort;
     this.gridData = orderBy(this.gridDataOriginal, this.gridSort);
     this.gridUndoEdit();
@@ -724,6 +780,19 @@ export class ARMCommentSearchComponent implements OnInit {
     return result;
   }
 
+  public showThumbnail(imageName: string) {
+    this.openThumbnailDialog = true;
+    this.imageName = imageName;
+  }
+
+  public allData(): ExcelExportData {
+    const result: ExcelExportData = {
+      data: process(this.gridDataOriginal, {}).data
+    };
+
+    return result;
+  }
+
   /* sdx ootb apis */
   private getEnumList(enumListUID: string): Observable<any> {
     const url = `${this.settingsService.settings.serverUrl}/v2/SDA/SelectLists('${enumListUID}')?$expand=Items,Descendants`;
@@ -792,8 +861,17 @@ export class ARMCommentSearchComponent implements OnInit {
   }
 
   // Review Comment CRUD
-  private getModelReviewCommentObject(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=${this.gridODataSearchFilter}&$count=true&$expand=ARMModelReviewCommentFDWTag_12&$orderby=LastUpdatedDate desc`;
+  private getModelReviewCommentObject(skip: number): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$filter=${this.gridODataSearchFilter}&$count=true&$expand=ARMModelReviewCommentFDWTag_12&$orderby=LastUpdatedDate desc&$top=1000`;
+    const headers = new HttpHeaders({
+      'Accept': 'application/vnd.intergraph.columnset.CS_ARMModelReviewComment+json',
+    });
+
+    return this.httpClient.get(url, {headers});
+  }
+
+  private getModelReviewCommentObjectCommentStage(): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARMModelReviewComment'&$count=true&$top=1000&$select=CI_ARMModelReviewCommentStage`;
     const headers = new HttpHeaders({
       'Accept': 'application/vnd.intergraph.columnset.CS_ARMModelReviewComment+json',
     });

@@ -168,6 +168,7 @@ export class ARMLoadObjectComponent implements OnInit {
                 if (response || response["value"] || response["value"][0]) {
                   // Remove CI_Name
                   let jsonColumnItems: any[] = response["value"];
+                  jsonColumnItems = jsonColumnItems.filter(x => x.Name != "CreationDate" && x.Name != "Name")
                   const nameIndex = jsonColumnItems.findIndex(item => item?.UID === "CI_Name");
 
                   if (nameIndex !== -1) {
@@ -209,7 +210,7 @@ export class ARMLoadObjectComponent implements OnInit {
   public isTemplateValid(headers: any): Boolean {
     let isValid: boolean = false;
     const validHeadersList: any[] = this.viObjectDefs.map(x => x.columnItems.map(y => y["CI_Description"]));
-
+    headers = headers.filter(item => item !== "");
     console.log(headers);
     console.log(validHeadersList);
     // let index = validHeadersList.findIndex(innerArray =>
@@ -317,8 +318,13 @@ export class ARMLoadObjectComponent implements OnInit {
     if (this.selectedFile.fileName.length === 0) {
       this.clientCommunicationService.showMessage(`Template file was not imported.`);
       return;
+    }
+
+    this.isLoadingStopped = !this.isLoadingStopped;
+    if (!this.isLoadingStopped) {
+      this.progressBarStatusMessage = "Paused";
+      return;
     } else {
-      this.isLoadingStopped = !this.isLoadingStopped;
       this.progressBarStatusMessage = "Loading data...";
     }
 
@@ -327,35 +333,62 @@ export class ARMLoadObjectComponent implements OnInit {
     const viReportSettings = this.selectedFile.viReportSettings;
     const allowUpdate = this.selectedFile.allowUpdate;
 
-    let existingTagObjectChunkList: any = [];
-    for (let i: number = this.progressBarCurrentValue; i < this.progressBarMaxValue; i++ ) {
-      if (!this.isLoadingStopped) return;
+    // 0. Get Existing VI Report Object
+    let existingVIReportList: any = [];
+    if (allowUpdate) {
+      try {
+        const result = await firstValueFrom(this.getVIReportObject(this.selectedFile.classDefName));
 
-      let gridRow: any = this.gridData[i];
+        if (result) {
+          existingVIReportList = [...existingVIReportList, ...result];
+        }
+      } catch (error) {}
+    }
 
-      // 0. get object list for every 100 rows (chunk size: 100)
-      if (allowUpdate && (i % 100 === 0)) {
-        const start = i;
-        const end = Math.min(i + 99, this.progressBarMaxValue - 1);
-        const objectNamesInRange: string[] = this.gridData.slice(start, end + 1).map(item => item[this.selectedFile.namePropertyDef]);
+    // 0. Get Existing Rel-Target VI Report Object
+    let existingTargetVIReportList: any = [];
+    if (relDefCreationList.length > 0 && (this.selectedFile.classDefName !== relDefCreationList[0]["viObjectClassDefName"])) {
+      try {
+        const result = await firstValueFrom(this.getVIReportObject(relDefCreationList[0]["viObjectClassDefName"]));
 
+        if (result) {
+          existingTargetVIReportList = [...existingTargetVIReportList, ...result];
+        }
+      } catch (error) {}
+    }
+
+    // 0. Get Tag List
+    let foundTagList: any = [];
+    if (relDefCreationList && relDefCreationList.length > 0) {
+      if (nestedPropertyList && nestedPropertyList.length > 0) {
+        for (const nestedProperty of nestedPropertyList) {
+          const result = await firstValueFrom(this.getVIReportObject("FDWTAG", nestedProperty["tagPropertyUID"]));
+          if (result) {
+            foundTagList = [...foundTagList, ...result];
+          }
+        }
+      } else {
         try {
-          const result = await firstValueFrom(this.getObjects(`I${this.selectedFile.classDefName}`, this.selectedFile.namePropertyDef, objectNamesInRange, 0));
-          if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
-            existingTagObjectChunkList = result["value"];
+          const result = await firstValueFrom(this.getVIReportObject("FDWTAG", relDefCreationList[0]["tagPropertyUID"]));
+          if (result) {
+            foundTagList = [...foundTagList, ...result];
           }
         } catch (error) {}
       }
+    }
 
-      let viObject: any;
+    for (let i: number = this.progressBarCurrentValue; i < this.progressBarMaxValue; i++ ) {
+      let gridRow: any = this.gridData[i];
+
+      if (!this.isLoadingStopped) return;
+
       let viObjectOBID: string = "";
-      const findExistingTagObject: any = existingTagObjectChunkList.find(x => x.Name === gridRow[this.selectedFile.namePropertyDef]);
+      const findExistingVIReport: any = existingVIReportList.find(x => x.OBJNAME === gridRow[this.selectedFile.namePropertyDef]);
 
-      // 1. Create object
+      // 1. Create VI Object
       // Update when VI Report Object already exists
-      if (findExistingTagObject) {
-        viObject = findExistingTagObject["OBID"];
-        viObjectOBID = findExistingTagObject["OBID"];
+      if (findExistingVIReport) {
+        viObjectOBID = findExistingVIReport["OBID"];
         try {
           const result = await firstValueFrom(this.updateVIReportObject(viObjectOBID, gridRow));
           gridRow["columnResultCreated"] = "Success";
@@ -376,124 +409,90 @@ export class ARMLoadObjectComponent implements OnInit {
           this.progressBarCurrentValue++;
           continue;
         }
+      }
 
-        // skip rel creation if relDefCreationList is not defined
-        if (relDefCreationList.length === 0) {
-          gridRow["columnResultRelCreated"] = "Skipped";
-          this.progressBarCurrentValue++;
-          continue;
+      // skip rel creation if relDefCreationList is not defined
+      if (relDefCreationList.length === 0) {
+        gridRow["columnResultRelCreated"] = "Skipped";
+        this.progressBarCurrentValue++;
+        continue;
+      } else {
+        gridRow["columnResultRelCreated"] = "Processing...";
+      }
+
+      // 2. Create Relationships
+      let createRelOBIDList: string[] = [];
+      let targetVIObject: any = {};
+      let targetVIObjectOBID: string = "";
+
+      if (foundTagList.length > 0 && relDefCreationList && relDefCreationList.length > 0) {
+        // 2-1. Set-up tag OBID to relate
+        let tagPropertyUID = relDefCreationList[0].tagPropertyUID;
+        let viObjectPropertyNameForTagValue = relDefCreationList[0].viObjectPropertyNameForTagValue;
+        let tagPropertyValue = gridRow[viObjectPropertyNameForTagValue];
+
+        if (nestedPropertyList.length > 0 && tagPropertyUID === "") {
+          const idx = nestedPropertyList.findIndex(element => element.viObjectPropertyNameForTagValue == viObjectPropertyNameForTagValue);
+          if (idx > -1) {
+            const idx2 = nestedPropertyList.findIndex(element2 => element2.excelValue == tagPropertyValue);
+            if (idx2 > -1) {
+              tagPropertyUID = nestedPropertyList[idx2].tagPropertyUID;
+              tagPropertyValue = gridRow[nestedPropertyList[idx2].viObjectPropertyNameForTagValueNew];
+            }
+          }
+        }
+
+        const filtered = foundTagList.filter(x => x.PROPERTYDEFUID === tagPropertyUID && x.STRVALUE === tagPropertyValue).map(x => x["OBID"]);
+        createRelOBIDList = [...createRelOBIDList, ...filtered];
+
+        // 2-2. Set-up target VI Report object to relate
+        if (this.selectedFile.classDefName === relDefCreationList[0]["viObjectClassDefName"]) {
+          targetVIObjectOBID = viObjectOBID;
         } else {
-          gridRow["columnResultRelCreated"] = "Processing...";
+          const findExistingTargetVIReport: any = existingTargetVIReportList.find(x => x.OBJNAME === gridRow[this.selectedFile.namePropertyDef]);
+
+          if (findExistingTargetVIReport) {
+            targetVIObjectOBID = findExistingTargetVIReport["OBID"];
+            targetVIObject = findExistingTargetVIReport;
+          }
         }
       }
 
-      // 2. create rels
-      let createRelUIDList: createRelUIDList[] = [];
-      let _viObject: any;
-      for (let relDefIdx = 0; relDefIdx < relDefCreationList.length; relDefIdx++) {
-        let _viObjectOBID: string = "";
-        let _tagOBIDList: string[] = [];
-
-        const viObjectClassDefName: string = relDefCreationList[relDefIdx].viObjectClassDefName;
-        const viObjectNamePropertyValue: string = gridRow[this.selectedFile.namePropertyDef];
-
-        // 1. set vi object OBID
-        if (this.selectedFile.classDefName == viObjectClassDefName) {
-          _viObject = viObject;
-          _viObjectOBID = viObjectOBID;
-        } else {
-          try {
-            const viObjectInterfaceName: string = `I${viObjectClassDefName}`;
-
-            const result = await firstValueFrom(this.getObject(viObjectInterfaceName, "Name", viObjectNamePropertyValue, 0));
-            if (result["value"] && result["value"][0] && result["value"][0]["OBID"]) {
-              _viObject = result["value"][0];
-              _viObjectOBID = result["value"][0]["OBID"];
-            } else {
-              continue;
-            }
-          } catch (error) {}
-        }
-
-        // 2. set tag OBID list
-        try {
-          let tagPropertyUID = relDefCreationList[relDefIdx].tagPropertyUID;
-          let viObjectPropertyNameForTagValue = relDefCreationList[relDefIdx].viObjectPropertyNameForTagValue;
-          let tagPropertyValue = gridRow[viObjectPropertyNameForTagValue];
-
-          // update objectSearchProperty by nestedDef
-          if (nestedPropertyList.length > 0 && tagPropertyUID === "") {
-            const idx = nestedPropertyList.findIndex(element => element.viObjectPropertyNameForTagValue == viObjectPropertyNameForTagValue);
-            if (idx > -1) {
-              const idx2 = nestedPropertyList.findIndex(element2 => element2.excelValue == tagPropertyValue);
-              if (idx2 > -1) {
-                tagPropertyUID = nestedPropertyList[idx2].tagPropertyUID;
-                tagPropertyValue = gridRow[nestedPropertyList[idx2].viObjectPropertyNameForTagValueNew];
-              }
-            }
-          }
-
-          if (tagPropertyValue || tagPropertyValue != "") {
-            const result = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue, 0));
-
-            if (result["@odata.count"] > 0) {
-              _tagOBIDList = result["value"].map(x => x["OBID"]);
-
-              if (result["@odata.count"] > 1000) {
-                const apiCallCount: number = Math.ceil((result["@odata.count"] - 1000) / 1000)
-                for (let i = 0; i < apiCallCount; i++) {
-                  const skipCount: number = (i + 1) * 1000;
-                  const resultAdditionalCall = await firstValueFrom(this.getObject("IFDWTag", tagPropertyUID, tagPropertyValue, skipCount));
-                  if (resultAdditionalCall["@odata.count"] > 0) {
-                    _tagOBIDList = [..._tagOBIDList, ...resultAdditionalCall["value"].map(x => x["OBID"])];
-                  }
-                }
-              }
-            }
-          }
-        } catch (error) {}
-
-        createRelUIDList.push({
-          reldef: relDefCreationList[relDefIdx].reldef,
-          viObjectOBID: _viObjectOBID,
-          tagOBIDList: _tagOBIDList
-        });
-      }
-
-      // CREATE REL
-      let totalTagOBIDCount = createRelUIDList.reduce((count, item) => count + item.tagOBIDList.length, 0);
-
-      if (totalTagOBIDCount > 0) {
+      if (createRelOBIDList.length > 0 && targetVIObjectOBID) {
         let successRelReatedCount = 0;
+        // 2-3. Create Relationships
+        try {
+          const result = await firstValueFrom(this.createVIReportObjectTagRelBulk(relDefCreationList[0].reldef, targetVIObjectOBID, createRelOBIDList));
+          successRelReatedCount = successRelReatedCount + createRelOBIDList.length;
+        } catch (error) { }
 
-        for (let createRelIdx = 0; createRelIdx < createRelUIDList.length; createRelIdx++) {
-          const currentRelRow = createRelUIDList[createRelIdx];
-          const reldef = currentRelRow.reldef;
-          const viObjectOBID = currentRelRow.viObjectOBID;
+        // 3. Update Tag Property for VI Report
+        if (viReportSettings.length > 0) {
+          const viReportPropertyName: string = this.selectedFile.viReportSettings[0].tagPropertyName;
+          let viReportPropertyValue: string = gridRow[this.selectedFile.viReportSettings[0].propertyName];
+          // for nested
+          if (!viReportPropertyValue) viReportPropertyValue = targetVIObject[this.selectedFile.viReportSettings[0].propertyName];
 
           try {
-            const result = await firstValueFrom(this.createVIReportObjectTagRelBulk(reldef, viObjectOBID, currentRelRow.tagOBIDList));
-            successRelReatedCount = successRelReatedCount + currentRelRow.tagOBIDList.length;
-          } catch (error) { }
-
-          // ADDED
-
-          if (viReportSettings.length > 0) {
-            for (const _tagOBID of currentRelRow.tagOBIDList) {
-              const viReportPropertyName: string = this.selectedFile.viReportSettings[0].tagPropertyName;
-              const viReportPropertyValue: string = _viObject[this.selectedFile.viReportSettings[0].propertyName];
-
-              try {
-                const resultTag = await firstValueFrom(this.updateTagProperty(_tagOBID, viReportPropertyName, viReportPropertyValue));
-              } catch (error) { }
+            const BATCH_SIZE = 1000;
+            const totalOBIDs = createRelOBIDList;
+            const numBatches = Math.ceil(totalOBIDs.length / BATCH_SIZE);
+            for (let i = 0; i < numBatches; i++) {
+              const startIndex = i * BATCH_SIZE;
+              const endIndex = Math.min(startIndex + BATCH_SIZE, totalOBIDs.length);
+              const currentBatchOBIDs = totalOBIDs.slice(startIndex, endIndex);
+              const resultTag = await firstValueFrom(this.updateTagPropertyByBatch(currentBatchOBIDs, viReportPropertyName, viReportPropertyValue));
             }
+          } catch (error) {
+            console.error(error);
           }
         }
+
         gridRow["columnResultRelCreated"] = "Success"
         gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
       } else {
         gridRow["columnResultRelCreated"] = "Skipped"
-        gridRow["columnResultMessage"] = `VI object or tag not found to relate`;
+        gridRow["columnResultMessage"] = `VI Object or Tag not found to relate`;
       }
 
       this.progressBarCurrentValue++;
@@ -544,6 +543,40 @@ export class ARMLoadObjectComponent implements OnInit {
     };
 
     return this.httpClient.patch(url, body, { headers });
+  }
+
+  public updateTagPropertyByBatch(objectOBIDs: string[], propertyName: string, propertyValue: string): Observable<any> {
+    // Prepare Batch Operation
+    let batchId = window.crypto.randomUUID();
+    let changesetId = window.crypto.randomUUID();
+    let generatedString = `--batch_${batchId}\n`
+    generatedString += `Content-Type: multipart/mixed; boundary=changeset_${changesetId}\n`
+    generatedString += `Content-Transfer-Encoding: binary\n\n`;
+
+    let contentId = 0;
+    for (const objectOBID of objectOBIDs) {
+      generatedString += `--changeset_${changesetId}\n`;
+      generatedString += `Content-Type: application/http\n`;
+      generatedString += `Content-Transfer-Encoding: binary\n`;
+      generatedString += `Content-ID: ${contentId}\n\n`;
+
+      generatedString += `PATCH ${this.settingsService.settings.serverUrl}/v2/SDA/Objects('${objectOBID}') HTTP/1.1\n`;
+      generatedString += `Accept: application/vnd.intergraph.data+json\n`;
+      generatedString += `SPFConfigUID: ${this.currentCreateConfigUID}\n\n`;
+      generatedString += `{"${propertyName}":"${propertyValue}"}\n`;
+
+      generatedString += `\n\n`;
+
+      contentId = contentId + 1;
+    }
+
+    // Send Batch Operation
+    const url = `${this.settingsService.settings.serverUrl}/v2/$batch`;
+    const headers = new HttpHeaders({
+      'Content-Type': `multipart/mixed;boundary=batch_${batchId}`
+    });
+
+    return this.httpClient.post(url, generatedString, { headers: headers, observe: 'response', responseType: 'text' });
   }
 
   public getObject(objInterface: string, property: string, value: string, skip: number): Observable<any> {
@@ -659,4 +692,22 @@ export class ARMLoadObjectComponent implements OnInit {
 
     return result;
   }
+
+  private getVIReportObject(classDefUid: string, propertyDefUid?: string): Observable<any> {
+    let url = `${this.settingsService.settings.customApiUrl}/VIReportObject/${classDefUid}`;
+
+    if (propertyDefUid) {
+      url = url + `/${propertyDefUid}`;
+    }
+
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Accept': 'application/json',
+        "spfconfiguid": this.currentCreateConfigUID
+      })
+    };
+
+    return this.httpClient.get<any>(url, httpOptions);
+  }
+
 }

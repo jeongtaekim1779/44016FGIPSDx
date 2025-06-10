@@ -14,6 +14,8 @@ import { SettingsService } from "./services/settings.service";
 // canActivateChild: [HostGuard],
 const routes: Routes = [
   {
+    canActivate: [HostGuard],
+    canActivateChild: [HostGuard],
     path: "",
     children: [
       {
@@ -51,6 +53,14 @@ const routes: Routes = [
       {
         path: "arm-comment-search",
         loadChildren: () => import("./routes/arm-comment-search/arm-comment-search.module").then((m) => m.ARMCommentSearchModule)
+      },
+      {
+        path: "arm-p6-search",
+        loadChildren: () => import("./routes/arm-p6-search/arm-p6-search.module").then((m) => m.ARMP6SearchModule)
+      },
+      {
+        path: "arm-p6-create",
+        loadChildren: () => import("./routes/arm-p6-create/arm-p6-create.module").then((m) => m.ARMP6CreateModule)
       },
     ]
   },

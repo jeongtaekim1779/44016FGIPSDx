@@ -21,7 +21,7 @@ import { DropDownsModule } from '@progress/kendo-angular-dropdowns';
 import { NotificationModule } from '@progress/kendo-angular-notification';
 import { ToolBarModule } from '@progress/kendo-angular-toolbar';
 import { IconsModule } from '@progress/kendo-angular-icons';
-
+import { GanttModule } from '@progress/kendo-angular-gantt';
 
 
 /**
@@ -31,7 +31,7 @@ import { IconsModule } from '@progress/kendo-angular-icons';
  */
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ToastModule, AppRoutingModule, TreeViewModule, ButtonsModule, DialogsModule, UploadsModule, GridModule, ExcelModule, ProgressBarModule, ChartsModule, DropDownsModule, NotificationModule, ToolBarModule, IconsModule ],
+  imports: [BrowserModule, BrowserAnimationsModule, HttpClientModule, ToastModule, AppRoutingModule, TreeViewModule, ButtonsModule, DialogsModule, UploadsModule, GridModule, ExcelModule, ProgressBarModule, ChartsModule, DropDownsModule, NotificationModule, ToolBarModule, IconsModule, GanttModule ],
   providers: [
     ClientCommunicationService,
     MessageService,
