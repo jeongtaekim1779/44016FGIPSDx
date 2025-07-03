@@ -10,8 +10,8 @@ using Path = System.IO.Path;
 
 namespace ARMCustomAPI.Controllers
 {
+    [Route("api/[controller]")]
     [ApiController]
-    [Route("[controller]")]
     public class ProcessViReportObjectController : ControllerBase
     {
         private readonly ILogger<ProcessViReportObjectController> _logger;
@@ -74,7 +74,7 @@ namespace ARMCustomAPI.Controllers
 
         private void GetVIObjectSettings()
         {
-            viObjectSettings = _configuration.GetSection("ProcessViRepojrtObject:viObjectDefs").Get<List<ViObjectDef>>();
+            viObjectSettings = _configuration.GetSection("ProcessViReportObject:viObjectDefs").Get<List<ViObjectDef>>();
         }
 
         private List<string> GetFilesFromDirectory(string directoryName)
@@ -83,7 +83,7 @@ namespace ARMCustomAPI.Controllers
 
             try
             {
-                string directoryPath = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], directoryName);
+                string directoryPath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], directoryName);
 
                 if (!Directory.Exists(directoryPath))
                 {
@@ -109,7 +109,7 @@ namespace ARMCustomAPI.Controllers
         private void ProcessFileInProcessingDirectory(string fileName)
         {
             _logger.LogInformation("🔵 ProcessFileInProcessingDirectory Called.");
-            string sourceFilePath = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSING, fileName);
+            string sourceFilePath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSING, fileName);
 
             var headerRow = ReadHeaderRow(sourceFilePath);
             var dataRows = ReadDataRow(sourceFilePath);
@@ -130,9 +130,9 @@ namespace ARMCustomAPI.Controllers
             {
                 foreach (string fileName in fileList)
                 {
-                    string sourceFilePath = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], fileName);
+                    string sourceFilePath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], fileName);
 
-                    string destinationDirectory = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSING);
+                    string destinationDirectory = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSING);
                     string destinationFilePath = Path.Combine(destinationDirectory, fileName);
 
                     if (System.IO.File.Exists(sourceFilePath))
@@ -189,7 +189,7 @@ namespace ARMCustomAPI.Controllers
             int namePropertyIndex = headerRow.FindIndex(x => x == namePropertyNameInRow);
             List<RelDefCreation> relDefCreationList = viObjectSettings[currentVIObjectIndex].relDefCreationList;
             List<NestedProperty> nestedPropertyList = viObjectSettings[currentVIObjectIndex].nestedPropertyList;
-
+            List<VIReportSettings> viReportSettings = viObjectSettings[currentVIObjectIndex].viReportSettings;
             /*
              * START PROCESSING...
              */
@@ -350,11 +350,12 @@ namespace ARMCustomAPI.Controllers
                             {
                                 int odataCount = (int)jsonResponse["@odata.count"];
 
-                                if (odataCount > 0 && odataCount <= 1000)
+                                if (odataCount > 0)
                                 {
                                     tagOBIDList.AddRange(result.Select(x => x["OBID"].ToString()));
                                 }
-                                else if (odataCount > 1000)
+                                
+                                if (odataCount > 1000)
                                 {
                                     int apiCallCount = (int)Math.Ceiling((double)(odataCount - 1000) / 1000);
 
@@ -450,12 +451,65 @@ namespace ARMCustomAPI.Controllers
                                 failedRowCount++;
                                 failedRows.Add(dataRows[i]);                               
                                 hasFailure = true;
-                                _logger.LogWarning($"❌ Relationship creation failed for {relDef} / {relViObjectOBID} / {JsonConvert.SerializeObject(relTagOBIDList)}");
+                                _logger.LogWarning($"❌ Relationship creation failed for {relDef} / {relViObjectOBID}");
                             }
                             else
                             {
-                                _logger.LogInformation($"  🟢 Rel created {tagOBIDListToRelate.Count - 1}: {relDef} / {relViObjectOBID} / {JsonConvert.SerializeObject(relTagOBIDList)}");
+                                _logger.LogInformation($"  🟢 Rel created {tagOBIDListToRelate.Count - 1}: {relDef} / {relViObjectOBID}");
                             }
+
+                            // ADDED
+                            //if (viReportSettings.Count > 0)
+                            //{
+                            //    string viReportPropertyName = viReportSettings[0].tagPropertyName;
+                            //    int rowViPropertyIndex = headerRow.FindIndex(x => x == GetHeaderNameByPropertyUID(columnItems, viReportSettings[0].propertyName));
+                            //    string viReportPropertyProperty = dataRows[i][rowViPropertyIndex];
+
+                            //    foreach (var tagOBID in relTagOBIDList)
+                            //    {
+                            //        var responseTagUpdate = _SDxWebAPIService.UpdateTagProperty(tagOBID, viReportPropertyName, viReportPropertyProperty);
+
+                            //        if (!responseTagUpdate.IsSuccessStatusCode)
+                            //        {
+                            //            _logger.LogWarning($"❌ Tag update failed for {tagOBID} / {viReportPropertyName} / {viReportPropertyProperty}");
+                            //        }
+                            //        else
+                            //        {
+                            //            _logger.LogInformation($"  🟢 Tag updated: {tagOBID} / {viReportPropertyName} / {viReportPropertyProperty}");
+                            //        }
+                            //    }
+                            //    //const int BATCH_SIZE = 1000;
+                            //    //var totalOBIDs = relTagOBIDList;
+
+                            //    //// 총 몇 개의 배치를 보낼지 계산
+                            //    //int numBatches = (int)Math.Ceiling((double)totalOBIDs.Count / BATCH_SIZE);
+
+                            //    //// 각 배치에 대해 반복
+                            //    //for (int batchIndex = 0; batchIndex < numBatches; batchIndex++)
+                            //    //{
+                            //    //    int startIndex = batchIndex * BATCH_SIZE;
+                            //    //    int currentBatchSize = Math.Min(BATCH_SIZE, totalOBIDs.Count - startIndex);
+
+                            //    //    List<string> currentBatchOBIDs = totalOBIDs.GetRange(startIndex, currentBatchSize);
+                            //    //    try
+                            //    //    {
+                            //    //        var responseTagUpdate = _SDxWebAPIService.UpdateTagPropertyByBatch(currentBatchOBIDs, viReportPropertyName, viReportPropertyProperty);
+
+                            //    //        if (!responseTagUpdate.IsSuccessStatusCode)
+                            //    //        {
+                            //    //            _logger.LogWarning($"❌ Batch update failed for chunk starting with {currentBatchOBIDs[0]} (Batch {batchIndex + 1}/{numBatches}). Status: {responseTagUpdate.StatusCode}");
+                            //    //        }
+                            //    //        else
+                            //    //        {
+                            //    //            _logger.LogInformation($"🟢 Batch updated successfully for {currentBatchOBIDs.Count} items (Batch {batchIndex + 1}/{numBatches}).");
+                            //    //        }
+                            //    //    }
+                            //    //    catch (Exception ex)
+                            //    //    {
+                            //    //        _logger.LogError(ex, $"🚨 An error occurred during batch update for chunk starting with {currentBatchOBIDs[0]} (Batch {batchIndex + 1}/{numBatches}).");
+                            //    //    }
+                            //    //}
+                            //}
                         }
 
                         if (!hasFailure)
@@ -483,14 +537,14 @@ namespace ARMCustomAPI.Controllers
 
             if (successRowCount > 0)
             {
-                string resultExcelFilePath = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSED, "Success_" + Path.GetFileName(filePath));
+                string resultExcelFilePath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], DIRECTORY_NAME_PROCESSED, "Success_" + Path.GetFileName(filePath));
                 CreateResultExcelFile(resultExcelFilePath, headerRow, dataRows);
             }
 
 
             if (failedRowCount > 0)
             {
-                string resultExcelFilePath = Path.Combine(_configuration["ProcessViRepojrtObject:InputFileDirectory"], DIRECTORY_NAME_FAILED, Path.GetFileName(filePath));
+                string resultExcelFilePath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], DIRECTORY_NAME_FAILED, Path.GetFileName(filePath));
                 CreateResultExcelFile(resultExcelFilePath, headerRow, dataRows);
             }
 
@@ -570,7 +624,6 @@ namespace ARMCustomAPI.Controllers
             return dataRows;
         }
 
-
         private void CreateResultExcelFile(string filePath, List<string> headerRow, List<List<string>> dataRows)
         {
             _logger.LogInformation("🔵 CreateResultExcelFile Called.");
@@ -626,7 +679,7 @@ namespace ARMCustomAPI.Controllers
         {
             _logger.LogInformation("🔵 IsValidPackageName Called.");
 
-            List<string> validPackages = _configuration.GetSection("ProcessViRepojrtObject:ValidPackageNameList").Get<List<string>>();
+            List<string> validPackages = _configuration.GetSection("ProcessViReportObject:ValidPackageNameList").Get<List<string>>();
  
             string packageName = fileName.Substring(0, 4);
 

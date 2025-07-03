@@ -1,15 +1,8 @@
-﻿using DocumentFormat.OpenXml.InkML;
-using DocumentFormat.OpenXml.Office.Y2022.FeaturePropertyBag;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.IdentityModel.Tokens.Jwt;
-using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Nodes;
-using System.Threading.Tasks;
-using static Azure.Core.HttpHeader;
 
 namespace ARMCustomAPI.Services
 {
@@ -29,7 +22,7 @@ namespace ARMCustomAPI.Services
         //private const string grantType = "client_credentials";
         //private const string clientId = "SDxClient";
         //private const string clientSecret = "o#V0B9tX^azee~CFLbQDcv=xs5LFh$CkNeaxJwPl4EPKXczjXM$ISdO*$nMvC@G2";
-        //private const string scope = "E908E7E5-CB2F-4719-A087-9B3D48801C25 ingr.api";
+        //private const string scope = "F2B878D9-396A-431A-AFDD-4634B1990776 ingr.api";
 
         public static string accessToken = "";
 
@@ -209,6 +202,91 @@ namespace ARMCustomAPI.Services
             var response = client.Send(request);
             return response;
         }
+
+        public HttpResponseMessage UpdateTagProperty(string objectOBID, string propertyName, string propertyValue)
+        {
+            var client = new HttpClient();
+            var url = $"{serverUrl}/v2/SDA/Objects('{objectOBID}')";
+            var request = new HttpRequestMessage(HttpMethod.Patch, url);
+
+            request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GetAccessToken());
+            request.Headers.Add("X-Ingr-OnBehalfOf", "sdxadmin");
+            request.Headers.Add("Accept", "application/json,application/vnd.intergraph.data+json");
+            request.Headers.Add("SPFConfigUID", configUID);
+
+            var bodyData = new Dictionary<string, string>
+            {
+                { propertyName, propertyValue }
+            };
+            var jsonBody = System.Text.Json.JsonSerializer.Serialize(bodyData);
+
+            request.Content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+            var response = client.Send(request);
+            return response;
+        }
+
+        //public HttpResponseMessage UpdateTagPropertyByBatch(List<string> objectOBIDs, string propertyName, string propertyValue)
+        //{
+        //    string batchId = Guid.NewGuid().ToString();
+        //    string changesetId = Guid.NewGuid().ToString();
+
+        //    StringBuilder batchBodyBuilder = new StringBuilder();
+
+        //    batchBodyBuilder.AppendLine($"--batch_{batchId}");
+        //    batchBodyBuilder.AppendLine($"Content-Type: multipart/mixed; boundary=changeset_{changesetId}");
+        //    batchBodyBuilder.AppendLine($"Content-Transfer-Encoding: binary");
+        //    batchBodyBuilder.AppendLine();
+
+        //    int contentId = 0;
+        //    foreach (var objectOBID in objectOBIDs)
+        //    {
+        //        var patchBodyData = new Dictionary<string, string>
+        //        {
+        //            { propertyName, propertyValue }
+        //        };
+
+        //        var patchJsonBody = System.Text.Json.JsonSerializer.Serialize(patchBodyData); 
+
+        //        batchBodyBuilder.AppendLine($"--changeset_{changesetId}");
+        //        batchBodyBuilder.AppendLine($"Content-Type: application/http");
+        //        batchBodyBuilder.AppendLine($"Content-Transfer-Encoding: binary");
+        //        batchBodyBuilder.AppendLine($"Content-ID: {contentId}");
+        //        batchBodyBuilder.AppendLine(); 
+
+        //        batchBodyBuilder.AppendLine($"PATCH /v2/SDA/Objects('{objectOBID}') HTTP/1.1");
+        //        batchBodyBuilder.AppendLine($"Accept: application/vnd.intergraph.data+json");
+        //        batchBodyBuilder.AppendLine($"SPFConfigUID: {configUID}");
+        //        batchBodyBuilder.AppendLine("Content-Type: application/json");
+        //        batchBodyBuilder.AppendLine();
+        //        batchBodyBuilder.AppendLine(patchJsonBody); 
+        //        batchBodyBuilder.AppendLine();
+        //        batchBodyBuilder.AppendLine(); 
+
+        //        contentId++;
+        //    }
+        //    batchBodyBuilder.AppendLine($"--changeset_{changesetId}--");
+        //    batchBodyBuilder.AppendLine($"--batch_{batchId}--");
+        //    // 최종 배치 요청 메시지 생성
+        //    var client = new HttpClient();
+        //    var url = $"{serverUrl}/v3/$batch";
+        //    var request = new HttpRequestMessage(HttpMethod.Post, url);
+
+        //    request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GetAccessToken());
+        //    //request.Headers.Add("X-Ingr-OnBehalfOf", "sdxadmin");
+        //    //var content = new StringContent(batchBodyBuilder.ToString(), new UTF8Encoding(false));
+        //    //content.Headers.ContentType = new MediaTypeHeaderValue("multipart/mixed")
+        //    //{
+        //    //    Parameters = { new NameValueHeaderValue("boundary", $"batch_{batchId}") }
+        //    //};
+        //    //request.Content = content;
+        //    var content = new StringContent(batchBodyBuilder.ToString(), Encoding.UTF8);
+        //    content.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("multipart/mixed;boundary=" + $"batch_{batchId}");
+        //    request.Content = content;
+
+        //    var response = client.Send(request);
+        //    return response;
+        //}
 
         public HttpResponseMessage CreateRelationship(string relDef, string viObjectOBID, List<string> tagOBIDList)
         {
