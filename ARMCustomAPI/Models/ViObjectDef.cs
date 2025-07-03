@@ -10,6 +10,7 @@
         public List<Dictionary<string, string>> columnItems { get; set; } = new List<Dictionary<string, string>>();
         public List<RelDefCreation> relDefCreationList { get; set; } = new List<RelDefCreation> { };
         public List<NestedProperty> nestedPropertyList { get; set; } = new List<NestedProperty> { };
+        public List<VIReportSettings> viReportSettings { get; set; } = new List<VIReportSettings> { };
     }
 
     public class RelDefCreation
@@ -27,6 +28,7 @@
         public string excelValue { get; set; }
         public string tagPropertyUID { get; set; }
     }
+
     public class CreateRelUIDList
     {
         public string reldef { get; set; }
@@ -34,4 +36,9 @@
         public List<string> tagOBIDList { get; set; } = new List<string>();
     };
 
+    public class VIReportSettings
+    {
+        public string propertyName { get; set; }
+        public string tagPropertyName { get; set; }
+    }
 }

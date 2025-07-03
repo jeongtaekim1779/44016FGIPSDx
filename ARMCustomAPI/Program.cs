@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using ARMCustomAPI.Services._5D;
+using Serilog.Events;
 
 namespace ARMCustomAPI
 {
@@ -20,6 +21,9 @@ namespace ARMCustomAPI
             // Serilog
             Log.Logger = new LoggerConfiguration()
                                 .WriteTo.Console()
+                                .MinimumLevel.Information()
+                                .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                                .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning)
                                 .WriteTo.File("logs/app_log_.txt", rollingInterval: RollingInterval.Day)
                                 .CreateLogger();
             builder.Host.UseSerilog();
@@ -57,15 +61,17 @@ namespace ARMCustomAPI
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True");
-                options.EnableSensitiveDataLogging();
+                options.EnableSensitiveDataLogging(false);
+                options.EnableDetailedErrors(false);
             });
 
-            // 서비스 주입
+            // 서비스 주입            
             builder.Services.AddScoped<ConsistencyDataService>();   
             builder.Services.AddScoped<CompletenessDataService>();   
             builder.Services.AddScoped<AadService>();
             builder.Services.AddScoped<PbiEmbedService>();
             builder.Services.AddScoped<SDxWebAPIService>();
+            builder.Services.AddScoped<P6ActivityDataService>();
 
             #region 5D
             builder.Services.AddScoped<Civil5DDataService>();
@@ -124,10 +130,7 @@ namespace ARMCustomAPI
             }
 
             app.UseHttpsRedirection();
-
-
             app.MapControllers();
-
             app.Run();
         }
     }
