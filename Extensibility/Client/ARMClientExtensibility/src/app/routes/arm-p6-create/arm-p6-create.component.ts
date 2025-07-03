@@ -208,7 +208,7 @@ export class ARMP6CreateComponent implements OnInit {
     const allowedExtensions = ['xlsx'];
     const ext = this.getFileExtension(file);
 
-    const isValid = allowedExtensions.includes(ext);
+    const isValid = allowedExtensions.includes(ext.toLowerCase());
     if (!isValid) {
       this.clientCommunicationService.showMessage("Only XLSX files are supported.");
     }
@@ -265,8 +265,8 @@ export class ARMP6CreateComponent implements OnInit {
 
   private getFileExtension(file: File): string {
     const fileName = file.name;
-    const firstDotIndex = fileName.indexOf(".");
-    return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+    const lastDotIndex = fileName.lastIndexOf(".");
+    return lastDotIndex !== -1 ? fileName.slice(lastDotIndex + 1) : '';
   }
 
   public allData(): ExcelExportData {
