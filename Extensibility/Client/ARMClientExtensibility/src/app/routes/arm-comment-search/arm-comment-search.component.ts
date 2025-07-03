@@ -204,15 +204,35 @@ export class ARMCommentSearchComponent implements OnInit {
 
         // 4. Filtering Stage data by existing Stage data
         try {
-          const result2 = await firstValueFrom(this.getModelReviewCommentObjectCommentStage());
+          const result2 = await firstValueFrom(this.getModelReviewCommentObjectCommentStage(0));
           if (result2 && result2["value"]) {
-            const distinctStages = Array.from(
+            let distinctStages = Array.from(
               new Set(result2["value"].map(item => item.CI_ARMModelReviewCommentStage))
             );
+
+            let totalCount = result2["@odata.count"];
+            if (totalCount && totalCount > 1000) {
+              const callCount = Math.ceil((totalCount - 1000) / 1000);
+              try {
+                for (let i = 0; i < callCount; i++) {
+                  const result3 = await firstValueFrom(this.getModelReviewCommentObjectCommentStage((i + 1) * 1000));
+                  if (result3 && result3["value"]) {
+                    const newValues = result3["value"].map(item => item.CI_ARMModelReviewCommentStage);
+                    newValues.forEach(value => {
+                      if (!distinctStages.includes(value)) {
+                        distinctStages.push(value);
+                      }
+                    });
+                  }
+                }
+              } catch (error) {
+                console.error('getModelReviewCommentObjectCommentStage Error:', error);
+              }
+            }
+
             this.dataStage = this.dataStage.filter(item =>
               distinctStages.includes(item.DisplayAs)
             );
-            console.log(distinctStages);
             console.log(this.dataStage);
           }
         } catch (error) {
@@ -295,7 +315,6 @@ export class ARMCommentSearchComponent implements OnInit {
     this.setGridODataSearchFilter();
     this.clientCommunicationService.showLoadingIndicator(true);
     this.getModelReviewCommentObject(0).subscribe(async result => {
-      this.clientCommunicationService.showLoadingIndicator(false);
       if (result?.value) {
         let totalCount = result["@odata.count"];
         let _data = result["value"];
@@ -315,6 +334,7 @@ export class ARMCommentSearchComponent implements OnInit {
           }
         }
 
+        this.clientCommunicationService.showLoadingIndicator(false);
         // update boolean type true and false to Y and N
         for (let _row of _data) {
           for (let _col in _row) {
@@ -756,29 +776,53 @@ export class ARMCommentSearchComponent implements OnInit {
     } catch (error) { }
   }
 
+  // private buildViewAndMarkupURL(binzFile: any): string {
+  //   let result: string = "";
+  //   const baseURL: string = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
+
+  //   result += baseURL;
+  //   result += `apiParam1=FRAME;`;
+  //   result += `apiParam3=True;`;
+  //   result += `apiParam4=${encodeURIComponent(`ISPFDocumentRevision=SPFRevState=e1WORKING|e1CURRENT`)};`;
+  //   result += `apiParam7=CS_CopyToLocalColumnSet;`;
+  //   result += `apiParam13=IFDWTag;`;
+  //   result += `apiParam15=False;`;
+  //   result += `apiParam16=${encodeURIComponent(`CS_MarkupLayerManager`)};`;
+
+  //   result += `config=${encodeURIComponent(`["${this.contextInfoResponse.configs.create}"]`)};`;
+  //   result += `MethodOBID=${encodeURIComponent(`000ETIA`)};`;
+  //   result += `ContextObjectOBIDs=${encodeURIComponent(`["${this.selectedDocument["OBID"]}"]`)};`;
+  //   result += `data=${encodeURIComponent(`{"selectUIDs":["${this.selectedTag["UID"]}"]}`)};`;
+  //   result += `DisplayName=${encodeURIComponent(`View ${this.selectedTag["Name"]} in ${this.selectedDocument["Name"]}`)};`;
+  //   result += `file=${encodeURIComponent(`{"obid":"${binzFile["OBID"]}","name":"${binzFile["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"SPFDesignFile","queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+  //   result += `fileComposition=${encodeURIComponent(`{"obid":"${this.selectedDocument["OBID"]}","name":"${this.selectedDocument["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"FDWDocumentVersion","data":{"Description":"${this.selectedDocument["CI_Description"]}","UID":"${this.selectedDocument["UID"]}"},"queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+
+  //   return result;
+  // }
   private buildViewAndMarkupURL(binzFile: any): string {
-    let result: string = "";
-    const baseURL: string = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
+    const baseURL = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
 
-    result += baseURL;
-    result += `apiParam1=FRAME;`;
-    result += `apiParam3=True;`;
-    result += `apiParam4=${encodeURIComponent(`ISPFDocumentRevision=SPFRevState=e1WORKING|e1CURRENT`)};`;
-    result += `apiParam7=CS_CopyToLocalColumnSet;`;
-    result += `apiParam13=IFDWTag;`;
-    result += `apiParam15=False;`;
-    result += `apiParam16=${encodeURIComponent(`CS_MarkupLayerManager`)};`;
+    const config = this.contextInfoResponse.configs.create;
+    const methodOBID = "000ETIA";
+    const contextOBID = this.selectedDocument["OBID"];
+    const selectUID = this.selectedTag["UID"];
+    const fileOBID = binzFile["OBID"];
+    const fileCompositionOBID = this.selectedDocument["OBID"];
 
-    result += `config=${encodeURIComponent(`["${this.contextInfoResponse.configs.create}"]`)};`;
-    result += `MethodOBID=${encodeURIComponent(`000EXVA`)};`;
-    result += `ContextObjectOBIDs=${encodeURIComponent(`["${this.selectedDocument["OBID"]}"]`)};`;
-    result += `data=${encodeURIComponent(`{"selectUIDs":["${this.selectedTag["UID"]}"]}`)};`;
-    result += `DisplayName=${encodeURIComponent(`View ${this.selectedTag["Name"]} in ${this.selectedDocument["Name"]}`)};`;
-    result += `file=${encodeURIComponent(`{"obid":"${binzFile["OBID"]}","name":"${binzFile["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"SPFDesignFile","queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
-    result += `fileComposition=${encodeURIComponent(`{"obid":"${this.selectedDocument["OBID"]}","name":"${this.selectedDocument["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"FDWDocumentVersion","data":{"Description":"${this.selectedDocument["CI_Description"]}","UID":"${this.selectedDocument["UID"]}"},"queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+    const result =
+      baseURL +
+      `config=${encodeURIComponent(`["${config}"]`)};` +
+      `MethodOBID=${encodeURIComponent(methodOBID)};` +
+      `ContextObjectOBIDs=${encodeURIComponent(`["${contextOBID}"]`)};` +
+      `data=${encodeURIComponent(JSON.stringify({ selectUIDs: [selectUID] }))};` +
+      `ClientAPI=Navigate;` +
+      `fileOBID=${encodeURIComponent(fileOBID)};` +
+      `fileCompositionOBID=${encodeURIComponent(fileCompositionOBID)};` +
+      `fileConfig=${encodeURIComponent(config)}`;
 
     return result;
   }
+
 
   public showThumbnail(imageName: string) {
     this.openThumbnailDialog = true;
@@ -870,8 +914,8 @@ export class ARMCommentSearchComponent implements OnInit {
     return this.httpClient.get(url, {headers});
   }
 
-  private getModelReviewCommentObjectCommentStage(): Observable<any> {
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$filter=Interfaces eq 'IARMModelReviewComment'&$count=true&$top=1000&$select=CI_ARMModelReviewCommentStage`;
+  private getModelReviewCommentObjectCommentStage(skip: number): Observable<any> {
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$skip=${skip}&$filter=Interfaces eq 'IARMModelReviewComment'&$count=true&$top=1000&$select=CI_ARMModelReviewCommentStage&$orderby=LastUpdatedDate desc`;
     const headers = new HttpHeaders({
       'Accept': 'application/vnd.intergraph.columnset.CS_ARMModelReviewComment+json',
     });

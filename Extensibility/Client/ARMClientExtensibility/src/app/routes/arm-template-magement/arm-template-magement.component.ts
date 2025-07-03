@@ -505,7 +505,7 @@ export class ARMTemplateManagementComponent implements OnInit {
       const file = input.files[0];
       const fileExtension = this.getFileExtensionFromFile(file);
       input.value = '';
-      if (supportedFileExtensionList.includes(fileExtension)) {
+      if (supportedFileExtensionList.includes(fileExtension.toLowerCase())) {
         this.readExcelAndExportInvertedTemplate(file);
       } else {
         this.clientCommunicationService.showMessage("Only file in XLSX format is supported.");
@@ -515,8 +515,8 @@ export class ARMTemplateManagementComponent implements OnInit {
 
   private getFileExtensionFromFile(file: File): string {
     const fileName = file.name;
-    const firstDotIndex = fileName.indexOf(".");
-    return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+    const lastDotIndex = fileName.lastIndexOf(".");
+    return lastDotIndex !== -1 ? fileName.slice(lastDotIndex + 1) : '';
   }
 
   public async readExcelAndExportInvertedTemplate(file: File) {

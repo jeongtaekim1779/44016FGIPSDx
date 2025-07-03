@@ -159,7 +159,7 @@ export class ARMP6SearchComponent implements OnInit {
 
     const type: "TAG"|"CWP" = taskRow["TAG"] ? "TAG" : "CWP";
     const typeInterfaceName: string = type === "TAG" ? "IFDWTag" : "IARMCWP";
-    const typeRelDefName: string = type === "TAG" ? "EDG_SPFNTagToDocument" : "ARMCWPFDWTag_21";
+    const typeRelDefName: string = type === "TAG" ? "EDG_SPFNTagToDocument" : "ARMCWPFDWTag_12";
 
     const tagNameList: string [] = taskRow["TAG"].split(",").map(item => item.trim()).filter(item => item.length > 0).sort();
     const cwpNameList: string [] = taskRow["CWP_CODE"].split(",").map(item => item.trim()).filter(item => item.length > 0).sort();
@@ -224,26 +224,51 @@ export class ARMP6SearchComponent implements OnInit {
     } catch (error) { }
   }
 
+  // private buildViewAndMarkupURL(binzFile: any, objectRow: any, selectedDocVer: any): string {
+  //   let result: string = "";
+  //   const baseURL: string = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
+
+  //   result += baseURL;
+  //   result += `apiParam1=FRAME;`;
+  //   result += `apiParam3=True;`;
+  //   result += `apiParam4=${encodeURIComponent(`ISPFDocumentRevision=SPFRevState=e1WORKING|e1CURRENT`)};`;
+  //   result += `apiParam7=CS_CopyToLocalColumnSet;`;
+  //   result += `apiParam13=IFDWTag;`;
+  //   result += `apiParam15=False;`;
+  //   result += `apiParam16=${encodeURIComponent(`CS_MarkupLayerManager`)};`;
+
+  //   result += `config=${encodeURIComponent(`["${this.contextInfoResponse.configs.create}"]`)};`;
+  //   result += `MethodOBID=${encodeURIComponent(`000ETIA`)};`;
+  //   result += `ContextObjectOBIDs=${encodeURIComponent(`["${selectedDocVer["OBID"]}"]`)};`;
+  //   result += `data=${encodeURIComponent(`{"selectUIDs":["${objectRow["Tag_UID"]}"]}`)};`;
+  //   result += `DisplayName=${encodeURIComponent(`View ${objectRow["Tag_Name"]} in ${selectedDocVer["Name"]}`)};`;
+  //   result += `file=${encodeURIComponent(`{"obid":"${binzFile["OBID"]}","name":"${binzFile["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"SPFDesignFile","queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+  //   result += `fileComposition=${encodeURIComponent(`{"obid":"${selectedDocVer["OBID"]}","name":"${selectedDocVer["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"FDWDocumentVersion","data":{"Description":"${selectedDocVer["CI_Description"]}","UID":"${selectedDocVer["UID"]}"},"queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+
+  //   return result;
+  // }
+
   private buildViewAndMarkupURL(binzFile: any, objectRow: any, selectedDocVer: any): string {
-    let result: string = "";
     const baseURL: string = `${this.settingsService.settings.clientUrl}/#/viewAndMarkup;`;
 
-    result += baseURL;
-    result += `apiParam1=FRAME;`;
-    result += `apiParam3=True;`;
-    result += `apiParam4=${encodeURIComponent(`ISPFDocumentRevision=SPFRevState=e1WORKING|e1CURRENT`)};`;
-    result += `apiParam7=CS_CopyToLocalColumnSet;`;
-    result += `apiParam13=IFDWTag;`;
-    result += `apiParam15=False;`;
-    result += `apiParam16=${encodeURIComponent(`CS_MarkupLayerManager`)};`;
+    const config = this.contextInfoResponse.configs.create;
+    const methodOBID = "000ETIA";
+    const contextOBID = selectedDocVer["OBID"];
+    const selectUID = objectRow["Tag_UID"];
+    const fileOBID = binzFile["OBID"];
+    const fileCompositionOBID = selectedDocVer["OBID"];
 
-    result += `config=${encodeURIComponent(`["${this.contextInfoResponse.configs.create}"]`)};`;
-    result += `MethodOBID=${encodeURIComponent(`000EXVA`)};`;
-    result += `ContextObjectOBIDs=${encodeURIComponent(`["${selectedDocVer["OBID"]}"]`)};`;
-    result += `data=${encodeURIComponent(`{"selectUIDs":["${objectRow["Tag_UID"]}"]}`)};`;
-    result += `DisplayName=${encodeURIComponent(`View ${objectRow["Tag_Name"]} in ${selectedDocVer["Name"]}`)};`;
-    result += `file=${encodeURIComponent(`{"obid":"${binzFile["OBID"]}","name":"${binzFile["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"SPFDesignFile","queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
-    result += `fileComposition=${encodeURIComponent(`{"obid":"${selectedDocVer["OBID"]}","name":"${selectedDocVer["Name"]}","config":"${this.contextInfoResponse.configs.create}","entityType":"FDWDocumentVersion","data":{"Description":"${selectedDocVer["CI_Description"]}","UID":"${selectedDocVer["UID"]}"},"queryContextConfig":"${this.contextInfoResponse.configs.create}"}`)};`;
+    const result = [
+      baseURL,
+      `config=${encodeURIComponent(`["${config}"]`)}`,
+      `MethodOBID=${encodeURIComponent(methodOBID)}`,
+      `ContextObjectOBIDs=${encodeURIComponent(`["${contextOBID}"]`)}`,
+      `data=${encodeURIComponent(JSON.stringify({ selectUIDs: [selectUID] }))}`,
+      `ClientAPI=Navigate`,
+      `fileOBID=${encodeURIComponent(fileOBID)}`,
+      `fileCompositionOBID=${encodeURIComponent(fileCompositionOBID)}`,
+      `fileConfig=${encodeURIComponent(config)}`
+    ].join(";");
 
     return result;
   }
@@ -266,7 +291,7 @@ export class ARMP6SearchComponent implements OnInit {
     const filterQuery = `Interfaces eq '${interfaceName}' and (${filterValues})`;
     const encodedFilter = encodeURIComponent(filterQuery);
 
-    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$top=1000&$count=true&$filter=${encodedFilter}&$expand=${relDefName}`;
+    const url = `${this.settingsService.settings.serverUrl}/v2/SDA/Objects?$top=1000&$count=true&$filter=${encodedFilter}&$expand=${relDefName}($top=1000)`;
     const headers = new HttpHeaders({
       "spfconfiguid": this.contextInfoResponse.configs.create
     });

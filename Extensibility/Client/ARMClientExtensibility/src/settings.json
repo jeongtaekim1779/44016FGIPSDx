@@ -130,7 +130,7 @@
       "columnSetName": "ARM5DPiping",
       "namePropertyDef": "ARM5DObjPipingCategories",
       "relDefCreationList": [
-        { "reldef": "ARM5DPipingFDWTag", "viObjectClassDefName": "ARM5DObjectPiping", "tagPropertyUID": "ARMWBS", "viObjectPropertyNameForTagValue": "ARM5DObjPipingCategories" }
+        { "reldef": "ARM5DPipingFDWTag", "viObjectClassDefName": "ARM5DObjectPiping", "tagPropertyUID": "ARMBookNo", "viObjectPropertyNameForTagValue": "ARM5DObjPipingBookNo" }
       ],
       "nestedPropertyList": [],
       "viReportSettings": [{ "propertyName": "ARM5DObjPipingCategories", "tagPropertyName": "ARMTag5DObjPipingCategories" }]

@@ -244,7 +244,7 @@ export class ARMLoadObjectComponent implements OnInit {
       const file = input.files[0];
       const fileExtension = this.getFileExtension(file);
       input.value = '';
-      if (this.supportedFileExtensionList.includes(fileExtension)) {
+      if (this.supportedFileExtensionList.includes(fileExtension.toLowerCase())) {
         this.readExcelFile(file);
       } else {
         this.clientCommunicationService.showMessage("Only file in XLSX format is supported.");
@@ -467,26 +467,26 @@ export class ARMLoadObjectComponent implements OnInit {
         } catch (error) { }
 
         // 3. Update Tag Property for VI Report
-        if (viReportSettings.length > 0) {
-          const viReportPropertyName: string = this.selectedFile.viReportSettings[0].tagPropertyName;
-          let viReportPropertyValue: string = gridRow[this.selectedFile.viReportSettings[0].propertyName];
-          // for nested
-          if (!viReportPropertyValue) viReportPropertyValue = targetVIObject[this.selectedFile.viReportSettings[0].propertyName];
+        // if (viReportSettings.length > 0) {
+        //   const viReportPropertyName: string = this.selectedFile.viReportSettings[0].tagPropertyName;
+        //   let viReportPropertyValue: string = gridRow[this.selectedFile.viReportSettings[0].propertyName];
+        //   // for nested
+        //   if (!viReportPropertyValue) viReportPropertyValue = targetVIObject[this.selectedFile.viReportSettings[0].propertyName];
 
-          try {
-            const BATCH_SIZE = 1000;
-            const totalOBIDs = createRelOBIDList;
-            const numBatches = Math.ceil(totalOBIDs.length / BATCH_SIZE);
-            for (let i = 0; i < numBatches; i++) {
-              const startIndex = i * BATCH_SIZE;
-              const endIndex = Math.min(startIndex + BATCH_SIZE, totalOBIDs.length);
-              const currentBatchOBIDs = totalOBIDs.slice(startIndex, endIndex);
-              const resultTag = await firstValueFrom(this.updateTagPropertyByBatch(currentBatchOBIDs, viReportPropertyName, viReportPropertyValue));
-            }
-          } catch (error) {
-            console.error(error);
-          }
-        }
+        //   try {
+        //     const BATCH_SIZE = 1000;
+        //     const totalOBIDs = createRelOBIDList;
+        //     const numBatches = Math.ceil(totalOBIDs.length / BATCH_SIZE);
+        //     for (let i = 0; i < numBatches; i++) {
+        //       const startIndex = i * BATCH_SIZE;
+        //       const endIndex = Math.min(startIndex + BATCH_SIZE, totalOBIDs.length);
+        //       const currentBatchOBIDs = totalOBIDs.slice(startIndex, endIndex);
+        //       const resultTag = await firstValueFrom(this.updateTagPropertyByBatch(currentBatchOBIDs, viReportPropertyName, viReportPropertyValue));
+        //     }
+        //   } catch (error) {
+        //     console.error(error);
+        //   }
+        // }
 
         gridRow["columnResultRelCreated"] = "Success"
         gridRow["columnResultMessage"] = `${successRelReatedCount} tag relations created`;
@@ -676,8 +676,8 @@ export class ARMLoadObjectComponent implements OnInit {
 
   private getFileExtension(file: File): string {
     const fileName = file.name;
-    const firstDotIndex = fileName.indexOf(".");
-    return firstDotIndex !== -1 ? fileName.slice(firstDotIndex + 1) : '';
+    const lastDotIndex = fileName.lastIndexOf(".");
+    return lastDotIndex !== -1 ? fileName.slice(lastDotIndex + 1) : '';
   }
 
   public getConfigs(): Observable<any> {
