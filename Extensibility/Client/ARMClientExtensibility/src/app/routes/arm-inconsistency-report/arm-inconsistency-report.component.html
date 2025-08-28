@@ -22,7 +22,24 @@
         </div>
     </div>
     <div style="margin-top: 24px; margin-bottom: 12px; flex-direction: column; flex: 40; overflow-y: auto;">
-        <span class="title-span">{{ titleGrid }}</span>
+        <div style="display: flex; flex-direction: row; justify-content: space-between;">
+            <span class="title-span">{{ titleGrid }}</span>
+            <div style="display: flex; gap: 16px; align-items: center; font-family: sans-serif; font-size: 13px; background: #fffdcd82; margin: 8px; padding: 0 10px;">
+                <div style="display: flex; align-items: center;">
+                  <div style="width: 16px; height: 16px; background-color: #2ECC71; border-radius: 3px; margin-right: 6px;"></div>
+                  <span>&ge; 90</span>
+                </div>
+                <div style="display: flex; align-items: center;">
+                  <div style="width: 16px; height: 16px; background-color: #F1C40F; border-radius: 3px; margin-right: 6px;"></div>
+                  <span>&ge; 70 and &lt; 90</span>
+                </div>
+                <div style="display: flex; align-items: center;">
+                  <div style="width: 16px; height: 16px; background-color: #e74c3ca3; border-radius: 3px; margin-right: 6px;"></div>
+                  <span>&lt; 70</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Tag Consistency Grid -->
         <kendo-grid #grid="kendoGrid"
             class="tag-grid"
