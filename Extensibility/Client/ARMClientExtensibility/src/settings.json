@@ -8,7 +8,7 @@
     "ignoreSPIDDisciplineList": [ "Electrical", "Civil", "Architecture" ]
   },
   "discipline5DObject": {
-    "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical"]
+    "discipline5DObjectList": ["Civil", "Steel Structure", "Mechanical", "Piping"]
   },
   "_comment2": "****** objects settings for VI report objects ******",
   "viObjectDefs": [
@@ -50,7 +50,7 @@
     },
     {
       "objectName": "PO",
-      "allowUpdate": true,
+      "allowUpdate": false,
       "classDefName" : "ARMPOComponent",
       "columnSetName": "ARMPOComponent",
       "namePropertyDef": "ARMPOIndexMRPO",

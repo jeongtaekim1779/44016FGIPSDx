@@ -21,7 +21,7 @@ namespace ARMCustomAPI.Services._5D
 
             try
             {
-                await DeleteAllMechanical5DDataAsync();
+                await DeleteAllMechanical5DDataAsync(config);
                 await DeleteAllMechanical5DTagRelDataAsync(config);
                 await DeleteAllMechanical5DChartDataAsync(config);
 
@@ -69,9 +69,9 @@ namespace ARMCustomAPI.Services._5D
         #endregion
 
         #region Private Methods
-        public async Task DeleteAllMechanical5DDataAsync()
+        public async Task DeleteAllMechanical5DDataAsync(string config)
         {
-            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_5D_MECHANICAL");
+            await _dbContext.Database.ExecuteSqlRawAsync(string.Format("DELETE FROM FGIP_5D_MECHANICAL WHERE CONFIG = '{0}'", config));
         }
 
         public async Task DeleteAllMechanical5DTagRelDataAsync(string config)

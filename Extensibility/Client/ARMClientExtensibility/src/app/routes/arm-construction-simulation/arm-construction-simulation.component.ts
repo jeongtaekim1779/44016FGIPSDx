@@ -16,6 +16,7 @@ export class ARMConstructionSimulationComponent implements OnInit {
   private contextInfoResponse: IContextInfo;
 
   public fileName: string = "";
+  public isLoading = true;
 
   constructor(
     private clientCommunicationService: ClientCommunicationService,
@@ -52,5 +53,13 @@ export class ARMConstructionSimulationComponent implements OnInit {
 
   onVideoError(event: Event) {
     console.error('Video error:', event);
+  }
+
+  onLoaded() {
+    this.isLoading = false;
+  }
+
+  onWaiting() {
+    this.isLoading = true;
   }
 }
