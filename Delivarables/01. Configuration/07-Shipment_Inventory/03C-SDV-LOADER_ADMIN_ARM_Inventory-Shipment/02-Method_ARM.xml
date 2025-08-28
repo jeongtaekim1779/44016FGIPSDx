@@ -1,0 +1,97 @@
+<Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+<SPFMethod>
+<IObject UID="MTH_ARMSDALoad_Inventory" Name="ARMSDALoad_Inventory" Description="ARM Load Inventory" ContainerID="ARM.ADMIN"/>
+<ISPFMethod SPFAvailableinDesktop="True" SPFCascadeName="FSGroup11" SPFArgument1="SDALoaderClassificationClassDef" SPFArgument2="True" SPFArgument3="LDRC_ARMShipment" SPFArgument4="ISDALoaderClass" SPFArgument5="ARM Inventorys Loader" SPFArgument6="SPFDesignFile~SPFFileComposition~PROMPT" SPFArgument8="HEX Loader Workflow" SPFArgument12="1" SPFArgument13="False" SPFArgument14="False" SPFArgument15="False"/>
+<ISPFGUIDisplay SPFGUIDisplayAs="ARM Inventory Load"/>
+<ISPFAdminItem/>
+<ISPFSubscribableItem/></SPFMethod>
+<Rel>
+<IRel DefUID="SPFClientAPIMethods" UID1="C_CreateClassObjAndLoad" UID2="MTH_ARMSDALoad_Inventory"/>
+<IObject UID="C_CreateClassObjAndLoad.MTH_ARMSDALoad_Inventory"/></Rel>
+<Rel>
+<IRel DefUID="SPFMethodCondition" UID1="MTH_ARMSDALoad_Inventory" UID2="CND_IsCreateConfigLevel1Or2"/>
+<IObject UID="MTH_ARMSDALoad_Inventory.CND_IsCreateConfigLevel1Or2"/></Rel>
+<SPFMethod>
+<IObject UID="MTH_ARMSDALoad_Shipment" Name="ARMSDALoad_Shipment" Description="ARM Load Shipment" ContainerID="ARM.ADMIN"/>
+<ISPFMethod SPFAvailableinDesktop="True" SPFCascadeName="FSGroup11" SPFArgument1="SDALoaderClassificationClassDef" SPFArgument2="True" SPFArgument3="LDRC_ARMShipment" SPFArgument4="ISDALoaderClass" SPFArgument5="ARM Shipment Loader" SPFArgument6="SPFDesignFile~SPFFileComposition~PROMPT" SPFArgument8="HEX Loader Workflow" SPFArgument12="1" SPFArgument13="False" SPFArgument14="False" SPFArgument15="False"/>
+<ISPFGUIDisplay SPFGUIDisplayAs="ARM Shipment Load"/>
+<ISPFAdminItem/>
+<ISPFSubscribableItem/></SPFMethod>
+<Rel>
+<IRel DefUID="SPFClientAPIMethods" UID1="C_CreateClassObjAndLoad" UID2="MTH_ARMSDALoad_Shipment"/>
+<IObject UID="C_CreateClassObjAndLoad.MTH_ARMSDALoad_Shipment"/></Rel>
+<Rel>
+<IRel DefUID="SPFMethodCondition" UID1="MTH_ARMSDALoad_Shipment" UID2="CND_IsCreateConfigLevel1Or2"/>
+<IObject UID="MTH_ARMSDALoad_Shipment.CND_IsCreateConfigLevel1Or2"/></Rel>
+<Rel>
+<IRel DefUID="SPFAccessGroupMethod" UID1="MAG_SDxAdministrator" UID2="MTH_ARMSDALoad_Inventory"/>
+<IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Inventory" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAccessGroupMethod" UID1="MAG_ClientAdmin" UID2="MTH_ARMSDALoad_Inventory"/>
+<IObject UID="MAG_ClientAdmin.MTH_ARMSDALoad_Inventory" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAccessGroupMethod" UID1="MAG_SDxAdministrator" UID2="MTH_ARMSDALoad_Shipment"/>
+<IObject UID="MAG_SDxAdministrator.MTH_ARMSDALoad_Shipment" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAccessGroupMethod" UID1="MAG_ClientAdmin" UID2="MTH_ARMSDALoad_Shipment"/>
+<IObject UID="MAG_ClientAdmin.MTH_ARMSDALoad_Shipment" ContainerID="ARM.ADMIN"/></Rel>
+<SPFAPIEntryPoint>
+<IObject UID="SAEP_ARMInventoryEntryPoint" Name="ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/>
+<ISPFAPIEntryPoint SPFAPIEPRedirectToSearch="True" SPFAPIEPSetName="ARMInventorys" SPFAPIEPSingleName="ARMInventory"/>
+<ISPFAdminItem/>
+<ISPFGUIDisplay SPFGUIDisplayAs="Inventory"/>
+<ISPFAPIEntryPointUI SPFAPIEPUIHomePageGroup="FSGroup20"/></SPFAPIEntryPoint>
+<SPFAPIEntryPoint>
+<IObject UID="SAEP_ARMShipmentEntrypoint" Name="ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/>
+<ISPFAPIEntryPoint SPFAPIEPRedirectToSearch="True" SPFAPIEPSetName="ARMShipments" SPFAPIEPSingleName="ARMShipment"/>
+<ISPFAdminItem/>
+<ISPFGUIDisplay SPFGUIDisplayAs="Shipment"/>
+<ISPFAPIEntryPointUI SPFAPIEPUIHomePageGroup="FSGroup30"/></SPFAPIEntryPoint>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointInterfaceDef" UID1="SAEP_ARMInventoryEntryPoint" UID2="IARMInventory"/>
+<IObject UID="SAEP_ARMInventoryEntryPoint.IARMInventory" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointInterfaceDef" UID1="SAEP_ARMShipmentEntrypoint" UID2="IARMShipment"/>
+<IObject UID="SAEP_ARMShipmentEntrypoint.IARMShipment" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_SEP" UID2="SAEP_ARMInventoryEntryPoint"/>
+<IObject UID="SAEG_SEP.SAEP_ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_DASH" UID2="SAEP_ARMInventoryEntryPoint"/>
+<IObject UID="SAEG_DASH.SAEP_ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_XMBL" UID2="SAEP_ARMInventoryEntryPoint"/>
+<IObject UID="SAEG_XMBL.SAEP_ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_SDA" UID2="SAEP_ARMInventoryEntryPoint"/>
+<IObject UID="SAEG_SDA.SAEP_ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_SEP" UID2="SAEP_ARMShipmentEntrypoint"/>
+<IObject UID="SAEG_SEP.SAEP_ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_DASH" UID2="SAEP_ARMShipmentEntrypoint"/>
+<IObject UID="SAEG_DASH.SAEP_ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_XMBL" UID2="SAEP_ARMShipmentEntrypoint"/>
+<IObject UID="SAEG_XMBL.SAEP_ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointGroupEntryPoint" UID1="SAEG_SDA" UID2="SAEP_ARMShipmentEntrypoint"/>
+<IObject UID="SAEG_SDA.SAEP_ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointColumnSet" UID1="SAEP_ARMInventoryEntryPoint" UID2="CS_ARMInventoryColumnSet"/>
+<IObject UID="SAEP_ARMInventoryEntryPoint.CS_ARMInventoryColumnSet" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointColumnSet" UID1="SAEP_ARMShipmentEntrypoint" UID2="CS_ARMShipmentColumnset"/>
+<IObject UID="SAEP_ARMShipmentEntrypoint.CS_ARMShipmentColumnset" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointAccessGroup" UID1="SAEP_ARMInventoryEntryPoint" UID2="MAG_SDxAdministrator"/>
+<IObject UID="SAEP_ARMInventoryEntryPoint.MAG_SDxAdministrator" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointAccessGroup" UID1="SAEP_ARMInventoryEntryPoint" UID2="MAG_ClientAdmin"/>
+<IObject UID="SAEP_ARMInventoryEntryPoint.MAG_ClientAdmin" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointAccessGroup" UID1="SAEP_ARMShipmentEntrypoint" UID2="MAG_SDxAdministrator"/>
+<IObject UID="SAEP_ARMShipmentEntrypoint.MAG_SDxAdministrator" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFAPIEntryPointAccessGroup" UID1="SAEP_ARMShipmentEntrypoint" UID2="MAG_ClientAdmin"/>
+<IObject UID="SAEP_ARMShipmentEntrypoint.MAG_ClientAdmin" ContainerID="ARM.ADMIN"/></Rel></Container>

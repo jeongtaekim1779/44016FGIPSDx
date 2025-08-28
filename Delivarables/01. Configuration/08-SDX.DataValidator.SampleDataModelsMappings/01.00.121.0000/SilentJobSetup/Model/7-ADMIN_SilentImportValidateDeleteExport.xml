@@ -1,0 +1,643 @@
+<Container CompSchema="SPFAdminComponent" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="VTL.SilentImportValidateDeleteExportWorkflow" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" >
+  <Rel>
+    <IObject UID="119f9485-da12-4ad9-bfc8-9e9f11fca3d1" Name="InterfaceDef" Description="" />
+    <IRel UID1="IVTLJob" DefUID="SPFInterfaceDefWorkflowTemplate" UID2="cad3767f-bc90-434e-bea0-299f6fa3330e" />
+  </Rel>
+  <Rel>
+    <IObject UID="db5cb89b-5cef-430c-bb7c-abeda3599eb2" Name="FailureStep" Description="" />
+    <IRel UID1="47d2da54-1945-4e38-b372-3511d54c1537" DefUID="SPFWorkflowStepFailureStep" UID2="e9048b87-35c9-4094-b40a-f33b7c35bad9" />
+  </Rel>
+  <Rel>
+    <IObject UID="5a880389-c3a1-4640-a641-2c5c3e1f75c3" Name="Step Class" Description="" />
+    <IRel UID1="bc0503e3-7c49-49d7-9cad-2d84bee911b1" DefUID="SPFStepDefStepClass" UID2="a867ff16-5a38-476b-96fb-9939b2be4111" />
+  </Rel>
+  <Rel>
+    <IObject UID="ac9a1ff0-0546-4931-87c7-dc0ac87682b3" Name="SuccessStep" Description="" />
+    <IRel UID1="70e69ebb-3a50-424e-a92c-870d5b63906f" DefUID="SPFWorkflowStepSuccessStep" UID2="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" />
+  </Rel>
+  <Rel>
+    <IObject UID="27843538-63d7-401a-a5c3-8a5d1a967e6d" Name="Success Status" Description="" />
+    <IRel UID1="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" DefUID="SPFWorkflowStepSuccessStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="93fb955e-9143-421a-9740-92202dba6f05" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" OrderValue="14000" />
+  </Rel>
+  <Rel>
+    <IObject UID="c1cbce1d-a87a-4901-ab71-7821eab64967" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="98ed0d9c-7d1b-4f2c-988e-674bb6827e62" Name="Success Status" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepSuccessStatus" UID2="ce1d4030-017a-474f-83e1-fa25ec5a044c" />
+  </Rel>
+  <Rel>
+    <IObject UID="f81da605-dda1-44da-8e62-66ea4a813083" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" OrderValue="15000" />
+  </Rel>
+  <Rel>
+    <IObject UID="950c576e-4a76-467a-8c3c-ecf6a19b7271" Name="Success Status" Description="" />
+    <IRel UID1="f1d540e3-b3a5-4f0a-b64e-5d964acac056" DefUID="SPFWorkflowStepSuccessStatus" UID2="fc423c2e-748f-4227-9c75-321619660118" />
+  </Rel>
+  <Rel>
+    <IObject UID="9c260e7b-7307-4ada-8276-ed8bcc44b679" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="fb9dbf9b-513f-408e-9ecb-d34091efbe25" OrderValue="3000" />
+  </Rel>
+  <Rel>
+    <IObject UID="a304f32f-94d0-4acc-b0e0-d557b76725da" Name="Failure Status" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepFailureStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="4bdbe32f-00ca-4893-bb50-e27dbcef386b" Name="FailureStep" Description="" />
+    <IRel UID1="31e6d220-cd52-45c5-b073-5b0350a7dda3" DefUID="SPFWorkflowStepFailureStep" UID2="7ee72e0f-38bd-4fe1-a758-f910c086997b" />
+  </Rel>
+  <Rel>
+    <IObject UID="c38797be-2cd5-4109-b526-a53f0ab797b8" Name="Step Def" Description="" />
+    <IRel UID1="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" DefUID="SPFWorkflowStepStepDef" UID2="540298e8-fe1d-4b6c-87d5-46ff4015148c" />
+  </Rel>
+  <Rel>
+    <IObject UID="84c01c29-4cca-422c-ab16-fdaebd288dd5" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="e9048b87-35c9-4094-b40a-f33b7c35bad9" OrderValue="7000" />
+  </Rel>
+  <Rel>
+    <IObject UID="12155011-0ad0-4f39-9983-d32b85964bef" Name="SuccessStep" Description="" />
+    <IRel UID1="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" DefUID="SPFWorkflowStepSuccessStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="c0f64fd2-965a-4aa3-97b6-357d416c1aa5" Name="SuccessStep" Description="" />
+    <IRel UID1="fb9dbf9b-513f-408e-9ecb-d34091efbe25" DefUID="SPFWorkflowStepSuccessStep" UID2="31e6d220-cd52-45c5-b073-5b0350a7dda3" />
+  </Rel>
+  <Rel>
+    <IObject UID="e9a394ca-3f6c-411c-955a-3207b4eddb81" Name="RFR" Description="" />
+    <IRel UID1="13bbcbd7-516a-415d-90bd-096fff5f0eec" DefUID="SPFRecipientRFR" UID2="RFR_W" />
+  </Rel>
+  <Rel>
+    <IObject UID="a0dd8d61-3f7a-4a33-8ffd-a722d5bef4fd" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="47d2da54-1945-4e38-b372-3511d54c1537" OrderValue="6000" />
+  </Rel>
+  <Rel>
+    <IObject UID="46cbae7d-dad9-44db-8c07-40d1e1b5ac0b" Name="SuccessStep" Description="" />
+    <IRel UID1="31e6d220-cd52-45c5-b073-5b0350a7dda3" DefUID="SPFWorkflowStepSuccessStep" UID2="47d2da54-1945-4e38-b372-3511d54c1537" />
+  </Rel>
+  <Rel>
+    <IObject UID="845516e6-0f2a-4b6a-bade-27f7a6451b6d" Name="Step Def" Description="" />
+    <IRel UID1="e7d8c966-7f9e-4c45-9240-a43643308a85" DefUID="SPFWorkflowStepStepDef" UID2="STP_InfoAssign" />
+  </Rel>
+  <Rel>
+    <IObject UID="f3c3b7e6-f690-4145-ba76-ceed06b1cbc6" Name="RFR" Description="" />
+    <IRel UID1="f106da30-100e-4024-b922-729dae4f50b4" DefUID="SPFRecipientRFR" UID2="RFR_I" />
+  </Rel>
+  <Rel>
+    <IObject UID="ce20b436-e1b8-4cb0-9f66-fdbd923c57a4" Name="Success Status" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepSuccessStatus" UID2="63a40ab2-66b8-4983-b841-1b53a0a7bfd3" />
+  </Rel>
+  <Rel>
+    <IObject UID="2e68af7d-2480-4704-b601-ed738920cb50" Name="SuccessStep" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepSuccessStep" UID2="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" />
+  </Rel>
+  <Rel>
+    <IObject UID="a45b7c3c-d3d6-48a0-80e2-b7c1bee6bec8" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" OrderValue="10000" />
+  </Rel>
+  <Rel>
+    <IObject UID="d09954ec-0ca0-460f-9baa-aad657fbe056" Name="Step Def" Description="" />
+    <IRel UID1="70e69ebb-3a50-424e-a92c-870d5b63906f" DefUID="SPFWorkflowStepStepDef" UID2="dfdb4a76-cf10-41b0-8e6e-f67671d55d17" />
+  </Rel>
+  <Rel>
+    <IObject UID="55ffed72-d6e3-4932-b638-48f5c07c6efd" Name="SuccessStep" Description="" />
+    <IRel UID1="e83f82fd-90ed-42cb-ae6d-283ade236f0a" DefUID="SPFWorkflowStepSuccessStep" UID2="fb9dbf9b-513f-408e-9ecb-d34091efbe25" />
+  </Rel>
+  <Rel>
+    <IObject UID="2eac776c-ab6d-4579-bb9c-700043570aa1" Name="Step Def" Description="" />
+    <IRel UID1="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" DefUID="SPFWorkflowStepStepDef" UID2="STP_InfoAssign" />
+  </Rel>
+  <Rel>
+    <IObject UID="9dffe052-405f-4188-964e-1444d851b444" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="2d897cf1-8408-4d95-878f-30a15cad1dba" OrderValue="9000" />
+  </Rel>
+  <Rel>
+    <IObject UID="00235e41-6d00-4cb2-bfe4-d28953c0c73c" Name="Step Def" Description="" />
+    <IRel UID1="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" DefUID="SPFWorkflowStepStepDef" UID2="a5838391-5bb8-4c5d-932d-2d33a3052d37" />
+  </Rel>
+  <Rel>
+    <IObject UID="3cdb17e9-0285-4b43-8d02-c035f71cd38b" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="e83f82fd-90ed-42cb-ae6d-283ade236f0a" OrderValue="2000" />
+  </Rel>
+  <Rel>
+    <IObject UID="9478f8e1-84bf-487e-9c48-358afa29ce61" Name="FailureStep" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepFailureStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="9e669cbf-059e-4443-9647-15ba455685b9" Name="RFR" Description="" />
+    <IRel UID1="1bb7d60b-b0c2-48d4-89db-7bbf3eb7ddbb" DefUID="SPFRecipientRFR" UID2="RFR_W" />
+  </Rel>
+  <Rel>
+    <IObject UID="92e5a087-b25b-49b1-bc87-d4b1d5cf425b" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="7beb06a8-b69a-4e50-b94e-e0c596030fa3" OrderValue="11000" />
+  </Rel>
+  <Rel>
+    <IObject UID="2dafbac5-1586-4137-ad29-0152fed0dc73" Name="SuccessStep" Description="" />
+    <IRel UID1="f1d540e3-b3a5-4f0a-b64e-5d964acac056" DefUID="SPFWorkflowStepSuccessStep" UID2="e83f82fd-90ed-42cb-ae6d-283ade236f0a" />
+  </Rel>
+  <Rel>
+    <IObject UID="b9bc2e25-ea24-4ae5-98a5-f67b317827f7" Name="RFR" Description="" />
+    <IRel UID1="bda2e607-4233-41dc-a447-b8db4c265b82" DefUID="SPFRecipientRFR" UID2="RFR_W" />
+  </Rel>
+  <Rel>
+    <IObject UID="886e7c9a-b7f3-4b4b-b681-3a3a0babb98a" Name="FailureStep" Description="" />
+    <IRel UID1="f1d540e3-b3a5-4f0a-b64e-5d964acac056" DefUID="SPFWorkflowStepFailureStep" UID2="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" />
+  </Rel>
+  <Rel>
+    <IObject UID="90d83cc4-e5c8-4abf-bc92-8a2f4da9a67b" Name="ReassignToParticipant" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowReassignToUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="6d333089-7642-4e8b-8548-774744d8081a" Name="Participant" Description="" />
+    <IRel UID1="1bb7d60b-b0c2-48d4-89db-7bbf3eb7ddbb" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="e405aa8c-3b48-4741-b4fd-f48a544faaa4" Name="Failure Status" Description="" />
+    <IRel UID1="fb9dbf9b-513f-408e-9ecb-d34091efbe25" DefUID="SPFWorkflowStepFailureStatus" UID2="3d4b855e-aaf6-4256-846e-fd59169a6406" /> 
+  </Rel>
+  <Rel>
+    <IObject UID="cd343a51-e71b-4225-bc9d-f1d49923c4c3" Name="Success Status" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepSuccessStatus" UID2="4eb1ded5-979f-4eff-8992-8099f96ff3d3" />
+  </Rel>
+  <Rel>
+    <IObject UID="ba2a169b-0784-44cc-8591-f41cf4b0a40a" Name="Step Def" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepStepDef" UID2="STP_Implement" />
+  </Rel>
+  <Rel>
+    <IObject UID="a7e00e96-7a40-4e64-8e5a-8a88d335a62d" Name="Participant" Description="" />
+    <IRel UID1="564efbcb-46c9-4234-8131-0f2f1a1c978e" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="67df10d4-3681-4d89-bb74-06b1bbce4ccb" Name="Step Recipient" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepStepRecipient" UID2="13bbcbd7-516a-415d-90bd-096fff5f0eec" />
+  </Rel>
+  <Rel>
+    <IObject UID="cfad02b0-eb39-4a3a-87b2-cc0c365c8799" Name="Step Recipient" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepStepRecipient" UID2="bda2e607-4233-41dc-a447-b8db4c265b82" />
+  </Rel>
+  <Rel>
+    <IObject UID="17667276-f2f3-4bd9-a823-38f2c55b7abc" Name="SuccessStep" Description="" />
+    <IRel UID1="e7d8c966-7f9e-4c45-9240-a43643308a85" DefUID="SPFWorkflowStepSuccessStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="7d1a5f4e-8567-494a-820b-8dce26a5fce8" Name="Step Def" Description="" />
+    <IRel UID1="fb9dbf9b-513f-408e-9ecb-d34091efbe25" DefUID="SPFWorkflowStepStepDef" UID2="67509bce-7870-4b4d-b51e-ba856518e68f" />
+  </Rel>
+  <Rel>
+    <IObject UID="e87e05a2-f0fa-478f-89a4-e8a158da7fb1" Name="Success Status" Description="" />
+    <IRel UID1="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" DefUID="SPFWorkflowStepSuccessStatus" UID2="8eac0069-7a91-494e-a39a-899bf1e0f67d" />
+  </Rel>
+  <Rel>
+    <IObject UID="556d8736-2f6b-4e2f-b6e6-7a3460cf1c14" Name="Success Status" Description="" />
+    <IRel UID1="e83f82fd-90ed-42cb-ae6d-283ade236f0a" DefUID="SPFWorkflowStepSuccessStatus" UID2="f828dd69-2470-4daa-8f7a-03eb133d3fd6" />
+  </Rel>
+  <Rel>
+    <IObject UID="cae4b321-b2d1-4be5-bb35-59c52c0e946d" Name="Step Def" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepStepDef" UID2="STP_Implement" />
+  </Rel>
+  <Rel>
+    <IObject UID="fb9e9b2b-db2f-4a72-b458-c4d5e1525248" Name="Success Status" Description="" />
+    <IRel UID1="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" DefUID="SPFWorkflowStepSuccessStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="bfb58a48-5724-4315-94ca-d656403f39f4" Name="Step Type" Description="" />
+    <IRel UID1="a867ff16-5a38-476b-96fb-9939b2be4111" DefUID="SPFStepClassStepType" UID2="WST_P" />
+  </Rel>
+  <Rel>
+    <IObject UID="ebf4c8ab-fa7f-4154-9e89-8e07de0394b9" Name="Participant" Description="" />
+    <IRel UID1="bda2e607-4233-41dc-a447-b8db4c265b82" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="bfc6cc6f-c4a9-493b-9a3d-8a60f6afef6a" Name="SuccessStep" Description="" />
+    <IRel UID1="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" DefUID="SPFWorkflowStepSuccessStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="17b9da61-7a87-4bff-b3cb-aa58737fa625" Name="Failure Status" Description="" />
+    <IRel UID1="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" DefUID="SPFWorkflowStepFailureStatus" UID2="1eacf5dd-408b-4a84-8b0a-b7d1356d3108" />
+  </Rel>
+  <Rel>
+    <IObject UID="e7b7c025-759a-4816-b708-e70dc16bd48d" Name="Step Def" Description="" />
+    <IRel UID1="44575205-169b-428b-bc61-a482b8aaed21" DefUID="SPFWorkflowStepStepDef" UID2="dda4a204-e25e-41fd-b958-268044dc9395" />
+  </Rel>
+  <Rel>
+    <IObject UID="ba259061-c8c1-4d73-a7f1-8db08ed38df2" Name="SuccessStep" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepSuccessStep" UID2="70e69ebb-3a50-424e-a92c-870d5b63906f" />
+  </Rel>
+  <Rel>
+    <IObject UID="aa1a4203-3dce-4ebc-93a7-8dedca9e4992" Name="Step Recipient" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepStepRecipient" UID2="1bb7d60b-b0c2-48d4-89db-7bbf3eb7ddbb" />
+  </Rel>
+  <Rel>
+    <IObject UID="19823358-1b24-4b84-9eb2-d1060d6a5633" Name="Participant" Description="" />
+    <IRel UID1="f106da30-100e-4024-b922-729dae4f50b4" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="e550fa8c-52a7-4989-bd08-15ad48271efb" Name="Step Def" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepStepDef" UID2="STP_Implement" />
+  </Rel>
+  <Rel>
+    <IObject UID="3d068286-9f38-41f1-b916-3aef18ae15b1" Name="Participant" Description="" />
+    <IRel UID1="34560a29-d4a5-4696-b556-23c695be40f4" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="4b9324e3-1300-49c2-84cf-e746264202ce" Name="Success Status" Description="" />
+    <IRel UID1="47d2da54-1945-4e38-b372-3511d54c1537" DefUID="SPFWorkflowStepSuccessStatus" UID2="0e729c56-1e40-457f-b275-483f4d729aa5" />
+  </Rel>
+  <Rel>
+    <IObject UID="871babf9-13a1-4917-bd65-0961555453fe" Name="Success Status" Description="" />
+    <IRel UID1="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" DefUID="SPFWorkflowStepSuccessStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="953be8e3-fc2f-4750-a472-9cc1009c0233" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="f1d540e3-b3a5-4f0a-b64e-5d964acac056" OrderValue="1000" />
+  </Rel>
+  <Rel>
+    <IObject UID="e4535f69-645b-4b29-b886-e7238ff88f68" Name="FailureStep" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepFailureStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="30db4933-9234-4bb5-8660-8e7cefce61f5" Name="Success Status" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepSuccessStatus" UID2="63a40ab2-66b8-4983-b841-1b53a0a7bfd3" />
+  </Rel>
+  <Rel>
+    <IObject UID="27df9593-7a7a-4fef-b35e-768033377968" Name="FailureStep" Description="" />
+    <IRel UID1="70e69ebb-3a50-424e-a92c-870d5b63906f" DefUID="SPFWorkflowStepFailureStep" UID2="2d897cf1-8408-4d95-878f-30a15cad1dba" />
+  </Rel>
+  <Rel>
+    <IObject UID="2487106e-f05b-4575-8a92-08f6798a4030" Name="SuccessStep" Description="" />
+    <IRel UID1="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" DefUID="SPFWorkflowStepSuccessStep" UID2="f1d540e3-b3a5-4f0a-b64e-5d964acac056" />
+  </Rel>
+  <Rel>
+    <IObject UID="d54eb766-559c-4d0a-9d24-a71f43251c45" Name="Step Def" Description="" />
+    <IRel UID1="47d2da54-1945-4e38-b372-3511d54c1537" DefUID="SPFWorkflowStepStepDef" UID2="bc0503e3-7c49-49d7-9cad-2d84bee911b1" />
+  </Rel>
+  <Rel>
+    <IObject UID="c3139483-8151-4317-9437-64cd8f16ca4d" Name="Failure Status" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepFailureStatus" UID2="92e7388e-2d09-4012-bc50-ec84b44da00f" />
+  </Rel>
+  <Rel>
+    <IObject UID="f9627021-c76b-4f56-af7e-568062c8e23b" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="31e6d220-cd52-45c5-b073-5b0350a7dda3" OrderValue="5000" />
+  </Rel>
+  <Rel>
+    <IObject UID="41578165-ef80-47b0-bb7e-52938f7dfb48" Name="RFR" Description="" />
+    <IRel UID1="564efbcb-46c9-4234-8131-0f2f1a1c978e" DefUID="SPFRecipientRFR" UID2="RFR_I" />
+  </Rel>
+  <Rel>
+    <IObject UID="6ced117c-6dce-4ed7-adad-1409afa4e5e3" Name="Step Def" Description="" />
+    <IRel UID1="31e6d220-cd52-45c5-b073-5b0350a7dda3" DefUID="SPFWorkflowStepStepDef" UID2="4c22cb45-016a-4a34-8760-4021240dd4bc" />
+  </Rel>
+  <Rel>
+    <IObject UID="a2bd32b4-716e-4195-bf18-45037ce72788" Name="Participant" Description="" />
+    <IRel UID1="1231d841-f08e-4842-aef8-37135eb795dd" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="7204fe1f-6abb-4604-a7e8-12cea5cd63d1" Name="RFR" Description="" />
+    <IRel UID1="1231d841-f08e-4842-aef8-37135eb795dd" DefUID="SPFRecipientRFR" UID2="RFR_W" />
+  </Rel>
+  <Rel>
+    <IObject UID="92806120-8ef0-42a1-b8df-0a19b393b70d" Name="Success Status" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepSuccessStatus" UID2="4eb1ded5-979f-4eff-8992-8099f96ff3d3" />
+  </Rel>
+  <Rel>
+    <IObject UID="d1a320ef-bc67-45d1-afab-a04c35190b20" Name="First Step" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowFirstStep" UID2="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" />
+  </Rel>
+  <Rel>
+    <IObject UID="1a3ea1db-36d7-48e7-8c97-6df202bb9240" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="e7d8c966-7f9e-4c45-9240-a43643308a85" OrderValue="16000" />
+  </Rel>
+  <Rel>
+    <IObject UID="0e9d9efc-531a-4e86-ac5c-ce37769c3357" Name="FailureStep" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepFailureStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="9cf43b18-a7b1-4992-9784-d2ffe3af0522" Name="Failure Status" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepFailureStatus" UID2="9644eff6-c4d0-47cb-9183-e0a04e93b69f" />
+  </Rel>
+  <Rel>
+    <IObject UID="1e987d38-a939-4ef8-9d40-54c24cebcd22" Name="Failure Status" Description="" />
+    <IRel UID1="e83f82fd-90ed-42cb-ae6d-283ade236f0a" DefUID="SPFWorkflowStepFailureStatus" UID2="4f94aa80-436a-4dcd-8023-e6eb9696de46" />
+  </Rel>
+  <Rel>
+    <IObject UID="69f436c2-b045-4e41-a934-0cf105475e87" Name="FailureStep" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepFailureStep" UID2="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" />
+  </Rel>
+  <Rel>
+    <IObject UID="c3298a9b-f41b-442a-ae6d-4d8565f42a84" Name="Step Recipient" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepStepRecipient" UID2="1231d841-f08e-4842-aef8-37135eb795dd" />
+  </Rel>
+  <Rel>
+    <IObject UID="7abc5510-23f2-49c8-9f01-0293a4b530f2" Name="Step Def" Description="" />
+    <IRel UID1="e9048b87-35c9-4094-b40a-f33b7c35bad9" DefUID="SPFWorkflowStepStepDef" UID2="STP_Approve" />
+  </Rel>
+  <Rel>
+    <IObject UID="3735e757-0527-4954-b1de-c4f498c253db" Name="Failure Status" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepFailureStatus" UID2="9644eff6-c4d0-47cb-9183-e0a04e93b69f" />
+  </Rel>
+  <Rel>
+    <IObject UID="23970dc2-920a-4be3-af8d-49eee27ac802" Name="Success Status" Description="" />
+    <IRel UID1="fb9dbf9b-513f-408e-9ecb-d34091efbe25" DefUID="SPFWorkflowStepSuccessStatus" UID2="63a40ab2-66b8-4983-b841-1b53a0a7bfd3" />
+  </Rel>
+  <Rel>
+    <IObject UID="7acc2e1a-1aac-4b9e-b519-0e13cb860168" Name="SuccessStep" Description="" />
+    <IRel UID1="2d897cf1-8408-4d95-878f-30a15cad1dba" DefUID="SPFWorkflowStepSuccessStep" UID2="70e69ebb-3a50-424e-a92c-870d5b63906f" />
+  </Rel>
+  <Rel>
+    <IObject UID="626f8657-92ed-4e9a-be9a-c9a377f279dc" Name="Failure Status" Description="" />
+    <IRel UID1="70e69ebb-3a50-424e-a92c-870d5b63906f" DefUID="SPFWorkflowStepFailureStatus" UID2="3d042d58-9c76-4cb3-87a7-ce6c5d5960ba" />
+  </Rel>
+  <Rel>
+    <IObject UID="076a6dac-9a2d-46b6-8640-c96e2646616a" Name="Success Status" Description="" />
+    <IRel UID1="e7d8c966-7f9e-4c45-9240-a43643308a85" DefUID="SPFWorkflowStepSuccessStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="73419ee1-1f87-4b10-9fc7-9f5a10a26e89" Name="SuccessStep" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepSuccessStep" UID2="31e6d220-cd52-45c5-b073-5b0350a7dda3" />
+  </Rel>
+  <Rel>
+    <IObject UID="22402c37-572b-4d1f-ab30-35b1e4c685c5" Name="FailureStep" Description="" />
+    <IRel UID1="7beb06a8-b69a-4e50-b94e-e0c596030fa3" DefUID="SPFWorkflowStepFailureStep" UID2="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" />
+  </Rel>
+  <Rel>
+    <IObject UID="fb3ecbc0-8218-45a9-ba21-31d6ae883bc9" Name="Failure Status" Description="" />
+    <IRel UID1="f1d540e3-b3a5-4f0a-b64e-5d964acac056" DefUID="SPFWorkflowStepFailureStatus" UID2="b246cab0-4268-4d84-b4d7-ab712df0bcde" />
+  </Rel>
+  <Rel>
+    <IObject UID="1bc44cc2-03f0-4f53-8b40-c6683ae70704" Name="Success Status" Description="" />
+    <IRel UID1="70e69ebb-3a50-424e-a92c-870d5b63906f" DefUID="SPFWorkflowStepSuccessStatus" UID2="ce1d4030-017a-474f-83e1-fa25ec5a044c" />
+  </Rel>
+  <Rel>
+    <IObject UID="46024651-9c3a-4470-a8e9-16e6d029d437" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="70e69ebb-3a50-424e-a92c-870d5b63906f" OrderValue="8000" />
+  </Rel>
+  <Rel>
+    <IObject UID="b5fee627-c8c8-4695-8fa7-131fa3c51cb0" Name="Participant" Description="" />
+    <IRel UID1="13bbcbd7-516a-415d-90bd-096fff5f0eec" DefUID="SPFRecipientUser" UID2="ABUSR_Submitter" />
+  </Rel>
+  <Rel>
+    <IObject UID="7a9af73d-46a6-4bad-b741-288e27ae08f2" Name="Step Recipient" Description="" />
+    <IRel UID1="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" DefUID="SPFWorkflowStepStepRecipient" UID2="f106da30-100e-4024-b922-729dae4f50b4" />
+  </Rel>
+  <Rel>
+    <IObject UID="6aa80928-315d-47b6-960a-c3eba82577b8" Name="SuccessStep" Description="" />
+    <IRel UID1="47d2da54-1945-4e38-b372-3511d54c1537" DefUID="SPFWorkflowStepSuccessStep" UID2="70e69ebb-3a50-424e-a92c-870d5b63906f" />
+  </Rel>
+  <Rel>
+    <IObject UID="b0839997-d6d6-43a7-a177-436409f2b1aa" Name="FailureStep" Description="" />
+    <IRel UID1="e83f82fd-90ed-42cb-ae6d-283ade236f0a" DefUID="SPFWorkflowStepFailureStep" UID2="e7d8c966-7f9e-4c45-9240-a43643308a85" />
+  </Rel>
+  <Rel>
+    <IObject UID="8d4abc47-950c-4208-8f35-0af4e887533e" Name="Success Status" Description="" />
+    <IRel UID1="31e6d220-cd52-45c5-b073-5b0350a7dda3" DefUID="SPFWorkflowStepSuccessStatus" UID2="63a40ab2-66b8-4983-b841-1b53a0a7bfd3" />
+  </Rel>
+  <Rel>
+    <IObject UID="0be84ab7-d15a-4cf8-8bee-b14cedd96678" Name="FailureStep" Description="" />
+    <IRel UID1="fb9dbf9b-513f-408e-9ecb-d34091efbe25" DefUID="SPFWorkflowStepFailureStep" UID2="6d6558c2-209b-46a1-81db-e32794476d2c" />
+  </Rel>
+  <Rel>
+    <IObject UID="19bd9532-88cf-4fe1-9023-c45400ba0320" Name="SuccessStep" Description="" />
+    <IRel UID1="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" DefUID="SPFWorkflowStepSuccessStep" UID2="44575205-169b-428b-bc61-a482b8aaed21" />
+  </Rel>
+  <Rel>
+    <IObject UID="97c79091-fc5a-4fae-af63-f93ea4aefbb8" Name="Step Def" Description="" />
+    <IRel UID1="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" DefUID="SPFWorkflowStepStepDef" UID2="fd17f204-3d57-4de6-a623-39026cb45404" />
+  </Rel>
+  <Rel>
+    <IObject UID="03edcebb-579d-479e-80b7-7f6e4a45944d" Name="Failure Status" Description="" />
+    <IRel UID1="31e6d220-cd52-45c5-b073-5b0350a7dda3" DefUID="SPFWorkflowStepFailureStatus" UID2="d958e8ab-49c0-4a1b-961f-4462d0465dc8" />
+  </Rel>
+  <Rel>
+    <IObject UID="6f3a6331-b870-4fde-a73e-d0181180913b" Name="Step Def" Description="" />
+    <IRel UID1="e83f82fd-90ed-42cb-ae6d-283ade236f0a" DefUID="SPFWorkflowStepStepDef" UID2="3e0346a7-9f3b-4682-8f5a-505d9dd877d9" />
+  </Rel>
+  <Rel>
+    <IObject UID="97d9412b-caa0-46fc-b490-f4a98b4daaf3" Name="Step Recipient" Description="" />
+    <IRel UID1="e7d8c966-7f9e-4c45-9240-a43643308a85" DefUID="SPFWorkflowStepStepRecipient" UID2="564efbcb-46c9-4234-8131-0f2f1a1c978e" />
+  </Rel>
+  <Rel>
+    <IObject UID="c1e3af1b-dbdc-4402-b08f-8eb70901fcdb" Name="RFR" Description="" />
+    <IRel UID1="34560a29-d4a5-4696-b556-23c695be40f4" DefUID="SPFRecipientRFR" UID2="RFR_W" />
+  </Rel>
+  <Rel>
+    <IObject UID="18baee5f-f43c-4af1-91b5-38630e9d3c23" Name="FailureStep" Description="" />
+    <IRel UID1="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" DefUID="SPFWorkflowStepFailureStep" UID2="7beb06a8-b69a-4e50-b94e-e0c596030fa3" />
+  </Rel>
+  <Rel>
+    <IObject UID="dce35d6f-87e9-41ca-ae5c-a6ac55d4baa6" Name="Step Def" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepStepDef" UID2="STP_Approve" />
+  </Rel>
+  <Rel>
+    <IObject UID="10be6de5-22ff-4207-9ee2-acc930e2fecb" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" OrderValue="13000" />
+  </Rel>
+  <Rel>
+    <IObject UID="5543bab8-4b5b-40ce-9fcd-1927e72e435a" Name="Failure Status" Description="" />
+    <IRel UID1="47d2da54-1945-4e38-b372-3511d54c1537" DefUID="SPFWorkflowStepFailureStatus" UID2="4f2b853b-940c-4ca7-b99c-5eab0e5924e4" />
+  </Rel>
+  <Rel>
+    <IObject UID="c58dcab7-8644-44de-835f-fc21586d8989" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="7ee72e0f-38bd-4fe1-a758-f910c086997b" OrderValue="12000" />
+  </Rel>
+  <Rel>
+    <IObject UID="44c7b08c-f3c4-4fcb-9373-68e0d9019744" Name="SuccessStep" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepSuccessStep" UID2="31e6d220-cd52-45c5-b073-5b0350a7dda3" />
+  </Rel>
+  <Rel>
+    <IObject UID="f33b54e9-0a96-4d60-ab2b-487a5696710a" Name="Failure Status" Description="" />
+    <IRel UID1="6d6558c2-209b-46a1-81db-e32794476d2c" DefUID="SPFWorkflowStepFailureStatus" UID2="fc7a091b-bad0-498d-b1c6-35d3e035bf97" />
+  </Rel>
+  <Rel>
+    <IObject UID="c0b01a35-a990-4d0f-b655-7a6f62f53ee5" Name="Step Def" Description="" />
+    <IRel UID1="f1d540e3-b3a5-4f0a-b64e-5d964acac056" DefUID="SPFWorkflowStepStepDef" UID2="b2cf37aa-de7e-4625-8212-4e2c51b30878" />
+  </Rel>
+  <Rel>
+    <IObject UID="81431267-b326-4bd9-81e8-efd6bf1fe7ff" Name="Step Recipient" Description="" />
+    <IRel UID1="7ee72e0f-38bd-4fe1-a758-f910c086997b" DefUID="SPFWorkflowStepStepRecipient" UID2="34560a29-d4a5-4696-b556-23c695be40f4" />
+  </Rel>
+  <Rel>
+    <IObject UID="fb1c417c-e2c9-4937-ba63-091581a74fc2" Name="WorkflowStep" Description="" />
+    <IRel UID1="cad3767f-bc90-434e-bea0-299f6fa3330e" DefUID="SPFWorkflowWorkflowStep" UID2="6d6558c2-209b-46a1-81db-e32794476d2c" OrderValue="4000" />
+  </Rel>
+  <SPFStepDef>
+    <IObject UID="bc0503e3-7c49-49d7-9cad-2d84bee911b1" Name="ImplicitDeleteErrorCheck" Description="" />
+    <ISPFAdminItem />
+    <ISPFStepDef />
+  </SPFStepDef>
+  <SPFStepDefClass>
+    <IObject UID="a867ff16-5a38-476b-96fb-9939b2be4111" Name="RunVTLImplicitDeleteErrorCheck" Description="" />
+    <ISPFAdminItem />
+    <ISPFStepDefClass SPFProcessClassName="ImplicitDeleteErrorCheck" />
+  </SPFStepDefClass>
+  <SPFWorkflow>
+    <IObject UID="cad3767f-bc90-434e-bea0-299f6fa3330e" Name="Silent Import Validate Delete Export" Description="" />
+    <ISPFAdminItem />
+    <ISPFWorkflowTemplate />
+    <ISPFWorkflowPrimary />
+    <ISPFWorkflow />
+    <ISPFSubscribableItem />
+  </SPFWorkflow>
+  <SPFWorkflowStep>
+    <IObject UID="70e69ebb-3a50-424e-a92c-870d5b63906f" Name="ImplicitDelete" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="8b9f17b7-f4b8-4b61-8848-4368b9fe436e" Name="TargetCleanUp" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="7beb06a8-b69a-4e50-b94e-e0c596030fa3" Name="Correct and Re-Export" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerStep" SPFStepGroupAssignInd="OneUserPerStep" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="e83f82fd-90ed-42cb-ae6d-283ade236f0a" Name="Validation" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="2d897cf1-8408-4d95-878f-30a15cad1dba" Name="Correct and Re-Run Deletes" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerStep" SPFStepGroupAssignInd="OneUserPerStep" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="e7d8c966-7f9e-4c45-9240-a43643308a85" Name="A Validation Error Has Occurred" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerRole" SPFStepGroupAssignInd="OneUserPerRole" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="31e6d220-cd52-45c5-b073-5b0350a7dda3" Name="ImplicitDeleteReport" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="6d6558c2-209b-46a1-81db-e32794476d2c" Name="Review Validation Report" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerStep" SPFStepGroupAssignInd="OneUserPerStep" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="7ee72e0f-38bd-4fe1-a758-f910c086997b" Name="Correct and Re-Run Delete Report" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerStep" SPFStepGroupAssignInd="OneUserPerStep" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="fe6197b2-f72c-45d2-b1ea-7ee0504476d7" Name="Export" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="e9048b87-35c9-4094-b40a-f33b7c35bad9" Name="Review Delete Report" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="AllRecipients" SPFStepGroupAssignInd="AllRecipients" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="f1d540e3-b3a5-4f0a-b64e-5d964acac056" Name="Import" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="fb9dbf9b-513f-408e-9ecb-d34091efbe25" Name="Validation Error Check" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="44575205-169b-428b-bc61-a482b8aaed21" Name="StageCleanUp" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="e6b24d4e-93a0-4ed6-b514-11f4dcd62740" Name="An Import Error Has Occurred" Description="" />
+    <ISPFWorkflowStep SPFStepGroupAcknowlInd="OneUserPerRole" SPFStepGroupAssignInd="OneUserPerRole" />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="b6fac50c-6aa4-48aa-8f4c-6e2c2a412d61" Name="Submit For Import" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStep>
+    <IObject UID="47d2da54-1945-4e38-b372-3511d54c1537" Name="ImplicitDelete Error Check" Description="" />
+    <ISPFWorkflowStep />
+    <ISPFWorkflowTemplateStep />
+    <ISPFAdminItem />
+    <ISPFWorkflowStepPrimary />
+  </SPFWorkflowStep>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="f106da30-100e-4024-b922-729dae4f50b4" Name="SubmitterInformation Only" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="13bbcbd7-516a-415d-90bd-096fff5f0eec" Name="SubmitterWork Assigned" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="564efbcb-46c9-4234-8131-0f2f1a1c978e" Name="SubmitterInformation Only" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="34560a29-d4a5-4696-b556-23c695be40f4" Name="SubmitterWork Assigned" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="1231d841-f08e-4842-aef8-37135eb795dd" Name="SubmitterWork Assigned" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="1bb7d60b-b0c2-48d4-89db-7bbf3eb7ddbb" Name="SubmitterWork Assigned" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepRecipient>
+    <IObject UID="bda2e607-4233-41dc-a447-b8db4c265b82" Name="SubmitterWork Assigned" Description="" />
+    <ISPFWorkflowStepRecipient SPFWFSRActionInBox="True" />
+    <ISPFRecipient SPFRecipientFormat="" />
+  </SPFWorkflowStepRecipient>
+  <SPFWorkflowStepStatus>
+    <IObject UID="0e729c56-1e40-457f-b275-483f4d729aa5" Name="Implicit Delete Error Check Processing" Description="Implicit delete error check processing" />
+    <ISPFWorkflowStepStatus />
+    <ISPFAdminItem />
+  </SPFWorkflowStepStatus>
+</Container>

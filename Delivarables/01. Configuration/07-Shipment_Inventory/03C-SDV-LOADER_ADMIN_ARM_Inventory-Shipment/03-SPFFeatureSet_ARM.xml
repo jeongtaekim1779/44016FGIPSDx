@@ -1,0 +1,19 @@
+<Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+<SPFFeatureSet>
+<IObject UID="FS_ARMMaterialManagement" Name="ARMMaterialManagement" ContainerID="ARM.ADMIN"/>
+<ISPFFeatureSet SPFFeatureSetSortOrder="105" SPFFeatureSetImageURL="report"/>
+<ISPFSubscribableItem/>
+<ISPFAdminItem/>
+<ISPFGUIDisplay SPFGUIDisplayAs="Material Management"/></SPFFeatureSet>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_ARMMaterialManagement" UID2="MTH_ARMSDALoad_Inventory" OrderValue="10"/>
+<IObject UID="FS_ARMMaterialManagement.MTH_ARMSDALoad_Inventory" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_ARMMaterialManagement" UID2="MTH_ARMSDALoad_Shipment" OrderValue="20"/>
+<IObject UID="FS_ARMMaterialManagement.MTH_ARMSDALoad_Shipment" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetEntryPoints" UID1="FS_ARMMaterialManagement" UID2="SAEP_ARMInventoryEntryPoint"/>
+<IObject UID="FS_ARMMaterialManagement.SAEP_ARMInventoryEntryPoint" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetEntryPoints" UID1="FS_ARMMaterialManagement" UID2="SAEP_ARMShipmentEntrypoint"/>
+<IObject UID="FS_ARMMaterialManagement.SAEP_ARMShipmentEntrypoint" ContainerID="ARM.ADMIN"/></Rel></Container>

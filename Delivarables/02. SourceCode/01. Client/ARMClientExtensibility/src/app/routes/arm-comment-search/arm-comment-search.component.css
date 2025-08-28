@@ -1,0 +1,124 @@
+.title-span {
+  display: inline-block;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  color: #626880;
+}
+
+.k-input {
+  height: 28px;
+}
+
+.k-label {
+  width: 160px;
+}
+
+.k-filter-row {
+  height: 30px !important;
+}
+
+.k-filter-row td {
+  padding: 4px !important;
+}
+
+.kendogridfiltercell {
+  padding: 2px;
+}
+
+.k-button {
+  font-family: Roboto, sans-serif !important;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  gap: 4px;
+  height: 28px;
+}
+
+.k-dropdownlist,
+.k-dropdownlist:hover,
+.k-dropdownlist:focus,
+.k-dropdownlist:active,
+.k-dropdownlist:focus-within {
+  height: 28px;
+  background-color: white;
+  border-color: #D3D3D4;
+}
+
+.search-label {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  align-items: center;
+  color: #333;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 2px 14px;
+  font-family: Roboto, sans-serif;
+  min-width: 250px;
+}
+
+.tag-grid {
+  overflow-y: hidden;
+}
+
+.tag-grid-single-header {
+  text-align: center;
+  background-color: #F2F5F7;
+  justify-content: center;
+  align-content: center;
+}
+
+.tag-grid-multi-header {
+  text-align: center;
+  background-color: #b4d8e757 ;
+  justify-content: center;
+  align-content: center;
+}
+
+.tag-grid-multi-header2 {
+  text-align: center;
+  background-color: #F1F8E9;
+  justify-content: center;
+  align-content: center;
+}
+
+.k-grid .k-grid-content-locked,
+.k-grid .k-grid-header-locked,
+.k-grid .k-grid-header-locked .k-header,
+.k-grid .k-grid-content-locked td, .k-grid .k-grid-content-locked .k-table-td {
+  border-color: var(--kendo-color-border, rgba(33, 37, 41, .13)) !important;
+}
+
+.k-toolbar-md {
+  padding: 4px;
+}
+
+td span {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-left: 5px;
+}
+
+/* dialog */
+.k-window-title {
+  font-size: 14px;
+}
+
+.k-dialog-titlebar, kendo-window-titlebar {
+  height: 20px;
+}
+
+/* thumbnail */
+.thumbnail {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+/* pager dropdownlist*/
+.k-pager-sm .k-pager-sizes .k-dropdown-list, .k-pager-sm .k-pager-sizes .k-dropdown, .k-pager-sm .k-pager-sizes .k-dropdownlist, .k-pager-sm .k-pager-sizes>select {
+  width: 85px;
+}

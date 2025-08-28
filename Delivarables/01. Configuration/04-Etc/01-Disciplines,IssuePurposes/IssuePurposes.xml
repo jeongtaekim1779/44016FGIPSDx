@@ -1,0 +1,63 @@
+<Container>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFP" Name="IFP" Description="Issue for Preliminary" />
+    <ISPFDisplayOverride NameOverride="IFP" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="10" />
+  </SDAPrgIssuePurpose>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFI" Name="IFI" Description="Issue for Information" />
+    <ISPFDisplayOverride NameOverride="IFI" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="20" />
+  </SDAPrgIssuePurpose>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFR" Name="IFR" Description="Issued for Review" />
+    <ISPFDisplayOverride NameOverride="IFR" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="30" />
+  </SDAPrgIssuePurpose>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFD" Name="IFD" Description="Issued for Design" />
+    <ISPFDisplayOverride NameOverride="IFD" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="40" />
+  </SDAPrgIssuePurpose>
+  
+  <SDAPrgIssuePurpose>  
+    <IObject UID="PIP_IFA" Name="IFA" Description="Issue for Approval" />
+    <ISPFDisplayOverride NameOverride="IFA" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="50" />
+  </SDAPrgIssuePurpose>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFC" Name="IFC" Description="Issued for Construction" />
+    <ISPFDisplayOverride NameOverride="IFC" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="60" />
+  </SDAPrgIssuePurpose>
+  
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_IFCM" Name="IFCM" Description="Issue for Commissioning" />
+    <ISPFDisplayOverride NameOverride="IFCM" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="70" />
+  </SDAPrgIssuePurpose>
+
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_AS-BUILT" Name="AS-BUILT" Description="Issued for As-Built" />
+    <ISPFDisplayOverride NameOverride="AS-BUILT" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="80" />
+  </SDAPrgIssuePurpose>
+  
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_TOP" Name="TOP" Description="Turn-over Package" />
+    <ISPFDisplayOverride NameOverride="TOP" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="90" />
+  </SDAPrgIssuePurpose>
+  
+  <SDAPrgIssuePurpose>
+    <IObject UID="PIP_Final" Name="Final" Description="Issued for Final" />
+    <ISPFDisplayOverride NameOverride="Final" />
+    <ISDAPrgIssuePurpose SDAIssuePurposeSequence="100" />
+  </SDAPrgIssuePurpose>
+
+</Container>

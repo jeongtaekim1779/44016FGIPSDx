@@ -1,0 +1,9 @@
+<LoadFiles StopOnFirstError="True">
+  <File Name=".\1-SCHEMA_VTLJobCreationScheduler.xml"/>
+  <File Name=".\2-ADMIN_VTLJobCreationScheduler.xml"/>
+  <File Name=".\3-ADMIN_VTLJobCreationSchedulerGenerateForm.xml"/>
+  <File Name=".\4-ADMIN_VTLJobCreationSchedulerFormFieldsUpdate.xml"/>
+  <File Name=".\5-ADMIN_SilentImportValidateExport.xml"/>
+  <File Name=".\6-ADMIN_SilentImportValidateExportDeleteJob.xml"/>
+  <File Name=".\7-ADMIN_SilentImportValidateDeleteExport.xml"/>
+ </LoadFiles> 

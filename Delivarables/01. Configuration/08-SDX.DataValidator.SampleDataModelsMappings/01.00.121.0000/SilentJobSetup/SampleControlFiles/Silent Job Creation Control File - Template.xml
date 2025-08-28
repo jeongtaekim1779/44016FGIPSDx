@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Job_Creation_Information xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <User_Name></User_Name>
+  <StartDateTime Value="" Format="" TimeZone=""/>
+  <Jobs>
+    <Job>
+      <Job_Description></Job_Description>
+      <Job_Definition_Name></Job_Definition_Name>
+      <Target_System_for_Validation></Target_System_for_Validation>
+      <Target_Systems_for_Export>
+        <Target_System>
+          <Name></Name>
+        </Target_System>
+      </Target_Systems_for_Export>
+      <Target_System_Configuration></Target_System_Configuration>
+	    <Suppress_ENS></Suppress_ENS>
+      <Import_Definitions_And_Files>
+        <Import_Definition>
+          <Name></Name>
+          <Files_to_Import>
+            <File>
+              <File_Path></File_Path>
+              <Has_Headers></Has_Headers>
+			  <Prompted_Values>
+				<Prompted_Value>
+					<Column_Name></Column_Name>
+					<Value></Value>
+				</Prompted_Value>
+			  </Prompted_Values>
+            </File>
+          </Files_to_Import>
+        </Import_Definition>
+      </Import_Definitions_And_Files>
+    </Job>
+  </Jobs>
+</Job_Creation_Information>

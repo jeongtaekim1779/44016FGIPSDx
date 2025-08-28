@@ -1,0 +1,8 @@
+<Container IObject_ContainerID="VTL.VTLJobCreationScheduler" CompSchema="SPFAdminComponent" Scope="Data" SoftwareVersion="05.02.00.18" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+ <SPFGenerateFormInstruction>
+	<IObject UID="Instruction_GenForm-VTLJobCreationScheduler" Name="GenForm-VTLJobCreationScheduler" />
+	<IRefObject RefClass="ClassDef" RefUID="VTLJobCreationScheduler" />
+	<IInstruction />
+	<ISPFGenerateFormInstruction />
+  </SPFGenerateFormInstruction>
+</Container>
