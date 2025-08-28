@@ -1,0 +1,109 @@
+<Container IObject_ContainerID="VTL.VTLJobCreationScheduler" CompSchema="MetaSchema" Scope="Schema" SoftwareVersion="05.00.00.0013" IsValidated="True" MetaSchemaExtensions="SCHEMA_SchemaComponentCodedExtensions.xml%SCHEMA_SchemaComponentCodedExtensionsFixes.xml%SCHEMA_SchemaComponentDisplayNameFixes.xml%SCHEMA_SchemaComponentFixes.xml%SCHEMA_SchemaComponentExtensions.xml" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" SDECIMAL=".">
+  <ClassDef>
+    <IObject UID="VTLJobCreationScheduler" Name="VTLJobCreationScheduler" Description="Scheduler to create VTL jobs using the control files from the control files location" />
+    <ISPFClassDefExt />
+    <ISchemaObj DisplayName="VTLJobCreationScheduler" />
+    <IClassDef />
+  </ClassDef>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.IObject" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="True" DefUID="Realizes" UID2="IObject" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.ISPFAdminItem" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="True" DefUID="Realizes" UID2="ISPFAdminItem" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="Componentization.VTLJobCreationScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="SPFAdminComponent" IsRequired="False" DefUID="Componentization" UID2="VTLJobCreationScheduler" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="ModelClass.VTLJobCreationScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="AdminModel" IsRequired="False" DefUID="ModelClass" UID2="VTLJobCreationScheduler" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="Instantiates.VTLJobCreationScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="SchemaCompFactory" IsRequired="False" DefUID="Instantiates" UID2="VTLJobCreationScheduler" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.ISPFScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="True" DefUID="Realizes" UID2="ISPFScheduler" OrderValue="50" />
+  </Rel>
+  <InterfaceDef>
+    <IObject UID="IVTLJobCreationSchedulerPI" Name="IVTLJobCreationSchedulerPI" Description="VTL create job scheduler primary interface" />
+    <IEnumMetadata />
+    <IInterfaceDef />
+    <IInterfaceRole InterfaceIcon="" />
+    <ISchemaObj DisplayName="VTL Create Job Scheduler Primary" />
+    <IPropCategory />
+  </InterfaceDef>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.IVTLJobCreationSchedulerPI.PI" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="False" DefUID="PrimaryInterface" UID2="IVTLJobCreationSchedulerPI" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.IVTLJobCreationSchedulerPI" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="True" DefUID="Realizes" UID2="IVTLJobCreationSchedulerPI" OrderValue="1" />
+  </Rel>
+  <InterfaceDef>
+    <IObject UID="IVTLJobCreationScheduler" Name="IVTLJobCreationScheduler" Description="VTL create job scheduler interface" />
+    <IEnumMetadata />
+    <IInterfaceDef />
+    <IInterfaceRole InterfaceIcon="" />
+    <ISchemaObj DisplayName="VTL Create Job Scheduler" />
+    <IPropCategory />
+  </InterfaceDef>
+  <Rel>
+    <IObject UID="VTLJobCreationScheduler.IVTLJobCreationScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLJobCreationScheduler" IsRequired="True" DefUID="Realizes" UID2="IVTLJobCreationScheduler" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="IVTLJobCreationSchedulerPI.IVTLJobCreationScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="IVTLJobCreationSchedulerPI" IsRequired="False" DefUID="Implies" UID2="IVTLJobCreationScheduler" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="IVTLJobCreationScheduler.Implies.ISPFScheduler" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="IVTLJobCreationScheduler" IsRequired="False" DefUID="Implies" UID2="ISPFScheduler" OrderValue="0" />
+  </Rel>
+  <PropertyDef>
+    <IObject UID="VTLControlFilesLocation" Name="VTLControlFilesLocation" Description="" />
+    <IPropertyDef />
+    <ISchemaObj DisplayName="Control files location" />
+  </PropertyDef>
+  <Rel>
+    <IObject UID="VTLControlFilesLocation.string" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLControlFilesLocation" IsRequired="False" DefUID="ScopedBy" UID2="string" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="IVTLJobCreationScheduler.VTLControlFilesLocation" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="IVTLJobCreationScheduler" IsRequired="False" DefUID="Exposes" UID2="VTLControlFilesLocation" OrderValue="0" />
+  </Rel>
+  <PropertyDef>
+    <IObject UID="VTLAllowMissingImportDefsInJobDef" Name="VTLAllowMissingImportDefsInJobDef" Description="When set to True, logs a warning message in the control file and continues processing of the silent job, even if the specified import definition in the control file is not associated with the job definition" />
+    <IPropertyDef />
+    <ISchemaObj DisplayName="Allow import definitions missing in the job definition" />
+  </PropertyDef>
+  <Rel>
+    <IObject UID="VTLAllowMissingImportDefsInJobDef.string" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="VTLAllowMissingImportDefsInJobDef" IsRequired="False" DefUID="ScopedBy" UID2="boolean" OrderValue="10" />
+  </Rel>
+  <Rel>
+    <IObject UID="IVTLJobCreationScheduler.VTLAllowMissingImportDefsInJobDef" Name="" Description="" />
+    <ISchemaObj />
+    <IRel UID1="IVTLJobCreationScheduler" IsRequired="False" DefUID="Exposes" UID2="VTLAllowMissingImportDefsInJobDef" OrderValue="10" />
+  </Rel>
+</Container>

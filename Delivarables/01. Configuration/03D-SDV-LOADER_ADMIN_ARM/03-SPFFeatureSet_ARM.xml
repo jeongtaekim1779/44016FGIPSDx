@@ -1,0 +1,13 @@
+<Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_FDWDocuments" UID2="MTH_ARMCreateDocument" OrderValue="5"/>
+<IObject UID="FS_FDWDocuments.MTH_ARMCreateDocument" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_LoaderOptions" UID2="MTH_ARMSDALoad_Documents" OrderValue="10"/>
+<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Documents" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_LoaderOptions" UID2="MTH_ARMSDALoad_Tags" OrderValue="10"/>
+<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Tags" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFFeatureSetMethods" UID1="FS_LoaderOptions" UID2="MTH_ARMSDALoad_Tags_Ignore_Update" OrderValue="15"/>
+<IObject UID="FS_LoaderOptions.MTH_ARMSDALoad_Tags_Ignore_Update" ContainerID="ARM.ADMIN"/></Rel></Container>

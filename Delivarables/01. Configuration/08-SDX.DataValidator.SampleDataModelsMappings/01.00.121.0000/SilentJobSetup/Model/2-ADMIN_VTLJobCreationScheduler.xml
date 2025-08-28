@@ -1,0 +1,39 @@
+<Container IObject_ContainerID="VTL.VTLJobCreationScheduler" CompSchema="SPFAdminComponent" Scope="Data" SoftwareVersion="05.02.00.18" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+  <VTLJobCreationScheduler>
+    <IObject UID="VTLSilentJobCreationScheduler" Name="VTLSilentJobCreationScheduler" Description="The VTL job creation scheduler" />
+    <IVTLJobCreationSchedulerPI />
+    <IVTLJobCreationScheduler />
+    <ISPFScheduler SPFSchPollInterval="1800000" SPFSchEnabled="False" />
+    <ISPFAdminItem />
+  </VTLJobCreationScheduler>
+  <SPFMethod>
+    <IObject UID="MTH_VTLUpdateScheduler" Name="UpdateScheduler" Description="UpdateScheduler" />
+    <ISPFMethod SPFArgument5="" SPFArgument10="" SPFArgument7="" SPFArgument9="" SPFArgument1="" SPFArgument2="" SPFArgument3="" SPFArgument4="" SPFAvailableinDesktop="True" SPFArgument6="" SPFArgument8="" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Update..." />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFMethod>
+  <Rel>
+    <IObject UID="d1641d5c-2501-490a-8cc8-d57975f15eb1" Name="" Description="" />
+    <IRel UID1="IVTLJobCreationScheduler" DefUID="SPFInterfaceDefMethod" UID2="MTH_VTLUpdateScheduler" OrderValue="10" />
+  </Rel>
+  <Rel>
+    <IObject UID="9dc12392-8ae1-49cd-b4ae-3068f4ecf138" Name="" Description="" />
+    <IRel UID1="C_EditObj" IsRequired="False" DefUID="SPFClientAPIMethods" UID2="MTH_VTLUpdateScheduler" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="e533d353-ca7e-485a-9940-f3c02935ef1b" Name="" Description="" />
+    <ISPFAccessGroupMethod />
+    <IRel UID1="MAG_SuperUserGroup" DefUID="SPFAccessGroupMethod" UID2="MTH_VTLUpdateScheduler" OrderValue="10" />
+  </Rel>
+  <Rel>
+    <IObject UID="1da26d25-c0e9-4b87-8d5f-db34f6c48dde" Name="" Description="" ContainerID="" />
+    <ISPFAccessGroupMethod />
+    <IRel UID1="MAG_VTLDataMapper" DefUID="SPFAccessGroupMethod" UID2="MTH_VTLUpdateScheduler" OrderValue="30" />
+  </Rel>
+  <Rel>
+    <IObject UID="6baa58ed-56d2-48ef-8b9d-1ef74c966480" Name="" Description="" ContainerID="" />
+    <ISPFAccessGroupMethod />
+    <IRel UID1="MAG_VTLDataController" DefUID="SPFAccessGroupMethod" UID2="MTH_VTLUpdateScheduler" OrderValue="20" />
+  </Rel>
+</Container>

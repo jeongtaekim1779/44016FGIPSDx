@@ -1,0 +1,135 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  height: 35px;
+  align-items: center;
+  padding: 10px;
+  transition: height 0.3s;
+}
+
+.dropdown-container {
+  display: flex;
+  gap: 10px;
+}
+
+.dropdown-container select {
+  padding: 5px;
+  font-size: 14px;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  height: calc(100% - 35px);
+}
+
+.left-pane {
+  width: 50%;
+  padding: 10px;
+  overflow: auto;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.left-pane.expanded {
+  width: 100%;
+}
+
+.right-pane {
+  width: 50%;
+  padding: 10px;
+  overflow: auto;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.k-input-value-text {
+  color: #0d6efd;
+  font-weight: 500;
+}
+
+.k-picker-flat:focus {
+  box-shadow: none;
+}
+
+td span {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-left: 5px;
+}
+
+.k-grid td, .k-grid .k-table-td {
+  white-space: nowrap !important;
+}
+
+.k-grid .k-grid-header .k-table-th {
+  line-height: 23px;
+}
+
+.k-grid .k-table-row {
+  line-height: 23px;
+}
+
+.k-grid-footer td, .k-grid-footer .k-table-td {
+  font-weight: normal;
+  text-align: right !important;
+}
+
+.tag-grid-single-header {
+  text-align: center;
+  background-color: #F2F5F7;
+  justify-content: center;
+  align-content: center;
+}
+
+.k-tabstrip>.k-content:focus {
+  outline-style: unset;
+}
+
+.k-tabstrip-content:focus {
+  outline-color: white;
+}
+
+.k-expander-content {
+  padding-block: 5px;
+  padding-inline: 5px;
+}
+
+.k-expander-header {
+  padding-block: 8px;
+}
+
+.k-expander.k-focus, .k-tabstrip-items-wrapper .k-item:focus, .k-tabstrip-items-wrapper .k-item.k-focus {
+  box-shadow: none;
+}
+
+.k-expander+.k-expander.k-expanded, .k-expander.k-expanded+.k-expander {
+  margin-top: 5px;
+}
+
+.k-tabstrip-items .k-item:active, .k-tabstrip-items .k-item.k-active, .k-tabstrip-items .k-item.k-selected {
+  font-weight: 400;
+}
+
+.k-text-right-important {
+  text-align: right !important;
+}
+
+/* pager dropdownlist*/
+.k-pager-sm .k-pager-sizes .k-dropdown-list, .k-pager-sm .k-pager-sizes .k-dropdown, .k-pager-sm .k-pager-sizes .k-dropdownlist, .k-pager-sm .k-pager-sizes>select {
+  width: 85px;
+}
+
+.highlighted-row {
+  background-color: #ffe082 !important;
+}

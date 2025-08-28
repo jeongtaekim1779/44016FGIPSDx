@@ -1,0 +1,110 @@
+<div style="background-color: rgb(241, 241, 241); height: 100dvh;">
+    <div style="margin: 0px 40px; display: flex; flex-direction: column; height: 100%;">
+        <div style="flex: 100; height: 100%">
+            <kendo-grid
+                [style.height.%]="100"
+                [kendoGridBinding]="gridData"
+                [size]="'small'"
+                [rowHeight]="28"
+                [pageSize]="100"
+                [pageable]="true">
+                <kendo-toolbar>
+                  <kendo-toolbar-button [disabled]="disableAddFileButton" (click)="onAddFileClicked()" [svgIcon]="fileAddSVG" themeColor="primary" text="Select a file to upload..." ></kendo-toolbar-button>
+                  <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
+                  <kendo-toolbar-separator></kendo-toolbar-separator>
+                  <kendo-toolbar-button [disabled]="disableStartLoadingButton" (click)="onStartLoadingClicked()" themeColor="success" text="Start loading" ></kendo-toolbar-button>
+                  <kendo-toolbar-button [disabled]="disablePauseLoadingButton" (click)="onPauseLoadingClicked()" themeColor="success" text="Pause loading" ></kendo-toolbar-button>
+                  <kendo-toolbar-spacer></kendo-toolbar-spacer>
+                  <kendo-toolbar-button text="Excel Export" kendoGridExcelTool></kendo-toolbar-button>
+                </kendo-toolbar>
+                <!-- column definition -->
+                <!-- result columns -->
+                <kendo-grid-column-group *ngIf="gridColumnSettings.length > 0"
+                  title="Result"
+                  [headerClass]="'tag-grid-multi-header'">
+                    <kendo-grid-column
+                      field="Status"
+                      title="Status"
+                      [width]="65"
+                      [headerClass]= "'tag-grid-multi-header'">
+                      <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                        <span>{{ dataItem["Status"] }}</span>
+                      </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column
+                      field="Message"
+                      title="Message"
+                      [width]="300"
+                      [headerClass]= "'tag-grid-multi-header'">
+                      <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                        <span>{{ dataItem["Message"] }}</span>
+                      </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid-column-group>
+                <ng-container *ngFor="let column of gridColumnSettings; let i = index">
+                    <!-- single header columns -->
+                    <kendo-grid-column *ngIf="column.columns.length === 0"
+                      field="{{ column.propertyDef }}"
+                      title="{{ column.title }}"
+                      [width]="column.width * 7"
+                      [headerClass]= "'tag-grid-single-header'">
+                      <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                        <span>{{ dataItem[column.propertyDef] }}</span>
+                      </ng-template>
+                    </kendo-grid-column>
+                    <!-- multi header columns -->
+                    <kendo-grid-column-group *ngIf="column.columns.length > 0"
+                      title="{{ column.multiColumnTitle ?? ''}}"
+                      [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+                      <kendo-grid-column
+                        field="{{ column.propertyDef }}"
+                        title="{{ column.title.replace(column.multiColumnTitle + ' ', '') }}"
+                        [width]="column.width * 7"
+                        [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                          <span>{{ dataItem[column.propertyDef] }}</span>
+                        </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column *ngFor="let subColumn of column.columns"
+                        field="{{ subColumn.propertyDef }}"
+                        title="{{ subColumn.title.replace(column.multiColumnTitle + ' ', '') }}"
+                        [width]="subColumn.width * 7"
+                        [headerClass]="i % 2 === 1 ? 'tag-grid-multi-header2' : 'tag-grid-multi-header'">
+                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                          <span>{{ dataItem[subColumn.propertyDef] }}</span>
+                        </ng-template>
+                      </kendo-grid-column>
+                    </kendo-grid-column-group>
+                </ng-container>
+                <kendo-grid-excel fileName="Export.xlsx" [fetchData]="allData"></kendo-grid-excel>
+            </kendo-grid>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="disableStartLoadingButton && this.gridData.length > 0 && this.gridData.length != currentProcessingRowIndex"
+     style="
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100vw;
+       height: 100vh;
+       background-color: rgba(255, 255, 255, 0.2);
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       z-index: 9999;
+       pointer-events: none;
+     ">
+  <div style="
+        background-color: #333;
+        color: white;
+        padding: 16px 24px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      ">
+    Processing {{ currentProcessingRowIndex }} of {{ gridData.length }}...
+  </div>
+</div>

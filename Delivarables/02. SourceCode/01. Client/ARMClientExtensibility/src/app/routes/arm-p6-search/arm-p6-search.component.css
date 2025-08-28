@@ -1,0 +1,222 @@
+.gantt-header {
+  text-align: center;
+  background-color: #b4d8e757 ;
+  justify-content: center;
+  align-content: center;
+  font-size: 12px;
+}
+
+.k-gantt .k-treelist .k-grid-header .k-header, .k-gantt .k-grid-header .k-header {
+  justify-content: center;
+  align-content: center;
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k-column-title {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+.k-gantt .k-grid-content tr {
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  height: 35px !important;
+}
+
+.k-table-td {
+  padding: 4px 8px !important;
+}
+
+.k-gantt-tasks td {
+  padding: 0px !important;
+}
+
+.k-gantt .k-splitbar {
+  width: 15px;
+  background-color: #DEE2E6;
+}
+
+.k-task-milestone,
+.k-task-summary-complete,
+.k-task-summary,
+.k-task-complete,
+.k-task-template {
+  background: linear-gradient(to right, #1A75FF, #4D94FF);
+  color: white;
+  height: 25px;
+  align-content: center;
+  border: 1px solid #002966 !important;
+}
+
+.task-content, .summary-task-content {
+  overflow: hidden;
+  font-size: 11px;
+  padding: 0px 8px;
+}
+
+/* row styling */
+/* 002966, #003380, #003D99, #0047B3, #0052CC, #005CE6,
+   #0066FF, #1A75FF, #3385FF, #4D94FF, #66A3FF, #80B3FF,
+   #99C2FF, #B3D1FF, #CCE0FF, #E6F0FF */
+.k-table-row.k-selected>td, .k-table-row.k-selected>td>span {
+  background: #80B3FF !important;
+  font-weight: 500;
+  color: #ffffff !important;
+}
+
+.k-task-summary.k-selected, .k-task-single.k-selected {
+  background: #80B3FF !important;
+  font-weight: 500;
+  color: #ffffff !important;
+}
+
+.task-row {
+  background-color: #ffffff !important;
+  color: #555 !important;
+}
+
+/* Level 0 */
+.level-0-row {
+  background-color: #002966 !important;
+  color: #ffffff !important;
+}
+
+/* Level 1 */
+.level-1-row {
+  background-color: #003380 !important;
+  color: #ffffff !important;
+}
+
+/* Level 2 */
+.level-2-row {
+  background-color: #003D99 !important;
+  color: #ffffff !important;
+}
+
+/* Level 3 */
+.level-3-row {
+  background-color: #0047B3 !important;
+  color: #ffffff !important;
+}
+
+/* Level 4 */
+.level-4-row {
+  background-color: #0052CC !important;
+  color: #ffffff !important;
+}
+
+/* Level 5 */
+.level-5-row {
+  background-color: #005CE6 !important;
+  color: #ffffff !important;
+}
+
+/* Level 6 */
+.level-6-row {
+  background-color: #0066FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 7 */
+.level-7-row {
+  background-color: #1A75FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 8 */
+.level-8-row {
+  background-color: #3385FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 9 */
+.level-9-row {
+  background-color: #4D94FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 10 */
+.level-10-row {
+  background-color: #66A3FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 11 */
+.level-11-row {
+  background-color: #80B3FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 12 */
+.level-12-row {
+  background-color: #99C2FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 13 */
+.level-13-row {
+  background-color: #B3D1FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 14 */
+.level-14-row {
+  background-color: #CCE0FF !important;
+  color: #ffffff !important;
+}
+
+/* Level 15 */
+.level-15-row {
+  background-color: #E6F0FF !important;
+  color: #ffffff !important;
+}
+
+/* dialog */
+.k-window-title {
+  font-size: 14px;
+}
+
+.k-dialog-titlebar, kendo-window-titlebar {
+  height: 20px;
+}
+
+/* dialog-grid */
+.tag-grid-single-header {
+  text-align: center;
+  justify-content: center;
+  align-content: center;
+}
+
+.grid-cell {
+  text-align: center !important;
+}
+
+/* icon */
+.k-svg-i-none {
+  width: 10px;
+  padding: 0px;
+}
+
+.k-treelist-toggle.k-svg-i-caret-alt-right {
+  color: yellow;
+}
+
+.button-hyperlink {
+  width: 24px;
+  height: 24px;
+}
+
+/* toolbar */
+.toolbar-top {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.k-toolbar {
+  background: #ffffff;
+}

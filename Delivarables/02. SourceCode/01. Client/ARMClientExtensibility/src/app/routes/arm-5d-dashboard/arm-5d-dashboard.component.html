@@ -1,0 +1,171 @@
+<div class="container">
+  <div class="top-bar" *ngIf="!isExpanded">
+    <div class="top-left" style="display: flex;">
+      <kendo-label text="Select Discipline:" style="display: flex; white-space: nowrap; align-items: center; padding-left: 10px; font-size: 12px; margin-right: 10px; ">
+      </kendo-label>
+      <kendo-dropdownlist [data]="disciplineList"
+        [(ngModel)]="selectedDisciplineValue"
+        (valueChange)="selectedDisciplineChange($event)"
+        style="width: 150px; font-size: 12px;"
+        size="small"
+        fillMode="flat"
+        rounded="none"
+        [popupSettings]="{ appendTo: 'root' }"></kendo-dropdownlist>
+      <kendo-label text="Chart Type:" style="display: flex; white-space: nowrap; align-items: center; padding-left: 10px; font-size: 12px; margin-right: 10px; ">
+      </kendo-label>
+      <kendo-dropdownlist [data]="['pie', 'donut', 'bar', 'column']"
+        [(ngModel)]="selectedChartTypeValue"
+        style="width: 150px; font-size: 12px;"
+        size="small"
+        fillMode="flat"
+        rounded="none"
+        [popupSettings]="{ appendTo: 'root' }"></kendo-dropdownlist>
+    </div>
+    <div class="top-right">
+      <div [hidden]="!isAdministrator">
+        <button kendoButton themeColor="primary" (click)="refresh5DObjectData()" [rounded]="'none'" [fillMode]="'outline'" style="font-size: 12px; height: 28px;">
+          Refresh 5D Object Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="left-pane" [class.expanded]="isExpanded">
+      <div style="width: 100%; height: 30px; gap: 5px; background: #fff; color: #212529; font-size: 16px; font-weight: 500; display: flex; justify-content: center; align-items: center;">
+        {{chart5DObjectTitle}}
+        <button kendoButton [svgIcon]="isExpanded? zoomOutIcon : zoomInIcon" (click)="toggleExpand()" style="height: 24px; width: 24px;"></button>
+      </div>
+      <kendo-chart style="width: 100%; z-index: 0; height: calc(100% - 30px)" (seriesClick)="onChartItemClick($event)">
+        <kendo-chart-legend position="bottom"></kendo-chart-legend>
+        <kendo-chart-series>
+          <kendo-chart-series-item [type]="selectedChartTypeValue"
+                                   [data]="chartData"
+                                   field="value"
+                                   categoryField="category"
+                                   [autoFit]="true"
+                                   [labels]="{ visible: true, content: labelContent, font: '12px Aptos, sans-serif' }">
+          </kendo-chart-series-item>
+        </kendo-chart-series>
+      </kendo-chart>
+    </div>
+
+    <div class="right-pane" *ngIf="!isExpanded">
+      <kendo-tabstrip [keepTabContent]="true" style="height: 100%">
+        <kendo-tabstrip-tab [title]="selectedDisciplineValue" [selected]="true" style="height: 100%">
+          <ng-template kendoTabContent>
+            <kendo-expansionpanel [title]="costSummaryTitleByDiscipline" [expanded]="true">
+              <kendo-grid [kendoGridBinding]="gridDataCostSummary" [size]="'small'" [rowHeight]="28" [sortable]="true" [resizable]="true" [rowClass]="rowCallback">
+                <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="CATEGORY" title="Category" [width]="250">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [style.backgroundColor]="getColorByCategory(dataItem.CATEGORY)"
+                      style="display:inline-block; width:12px; height:12px; margin-right:8px; vertical-align:middle; border-radius:2px;"></span>
+                    {{ dataItem.CATEGORY }}
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="VALUE" title="Proportion (%)" [width]="150" class="k-text-right-important">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.VALUE | percent:'1.2-2' }}
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    {{ getCostSum("VALUE") | percent:'1.2-2' }}
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="TEXT" title="Amount (USD)" [width]="300" class="k-text-right-important">
+                  <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.TEXT | currency:'USD':'symbol':'1.0-2':'en-US' }}
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    {{ getCostSum("TEXT") | currency:'USD':'symbol':'1.0-2':'en-US' }}
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+            </kendo-expansionpanel>
+            <kendo-expansionpanel [title]="costDataTitleByDiscipline" [expanded]="true">
+              <kendo-grid [kendoGridBinding]="gridData5DObjectFiltered"
+                          [size]="'small'"
+                          [rowHeight]="28"
+                          [style.height.%]="80"
+                          [sortable]="true"
+                          [resizable]="true"
+                          [filter]="filter5DObject"
+                          (filterChange)="filterChange5DObject($event)"
+                          [pageSize]="15"
+                          [pageable]="true"
+                          [pageable]="{
+                            buttonCount: 10,
+                            info: true,
+                            type: 'numeric',
+                            pageSizes: [15, 100, 500, 1000],
+                            previousNext: true,
+                            position: 'bottom'
+                          }"
+                          [filterable]="true">
+                <ng-template kendoGridToolbarTemplate>
+                  <button type="button" kendoGridExcelCommand [svgIcon]="fileExcelIcon">
+                    Export to Excel
+                  </button>
+                </ng-template>
+                <kendo-grid-column *ngFor="let column of columnItemsFor5D"
+                                   [headerClass]= "'tag-grid-single-header'"
+                                   field="{{ column.CI_Name }}"
+                                   title="{{ column.CI_Description }}"
+                                   [width]="['Discipline', 'Ratio (%)', '3D Matching', 'Dry Weight (kg)', 'Code', 'Name','CWP Code', 'Book No', 'ISO No', 'PipeRun', 'Length (mm)', 'Spool', 'Weld No', 'Support Assembly'].includes(column.CI_Description) ? 0 : 250">
+                </kendo-grid-column>
+                <kendo-grid-excel fileName="{{selectedDisciplineValue}}_5DList.xlsx" [fetchData]="all5DObjectData">
+                </kendo-grid-excel>
+              </kendo-grid>
+            </kendo-expansionpanel>
+          </ng-template>
+        </kendo-tabstrip-tab>
+
+        <kendo-tabstrip-tab title="Tags">
+          <ng-template kendoTabContent>
+            <kendo-grid [kendoGridBinding]="gridDataTagFiltered"
+                        [size]="'small'"
+                        [rowHeight]="28"
+                        [style.height.%]="100"
+                        [sortable]="true"
+                        [resizable]="true"
+                        [filter]="filterTag"
+                        (filterChange)="filterChangeTag($event)"
+                        [pageSize]="100"
+                        [pageable]="true"
+                        [pageable]="{
+                          buttonCount: 10,
+                          info: true,
+                          type: 'numeric',
+                          pageSizes: [50, 100, 500, 1000],
+                          previousNext: true,
+                          position: 'bottom'
+                        }"
+                        [filterable]="true">
+              <ng-template kendoGridToolbarTemplate>
+                <button type="button" kendoGridExcelCommand [svgIcon]="fileExcelIcon">
+                  Export to Excel
+                </button>
+              </ng-template>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="ARM5DCATEGORIES" title="5D Category" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="Name" title="Tag Number" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="Description" title="Description" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="SDAItemClassification" title="Tag Class Name" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="ARMTagDiscipline" title="Discipline" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="ARMSENADiscipline" title="SENA Discipline" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="CreationDate" title="Creation Date" [width]="250"></kendo-grid-column>
+              <kendo-grid-column [headerClass]= "'tag-grid-single-header'" field="LastUpdateDate" title="Last Updated" [width]="250"></kendo-grid-column>
+              <kendo-grid-excel fileName="{{selectedDisciplineValue}}_TagList.xlsx" [fetchData]="allTagData">
+                <kendo-excelexport-column field="Name" title="Tag Number"></kendo-excelexport-column>
+                <kendo-excelexport-column field="Description" title="Description"></kendo-excelexport-column>
+                <kendo-excelexport-column field="SDAItemClassification" title="Tag Class Name"></kendo-excelexport-column>
+                <kendo-excelexport-column field="ARMTagDiscipline" title="Discipline"></kendo-excelexport-column>
+                <kendo-excelexport-column field="ARMSENADiscipline" title="SENA Discipline"></kendo-excelexport-column>
+                <kendo-excelexport-column field="CreationDate" title="Creation Date"></kendo-excelexport-column>
+                <kendo-excelexport-column field="LastUpdateDate" title="Last Updated"></kendo-excelexport-column>
+              </kendo-grid-excel>
+            </kendo-grid>
+          </ng-template>
+        </kendo-tabstrip-tab>
+      </kendo-tabstrip>
+    </div>
+  </div>
+</div>

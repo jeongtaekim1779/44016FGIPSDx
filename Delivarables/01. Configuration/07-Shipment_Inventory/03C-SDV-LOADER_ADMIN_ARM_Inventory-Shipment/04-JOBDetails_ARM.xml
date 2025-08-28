@@ -1,0 +1,25 @@
+<Container SoftwareVersion="04.02.00.09" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+<SDVJobDetailsItem>
+<IObject UID="SDVJDI_ARM_Inventory_JobDetails" Name="ARM Inventory JobDetails" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetailsItem SDVJDImportDefinitionForCreate="ARM Inventory Load"/></SDVJobDetailsItem>
+<SDVJobDetailsItem>
+<IObject UID="SDVJDI_ARM_Shipment_JobDetail" Name="ARM Shipment JobDetail" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetailsItem SDVJDImportDefinitionForCreate="ARM Shipment Load"/></SDVJobDetailsItem>
+<SDVJobDetails>
+<IObject UID="SDVJD_ARM_Inventorys" Name="ARM Inventorys" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetails SDVJDTargetSystemName="HEX_TS" SDVJDTargetENSBehavior="e1VTLJobDetailsHonorENS"/></SDVJobDetails>
+<SDVJobDetails>
+<IObject UID="SDVJD_ARM_Shipment" Name="ARM Shipment" ContainerID="ARM.ADMIN"/>
+<ISDVJobDetails SDVJDTargetSystemName="HEX_TS" SDVJDTargetENSBehavior="e1VTLJobDetailsHonorENS"/></SDVJobDetails>
+<Rel>
+<IRel DefUID="SDVJobDetailsToSDVJobDetailsItem" UID1="SDVJD_ARM_Shipment" UID2="SDVJDI_ARM_Shipment_JobDetail"/>
+<IObject UID="3f4a1c26-fc13-4dca-89c5-b4a66a42aed4" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SDVJobDetailsJobDefinition" UID1="SDVJD_ARM_Inventorys" UID2="d9262373-e078-4d7f-bdfc-b66b55fd24fc"/>
+<IObject UID="5c8c02e8-14a8-437b-adda-705c56da5b14" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SDVJobDetailsJobDefinition" UID1="SDVJD_ARM_Shipment" UID2="60a5b09f-fe49-4c17-b98f-b7f8723ca54e"/>
+<IObject UID="cb637014-d0e1-4a48-ba9e-2e9500cfbdb3" ContainerID="ARM.ADMIN"/></Rel>
+<Rel>
+<IRel DefUID="SPFObjClassToSDVJobDetails" UID1="LDRC_ARMShipment" UID2="SDVJD_ARM_Shipment"/>
+<IObject UID="8b0256bd-1fb4-4abf-9484-3a77e30bbd39" ContainerID="ARM.ADMIN"/></Rel></Container>

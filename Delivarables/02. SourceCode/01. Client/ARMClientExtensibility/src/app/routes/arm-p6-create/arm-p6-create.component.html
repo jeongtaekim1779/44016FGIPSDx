@@ -1,0 +1,31 @@
+<div style="background-color: rgb(241, 241, 241); height: 100dvh;">
+  <div style="margin: 0px 40px; display: flex; flex-direction: column; height: 100%;">
+      <div style="flex: 100; height: 100%">
+          <kendo-grid
+              [style.height.%]="100"
+              [kendoGridBinding]="gridData"
+              [size]="'small'"
+              [pageSize]="1000"
+              [pageable]="true">
+              <kendo-toolbar>
+                <kendo-toolbar-button (click)="onAddFileClicked()" [svgIcon]="fileAddSVG" themeColor="primary" text="Select a file to upload..." ></kendo-toolbar-button>
+                <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" />
+                <kendo-toolbar-separator></kendo-toolbar-separator>
+                <kendo-toolbar-button (click)="onStartLoadingClicked()" themeColor="success" text="Start loading" ></kendo-toolbar-button>
+                <kendo-toolbar-spacer></kendo-toolbar-spacer>
+                <kendo-toolbar-button text="Excel Export" kendoGridExcelTool></kendo-toolbar-button>
+              </kendo-toolbar>
+              <!-- column definition -->
+              <ng-container *ngFor="let col of gridColumnSettings">
+                <kendo-grid-column
+                  [field]="col.field"
+                  [title]="col.title"
+                  [width]="col.width"
+                  [headerClass]="col.headerClass">
+                </kendo-grid-column>
+              </ng-container>
+              <kendo-grid-excel fileName="Export.xlsx" [fetchData]="allData"></kendo-grid-excel>
+          </kendo-grid>
+      </div>
+  </div>
+</div>

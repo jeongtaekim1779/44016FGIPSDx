@@ -1,0 +1,42 @@
+<Container>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_AS-BUILT" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_AS-BUILT"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_Final" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_Final"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFA" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFA"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFC" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFC"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFCM" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFCM"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFD" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFD"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFI" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFI"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFP" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFP"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_IFR" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_IFR"/>
+	</Rel>
+	<Rel>
+		<IObject UID="PL_FGIP.PIP_TOP" ContainerID=""/>
+		<IRel UID1="PL_FGIP" DefUID="SCLBCollaborationScopeDocIssuePurpose" UID2="PIP_TOP"/>
+	</Rel>
+</Container>

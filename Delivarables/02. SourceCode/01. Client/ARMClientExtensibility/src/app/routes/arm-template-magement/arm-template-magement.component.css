@@ -1,0 +1,74 @@
+.break-word {
+  display: inline-block;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* treeview */
+.k-treeview-leaf {
+  padding: 1px !important;
+}
+
+.k-treeview-leaf.k-selected > .k-treeview-leaf-text > span {
+  color: white !important;
+}
+
+.k-svg-i-caret-alt-down, .k-svg-i-caret-alt-right {
+  width: 15px;
+}
+
+/* grid */
+th, td {
+  font-size: 12px;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+tr.highlight {
+  background-color: #fff !important;
+}
+
+.legend-container {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #333;
+}
+
+.color-box {
+  width: 32px;
+  height: 16px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  margin-right: 6px;
+}
+
+.k-menu-link-text {
+  font-size: 12px;
+}
+
+.k-menu-popup {
+  border-radius: 0px !important;
+}
+
+.tag-grid-header-nocolor {
+  text-align: center;
+  justify-content: center;
+  align-content: center;
+}
+
+.grid-cell {
+  text-align: center !important;
+}
+
+.grid-left-cell {
+  padding-left: 10px !important;
+}
+
+.k-treeview-leaf:hover {
+  cursor: pointer;
+}
+
+.k-grid-toolbar {
+  background-color: white;
+}

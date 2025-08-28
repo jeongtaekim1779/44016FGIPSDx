@@ -1,0 +1,51 @@
+<Container IObject_ContainerID="VTL.VTLJobCreationScheduler" CompSchema="SPFAdminComponent" Scope="Data" SoftwareVersion="05.02.00.18" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto">
+  <Rel>
+    <IObject UID="SDI_IVTLJobCreationScheduler-Section.VTLControlFilesLocation_DisplayItem" Name="Display Items" Description="" ContainerID=".GeneratedForm" />
+    <ISPFSectionDisplayItem SPFReadOnlyInd="False" SPFMandatoryInd="False" SPFTopCharPositionOnForm="0" SPFLeftCharPositionOnForm="0" />
+    <IRel UID1="SCT_IVTLJobCreationScheduler-Section" DefUID="SPFSectionDisplayItem" UID2="DI_VTLControlFilesLocation_DisplayItem" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.IVTLJobCreationScheduler-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_IVTLJobCreationScheduler-Section" OrderValue="1" />
+  </Rel>
+  <SPFSection>
+    <IObject UID="SCT_IVTLJobCreationScheduler-Section" Name="IVTLJobCreationScheduler-Section" Description="VTL create job scheduler interface" ContainerID=".GeneratedForm" />
+    <ISPFSection SPFAttributeLevelAccessControl="e1ReadWrite" SPFBoolVisible="True" />
+    <ISPFGUIDisplay SPFGUIDisplayAs="VTL Create Job Scheduler details" />
+    <ISPFSubscribableItem />
+    <ISPFAdminItem />
+  </SPFSection>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.AdminNameDesc_Q-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_AdminNameDesc_Q-Section" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.AdminNameDesc_C-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_AdminNameDesc_C-Section" OrderValue="0" />
+  </Rel>
+  <SPFForm>
+    <IObject UID="FRM_VTLJobCreationScheduler-Form" Name="VTLJobCreationScheduler-Form" Description="Scheduler to create VTL jobs using the control files from the control files location" ContainerID=".GeneratedForm" />
+    <ISPFForm />
+    <ISPFAdminItem />
+    <ISPFSubscribableItem />
+  </SPFForm>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.AdminNameDesc_UI-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_AdminNameDesc_UI-Section" OrderValue="0" />
+  </Rel>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.ISPFScheduler-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_ISPFScheduler-Section" OrderValue="50" />
+  </Rel>
+  <SPFDisplayItem>
+    <IObject UID="DI_VTLControlFilesLocation_DisplayItem" Name="VTLControlFilesLocation_DisplayItem" Description="" ContainerID=".GeneratedForm" />
+    <ISPFAdminItem />
+    <ISPFGUIDisplay SPFGUIDisplayAs="Control files location" />
+    <ISPFSubscribableItem />
+    <ISPFDisplayItem SPFSizeOfLabel="25" SPFDefaultUOM="" SPFSizeOfField="35" SPFDisplayItemType="e1PropertyDef" SPFDefaultCopyValue="" SPFDefaultValue="" />
+  </SPFDisplayItem>
+  <Rel>
+    <IObject UID="FS_VTLJobCreationScheduler-Form.GenDetails_QI-Section" Name="Sections" Description="" ContainerID=".GeneratedForm" />
+    <IRel UID1="FRM_VTLJobCreationScheduler-Form" IsRequired="True" DefUID="SPFFormSection" UID2="SCT_GenDetails_QI-Section" OrderValue="1000" />
+  </Rel>
+</Container>

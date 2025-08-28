@@ -1,0 +1,62 @@
+<Container CompSchema="" Scope="" SoftwareVersion="04.02.00.14" IObject_ContainerID="FDW.General_Data" IObject_OBID="Auto" IObject_CreationDate="Now" IObject_TerminationDate="9999/12/31-23:59:59:999" IObject_LastUpdatedDate="Now" IObject_CreationUser="superuser" IObject_DomainUID="Auto" IObject_UniqueKey="Auto" IRel_DomainUID1="Auto" IRel_DomainUID2="Auto" >
+  <SPFAdhocReport>
+    <IObject UID="AHR_Tags_by_ARM_4D_Pipelines" Name="Tags by ARM 4D Pipelines" Description="Visual Intelligence Report - ARM 4D Pipelines" />
+    <ISPFSupportItem />
+    <ISPFAdhocReport SPFShowLatestValuesOnly="False" SPFIsIgnoreConfigReport="False" SPFDownloadFiles="False" SPFContextObjectRequired="False" SPFReportOutputTo="LISTVIEW" SPFIsTerminatedWorkflowsReport="False" SPFReportSelectedTemplate="" SPFDownloadFilePath="" SPFCompressFiles="False" SPFApplyTopDownReduction="False" RunInBackground="False" />
+    <ISPFWorkflowItem />
+    <ISPFSubscribableItem />
+    <ISPFOwnedObj />
+  </SPFAdhocReport>
+  <Rel>
+    <IObject UID="AHR_Tags_by_ARM_4D_Pipelines.DAG_OPEN_TO_ALL" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFItemOwningGroup" UID2="DAG_OPEN_TO_ALL" OrderValue="1" />
+  </Rel>
+  <Rel>
+    <IObject UID="AHR_Tags_by_ARM_4D_Pipelines.VD_VIR_FDWTagsAnd4DEquipments" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFAdhocReportViewDef" UID2="VD_VIR_ARM4DPipelines" />
+  </Rel>
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_4D_Pipelines.FDWDrawingRepresentation.FDWGraphicOID" Name="Tags by ARM 4D Pipelines.FDWDrawingRepresentation.FDWGraphicOID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="GOID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="FDWGraphicOID" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IFDWDrawingRepresentation" SPFRptDetDownloadFile="False" SPFRptDetEdge="FDWDrawingRepresentation" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="5" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_4D_Pipelines.4D_Pipelines.ARM4DPipeline4DStatus" Name="Tags by ARM 4D Pipelines.4D Pipelines.ARM4DPipeline4DStatus" />
+    <ISPFReportDetail SPFRptDetDisplayAs="4D Pipelines 4D_Status" SPFRptDetSortOrder="1" SPFRptDetSortAscending="True" SPFRptDetName="ARM4DPipeline4DStatus" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IARM4DPipeline" SPFRptDetDownloadFile="False" SPFRptDetEdge="4D Pipelines" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="4" SPFRptDetCriteria="greater than|0||or" />
+  </SPFReportDetail>
+
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_4D_Pipelines.TagDocumentRev.UID" Name="Tags by ARM 4D Pipelines.TagDocumentRev.UID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="DocRevID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="False" SPFRptDetOutput="False" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocumentRev" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="2" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_4D_Pipelines.TagDocMaster.UID" Name="Tags by ARM 4D Pipelines.TagDocMaster.UID" />
+    <ISPFReportDetail SPFRptDetDisplayAs="DocID" SPFRptDetSortOrder="0" SPFRptDetSortAscending="True" SPFRptDetName="UID" SPFRptDetPrompt="True" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="TagDocMaster" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="3" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+
+  <SPFReportDetail>
+    <IObject UID="REPD_Tags_by_ARM_4D_Pipelines.+IFDWTaggedItem.Name" Name="Tags by ARM 4D Pipelines.+IFDWTaggedItem.Name" />
+    <ISPFReportDetail SPFRptDetDisplayAs="Name" SPFRptDetSortOrder="2" SPFRptDetSortAscending="True" SPFRptDetName="Name" SPFRptDetPrompt="False" SPFRptDetOutput="True" SPFRptDetInterface="IObject" SPFRptDetDownloadFile="False" SPFRptDetEdge="+IFDWTaggedItem" SPFRptDetTerminatedWorkflowsReportStartingObjectsCriteria="False" SPFRptDetColumn="1" SPFRptDetCriteria="" />
+  </SPFReportDetail>
+  <Rel>
+    <IObject UID="0ed4eaf7-7c25-4ee6-aa83-34ac7f00447e" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_4D_Pipelines.+IFDWTaggedItem.Name" />
+  </Rel>
+  <Rel>
+    <IObject UID="db270b0a-5f3a-40c3-bcdd-98515b4a028f" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_4D_Pipelines.4D_Pipelines.ARM4DPipeline4DStatus" />
+  </Rel>
+  <Rel>
+    <IObject UID="f73e9144-3377-4615-9a74-c33facc7c82a" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_4D_Pipelines.FDWDrawingRepresentation.FDWGraphicOID" />
+  </Rel>
+  <Rel>
+    <IObject UID="bf58b405-034e-4c10-aca0-375e75fda2c3" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_4D_Pipelines.TagDocMaster.UID" />
+  </Rel>
+  <Rel>
+    <IObject UID="6e8b9774-739b-4dbf-9e6a-2fa12822d2da" Name="" />
+    <IRel UID1="AHR_Tags_by_ARM_4D_Pipelines" DefUID="SPFReportReportDetail" UID2="REPD_Tags_by_ARM_4D_Pipelines.TagDocumentRev.UID" />
+  </Rel>
+</Container>
