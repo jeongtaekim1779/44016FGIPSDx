@@ -21,7 +21,7 @@ namespace ARMCustomAPI.Services._5D
 
             try
             {
-                await DeleteAllPiping5DDataAsync();
+                await DeleteAllPiping5DDataAsync(config);
                 await DeleteAllPiping5DTagRelDataAsync(config);
                 await DeleteAllPiping5DChartDataAsync(config);
 
@@ -69,9 +69,9 @@ namespace ARMCustomAPI.Services._5D
         #endregion
 
         #region Private Methods
-        public async Task DeleteAllPiping5DDataAsync()
+        public async Task DeleteAllPiping5DDataAsync(string config)
         {
-            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_5D_PIPING");
+            await _dbContext.Database.ExecuteSqlRawAsync(string.Format("DELETE FROM FGIP_5D_PIPING WHERE CONFIG = '{0}'", config));
         }
 
         public async Task DeleteAllPiping5DTagRelDataAsync(string config)

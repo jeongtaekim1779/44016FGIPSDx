@@ -21,12 +21,10 @@ namespace ARMCustomAPI.Services._5D
 
             try
             {
-                await DeleteAllSteelStructure5DDataAsync();
+                await DeleteAllSteelStructure5DDataAsync(config);
                 await DeleteAllSteelStructure5DTagRelDataAsync(config);
                 await DeleteAllSteelStructure5DChartDataAsync(config);
-
                 await InsertSteelStructure5DDataAsync(config);
-
                 await transaction.CommitAsync();
             }
             catch (Exception exception)
@@ -69,9 +67,9 @@ namespace ARMCustomAPI.Services._5D
         #endregion
 
         #region Private Methods
-        public async Task DeleteAllSteelStructure5DDataAsync()
+        public async Task DeleteAllSteelStructure5DDataAsync(string config)
         {
-            await _dbContext.Database.ExecuteSqlRawAsync("DELETE FROM FGIP_5D_STEELSTRUCTURE");
+            await _dbContext.Database.ExecuteSqlRawAsync(string.Format("DELETE FROM FGIP_5D_STEELSTRUCTURE WHERE CONFIG = '{0}'", config));
         }
 
         public async Task DeleteAllSteelStructure5DTagRelDataAsync(string config)

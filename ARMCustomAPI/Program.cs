@@ -60,7 +60,14 @@ namespace ARMCustomAPI
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True");
+                //options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True");
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("DefaultConnection") + ";TrustServerCertificate=True",
+                    sqlOptions =>
+                    {
+                        sqlOptions.CommandTimeout(300);
+                    }
+                );
                 options.EnableSensitiveDataLogging(false);
                 options.EnableDetailedErrors(false);
             });
