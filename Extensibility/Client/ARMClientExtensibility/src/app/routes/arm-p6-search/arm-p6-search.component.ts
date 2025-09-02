@@ -180,17 +180,31 @@ export class ARMP6SearchComponent implements OnInit {
           for (const tag of tagResult) {
             const docRevRel: any[] = tag[typeRelDefName];
             for (const docRev of docRevRel) {
-              this.dialogTagDocGridData = [
-                ...this.dialogTagDocGridData,
-                {
-                  No: pushIndex,
-                  Tag_UID: tag["UID"],
-                  Tag_Name: tag["Name"],
-                  Document_OBID: docRev["OBID"],
-                  Document_Name: docRev["Name"]
-                }
-              ];
-              pushIndex++;
+              // this.dialogTagDocGridData = [
+              //   ...this.dialogTagDocGridData,
+              //   {
+              //     No: pushIndex,
+              //     Tag_UID: tag["UID"],
+              //     Tag_Name: tag["Name"],
+              //     Document_OBID: docRev["OBID"],
+              //     Document_Name: docRev["Name"]
+              //   }
+              // ];
+              // pushIndex++;
+              // "Name" 속성에 "S3D"가 포함된 경우만 추가 - 20250902
+              if (docRev["Name"] && docRev["Name"].includes("S3D")) {
+                this.dialogTagDocGridData = [
+                  ...this.dialogTagDocGridData,
+                  {
+                    No: pushIndex,
+                    Tag_UID: tag["UID"],
+                    Tag_Name: tag["Name"],
+                    Document_OBID: docRev["OBID"],
+                    Document_Name: docRev["Name"]
+                  }
+                ];
+                pushIndex++;
+              }
             }
           }
         }
