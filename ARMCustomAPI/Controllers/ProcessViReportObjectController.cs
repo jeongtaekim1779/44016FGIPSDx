@@ -83,11 +83,27 @@ namespace ARMCustomAPI.Controllers
 
             try
             {
-                string directoryPath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], directoryName);
+                // string directoryPath = Path.Combine(_configuration["ProcessViReportObject:InputFileDirectory"], directoryName);
+                // 2025-10-21 UPDATE
+                string basePath = _configuration["ProcessViReportObject:InputFileDirectory"];
+
+                string directoryPath;
+                if (string.IsNullOrWhiteSpace(directoryName))
+                {
+                    // directoryName이 없으면 그냥 basePath만 사용
+                    directoryPath = basePath;
+                }
+                else
+                {
+                    directoryPath = Path.Combine(basePath, directoryName);
+                }
+                _logger.LogInformation($" 🟢 GetFilesFromDirectory: {directoryPath}.");
+                //
 
                 if (!Directory.Exists(directoryPath))
                 {
                     return new List<string>();
+                    _logger.LogInformation($" 🟢 GetFilesFromDirectory: Directory does not exist.");
                 }
 
                 List<string> files = Directory.GetFiles(directoryPath)

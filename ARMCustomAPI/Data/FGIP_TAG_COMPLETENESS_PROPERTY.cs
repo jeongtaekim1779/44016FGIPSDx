@@ -15,6 +15,7 @@ namespace ARMCustomAPI.Data
         public string? PROPERTY_UID { get; set; }
         public string? PROPERTY_DISPLAYNAME { get; set; }
         public string? PROPERTY_DESCRIPTION { get; set; }
+        public string? PROPERTY_SCOPEDBY { get; set; }
         public string? IS_MANDATORY { get; set; }
     }
 }
