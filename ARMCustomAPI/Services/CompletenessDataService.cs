@@ -99,37 +99,39 @@ namespace ARMCustomAPI.Services
             return await _dbContext
                            .FGIP_TAG_COMPLETENESS_DETAILS
                            .FromSqlRaw(@"
-                SELECT TAGOBJ.OBID AS OBID
-                    , TAGOBJ.OBJUID AS UID
-                    , TAGOBJ.OBJNAME AS NAME
-                    , TAGOBJ.CONFIG AS CONFIG
-                    , '' AS DISCIPLINE
-                   	, CLASS.STRVALUE AS CLASS_NAME
-                   	, TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID
-                   	, CASE 
-                        WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME
-                        ELSE TAGPROPERTY.STRVALUE
-                    END AS PROPERTY_VALUE
-                   	, PROPERTYUOM.OBJNAME AS PROPERTY_UOM
-                   	FROM DATAOBJ AS TAGOBJ
-                      		INNER JOIN DATAOBJPR AS CLASS
-                      		    ON TAGOBJ.OBID = CLASS.OBJOBID
-                      		    AND CLASS.PROPERTYDEFUID = 'ARMTagClassName'
-                      		    AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                      		LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY
-                      		    ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID
-                      		    AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                      		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM
-                         			ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID
-                         			AND PROPERTYUOM.OBJDEFUID ='UoMEnum'
-                         			AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                      		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM
-                         			ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID
-                         			AND PROPERTYENUM.OBJDEFUID ='EnumEnum'
-                         			AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                   	WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
-                      AND TAGPROPERTY.STRVALUE != ''  
-                	  AND TAGOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'             
+                SELECT 
+                  TAGOBJ.OBID AS OBID, 
+                  TAGOBJ.OBJUID AS UID, 
+                  TAGOBJ.OBJNAME AS NAME, 
+                  TAGOBJ.CONFIG AS CONFIG, 
+                  '' AS DISCIPLINE, 
+                  TAGCLASS.OBJNAME AS CLASS_NAME, 
+                  TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID, 
+                  CASE WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME ELSE TAGPROPERTY.STRVALUE END AS PROPERTY_VALUE, 
+                  PROPERTYUOM.OBJNAME AS PROPERTY_UOM 
+                FROM 
+                  DATAOBJ AS TAGOBJ 
+                  INNER JOIN DATAOBJPR AS CLASS ON TAGOBJ.OBID = CLASS.OBJOBID 
+                  AND CLASS.PROPERTYDEFUID = 'ARMTagClassName' 
+                  AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN DATAREL AS TAGCLASSREL ON TAGOBJ.OBJUID = TAGCLASSREL.UID2 
+                  AND TAGCLASSREL.DEFUID = 'SPFPrimaryClassification' 
+                  AND TAGCLASSREL.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN DATAOBJ AS TAGCLASS ON TAGCLASSREL.UID1 = TAGCLASS.OBJUID 
+                  AND TAGCLASS.OBJDEFUID = 'FDWTagClassification' 
+                  AND TAGCLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID 
+                  AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID 
+                  AND PROPERTYUOM.OBJDEFUID = 'UoMEnum' 
+                  AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID 
+                  AND PROPERTYENUM.OBJDEFUID = 'EnumEnum' 
+                  AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                WHERE 
+                  TAGOBJ.OBJDEFUID = 'FDWTAG' 
+                  AND TAGPROPERTY.STRVALUE != '' 
+                  AND TAGOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'           
                 " + whereClause).AsNoTracking().OrderBy(x => x.NAME).ToListAsync();
         }
 
@@ -181,7 +183,7 @@ namespace ARMCustomAPI.Services
             var allPropertyList = await _dbContext
                 .FGIP_TAG_COMPLETENESS_PROPERTY
                 .FromSqlRaw(@"
-                SELECT CLASS_UID, CLASS_NAME, PROPERTY_UID, PROPERTY_DISPLAYNAME, PROPERTY_DESCRIPTION, IS_MANDATORY
+                SELECT CLASS_UID, CLASS_NAME, PROPERTY_UID, PROPERTY_DISPLAYNAME, PROPERTY_DESCRIPTION, PROPERTY_SCOPEDBY, IS_MANDATORY
                     FROM (
                         SELECT 
                             '' AS CLASS_UID,
@@ -189,6 +191,7 @@ namespace ARMCustomAPI.Services
                             PROPERTYOBJ.OBJUID AS PROPERTY_UID,
                             PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME,
                             PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION,
+                            '' AS PROPERTY_SCOPEDBY,
                             'Y' AS IS_MANDATORY,
                             CAST(DIORDER.STRVALUE AS INT) AS SORT_ORDER
                         FROM SCHEMAREL AS SECTION
@@ -223,8 +226,9 @@ namespace ARMCustomAPI.Services
                             CLASS.OBJUID AS CLASS_UID,
                             CLASS.OBJNAME AS CLASS_NAME,
                             PROPERTYOBJ.OBJUID AS PROPERTY_UID,
-                            PROPERTYDISPLAYNAME.STRVALUE AS PROPERTY_DISPLAYNAME,
+                            CIDISPLAYAS.STRVALUE AS PROPERTY_DISPLAYNAME,
                             PROPERTYOBJ.DESCRIPTION AS PROPERTY_DESCRIPTION,
+                            PROPERTYSCOPEDBY.UID2 AS PROPERTY_SCOPEDBY,
                             CASE CIMANDATORY.STRVALUE WHEN 'True' THEN 'Y' ELSE 'N' END AS IS_MANDATORY,
                             CAST(NULLIF('', '') AS INT) AS SORT_ORDER
                         FROM DATAOBJ AS CLASS
@@ -240,6 +244,10 @@ namespace ARMCustomAPI.Services
                             ON CSCIREL.OBID = CIMANDATORY.OBJOBID
                             AND CIMANDATORY.PROPERTYDEFUID = 'SPFCellMandatoryInd'
                             AND CIMANDATORY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        LEFT OUTER JOIN SCHEMAOBJPR AS CIDISPLAYAS
+                            ON CSCIREL.OBID = CIDISPLAYAS.OBJOBID
+                            AND CIDISPLAYAS.PROPERTYDEFUID = 'SPFColumnDisplayAs'
+                            AND CIDISPLAYAS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                         INNER JOIN SCHEMAOBJ AS CIOBJ
                             ON CSCIREL.UID2 = CIOBJ.OBJUID
                             AND CIOBJ.OBJDEFUID = 'SPFColumnItem'
@@ -256,6 +264,10 @@ namespace ARMCustomAPI.Services
                             ON PROPERTYOBJ.OBID = PROPERTYDISPLAYNAME.OBJOBID
                             AND PROPERTYDISPLAYNAME.PROPERTYDEFUID = 'DisplayName'
                             AND PROPERTYDISPLAYNAME.TERMINATIONDATE = '9999/12/31-23:59:59:999'
+                        INNER JOIN SCHEMAREL AS PROPERTYSCOPEDBY
+                            ON PROPERTYOBJ.OBJUID = PROPERTYSCOPEDBY.UID1
+                            AND PROPERTYSCOPEDBY.DEFUID = 'ScopedBy'
+                            AND PROPERTYSCOPEDBY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                         WHERE CLASS.OBJDEFUID = 'FDWTagClassification'
                             AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
                     ) AS CombinedResults
@@ -270,45 +282,49 @@ namespace ARMCustomAPI.Services
             var tagClassPropertyAndValueList = await _dbContext
                 .FGIP_TAG_COMPLETENESS_DETAILS
                 .FromSqlRaw(@"
-                SELECT TAGOBJ.OBID AS OBID
-                    , TAGOBJ.OBJUID AS UID
-                    , TAGOBJ.OBJNAME AS NAME
-                    , TAGOBJ.CONFIG AS CONFIG
-                    , TAGDISCIPLINEOBJ.OBJNAME AS DISCIPLINE
-                	, CLASS.STRVALUE AS CLASS_NAME
-                	, TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID
-                	, CASE 
-                        WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME
-                        ELSE TAGPROPERTY.STRVALUE
-                    END AS PROPERTY_VALUE
-                	, PROPERTYUOM.OBJNAME AS PROPERTY_UOM
-                	FROM DATAOBJ AS TAGOBJ
-                		INNER JOIN DATAOBJPR AS CLASS
-                		    ON TAGOBJ.OBID = CLASS.OBJOBID
-                		    AND CLASS.PROPERTYDEFUID = 'ARMTagClassName'
-                		    AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                		INNER JOIN DATAOBJPR AS TAGDISCIPLINE
-                		    ON TAGOBJ.OBID = TAGDISCIPLINE.OBJOBID
-                		    AND TAGDISCIPLINE.PROPERTYDEFUID = 'ARMSENADiscipline'
-                		    AND TAGDISCIPLINE.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                		INNER JOIN SCHEMAOBJ AS TAGDISCIPLINEOBJ
-                		    ON TAGDISCIPLINE.STRVALUE = TAGDISCIPLINEOBJ.OBJUID
-                		    AND TAGDISCIPLINEOBJ.OBJDEFUID = 'EnumEnum'
-                		    AND TAGDISCIPLINEOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                		LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY
-                		    ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID
-                		    AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM
-                			ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID
-                			AND PROPERTYUOM.OBJDEFUID ='UoMEnum'
-                			AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                		LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM
-                			ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID
-                			AND PROPERTYENUM.OBJDEFUID ='EnumEnum'
-                			AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999'
-                	WHERE TAGOBJ.OBJDEFUID = 'FDWTAG'
-                		AND TAGDISCIPLINEOBJ.OBJNAME IN ('Piping', 'Electrical', 'Instrument', 'Civil', 'Architecture', 'Machinery', 'Stationary', 'Fire Fighting')
-                        AND TAGPROPERTY.STRVALUE != ''                    
+                SELECT 
+                  TAGOBJ.OBID AS OBID, 
+                  TAGOBJ.OBJUID AS UID, 
+                  TAGOBJ.OBJNAME AS NAME, 
+                  TAGOBJ.CONFIG AS CONFIG, 
+                  TAGDISCIPLINEOBJ.OBJNAME AS DISCIPLINE, 
+                  TAGCLASS.OBJNAME AS CLASS_NAME, 
+                  TAGPROPERTY.PROPERTYDEFUID AS PROPERTY_UID, 
+                  CASE WHEN PROPERTYENUM.OBJNAME IS NOT NULL THEN PROPERTYENUM.OBJNAME ELSE TAGPROPERTY.STRVALUE END AS PROPERTY_VALUE, 
+                  PROPERTYUOM.OBJNAME AS PROPERTY_UOM 
+                FROM 
+                  DATAOBJ AS TAGOBJ 
+                  INNER JOIN DATAOBJPR AS CLASS ON TAGOBJ.OBID = CLASS.OBJOBID 
+                  AND CLASS.PROPERTYDEFUID = 'ARMTagClassName' 
+                  AND CLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  INNER JOIN DATAREL AS TAGCLASSREL ON TAGOBJ.OBJUID = TAGCLASSREL.UID2 
+                  AND TAGCLASSREL.DEFUID = 'SPFPrimaryClassification' 
+                  AND TAGCLASSREL.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN DATAOBJ AS TAGCLASS ON TAGCLASSREL.UID1 = TAGCLASS.OBJUID 
+                  AND TAGCLASS.OBJDEFUID = 'FDWTagClassification' 
+                  AND TAGCLASS.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  INNER JOIN DATAOBJPR AS TAGDISCIPLINE ON TAGOBJ.OBID = TAGDISCIPLINE.OBJOBID 
+                  AND TAGDISCIPLINE.PROPERTYDEFUID = 'ARMSENADiscipline' 
+                  AND TAGDISCIPLINE.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  INNER JOIN SCHEMAOBJ AS TAGDISCIPLINEOBJ ON TAGDISCIPLINE.STRVALUE = TAGDISCIPLINEOBJ.OBJUID 
+                  AND TAGDISCIPLINEOBJ.OBJDEFUID = 'EnumEnum' 
+                  AND TAGDISCIPLINEOBJ.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN DATAOBJPR AS TAGPROPERTY ON TAGOBJ.OBID = TAGPROPERTY.OBJOBID 
+                  AND TAGPROPERTY.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYUOM ON TAGPROPERTY.UOM = PROPERTYUOM.OBJUID 
+                  AND PROPERTYUOM.OBJDEFUID = 'UoMEnum' 
+                  AND PROPERTYUOM.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                  LEFT OUTER JOIN SCHEMAOBJ AS PROPERTYENUM ON TAGPROPERTY.STRVALUE = PROPERTYENUM.OBJUID 
+                  AND PROPERTYENUM.OBJDEFUID = 'EnumEnum' 
+                  AND PROPERTYENUM.TERMINATIONDATE = '9999/12/31-23:59:59:999' 
+                WHERE 
+                  TAGOBJ.OBJDEFUID = 'FDWTAG' 
+                  AND TAGDISCIPLINEOBJ.OBJNAME IN (
+                    'Piping', 'Electrical', 'Instrument', 
+                    'Civil', 'Architecture', 'Machinery', 
+                    'Stationary', 'Fire Fighting'
+                  ) 
+                  AND TAGPROPERTY.STRVALUE != ''                   
                 ").AsNoTracking().ToListAsync();
 
             try
