@@ -173,6 +173,7 @@ export class ARMTemplateManagementComponent implements OnInit {
   }
 
   private getUniquePropertyListForClassLevel3(mandatoryOnly: boolean): any[] {
+    // 2025-11-17 중복 Header 제거 (PropertyUID가 다르고 Display Name이 같은 케이스 제거)
     return this.selectedClassPropertyList
       .map(item => ({
         PROPERTY_UID: item.PROPERTY_UID,
@@ -182,11 +183,15 @@ export class ARMTemplateManagementComponent implements OnInit {
       .filter((value, index, self) => {
         const isMandatoryMatch = mandatoryOnly ? value.IS_MANDATORY === "Y" : true;
 
-        return index === self.findIndex(t => (
-          t.PROPERTY_UID === value.PROPERTY_UID &&
-          t.PROPERTY_DISPLAYNAME === value.PROPERTY_DISPLAYNAME &&
-          t.IS_MANDATORY === value.IS_MANDATORY
-        )) && isMandatoryMatch;
+        // return index === self.findIndex(t => (
+        //   t.PROPERTY_UID === value.PROPERTY_UID &&
+        //   t.PROPERTY_DISPLAYNAME === value.PROPERTY_DISPLAYNAME &&
+        //   t.IS_MANDATORY === value.IS_MANDATORY
+        // )) && isMandatoryMatch;
+        // PROPERTY_DISPLAYNAME 기준으로 유니크 처리
+        return index === self.findIndex(t =>
+          t.PROPERTY_DISPLAYNAME === value.PROPERTY_DISPLAYNAME
+        ) && isMandatoryMatch;
     });
   }
 
@@ -282,16 +287,20 @@ export class ARMTemplateManagementComponent implements OnInit {
           let newRow: any = {};
           newRow["Tag Number"] = tag["NAME"];
           newRow["Type"] = tag["CLASS_NAME"];
-          // 2025-11-10, 값 바인딩 오류 수정
-          // - SPF_operating_voltage의 경우 power cable에서는 Load Voltage, heating cable에서는 Operating Voltage임.
-          // - 2개 tag classification에 대해 추출하는 경우, SPF_operating_voltage의에 입력한 값이 두 컬럼에서 중복으로 보임.
-          const propertyDisplayNameListForTagType: any[] = this.classPropertyList.filter(x => x["CLASS_NAME"] == newRow["Type"]).map(x => x["PROPERTY_DISPLAYNAME"]);
-          // for (const propertyObj of uniquePropertyList) {
+          // const propertyDisplayNameListForTagType: any[] = this.classPropertyList.filter(x => x["CLASS_NAME"] == newRow["Type"]).map(x => x["PROPERTY_DISPLAYNAME"]);
           for (const propertyObj of uniquePropertyList) {
+            // 2025-11-10, 값 바인딩 오류 수정
+            // - SPF_operating_voltage의 경우 power cable에서는 Load Voltage, heating cable에서는 Operating Voltage임.
+            // - 2개 tag classification에 대해 추출하는 경우, SPF_operating_voltage의에 입력한 값이 두 컬럼에서 중복으로 보임.
             // const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObj.PROPERTY_UID);
-            const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObj.PROPERTY_UID && propertyDisplayNameListForTagType.includes(propertyObj["PROPERTY_DISPLAYNAME"]));
-            const value = find? find.PROPERTY_UOM? `${find.PROPERTY_VALUE} ${find.PROPERTY_UOM}` : `${find.PROPERTY_VALUE}` : "";
-            newRow[propertyObj.PROPERTY_DISPLAYNAME] = value;
+            // 2025-11-17 PROPERTY_UID 기준 체크 -> PROPERTY_DISPLAYNAME로 변경
+            // const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObj.PROPERTY_UID && propertyDisplayNameListForTagType.includes(propertyObj["PROPERTY_DISPLAYNAME"]));
+            const propertyObjUid = this.selectedClassPropertyList.find(x => x.PROPERTY_DISPLAYNAME === propertyObj.PROPERTY_DISPLAYNAME && x.CLASS_NAME === tag["CLASS_NAME"])?.PROPERTY_UID;
+            if (propertyObjUid) {
+              const find = dataResult.find(x => x["NAME"] === newRow["Tag Number"] && x.PROPERTY_UID === propertyObjUid);
+              const value = find? find.PROPERTY_UOM? `${find.PROPERTY_VALUE} ${find.PROPERTY_UOM}` : `${find.PROPERTY_VALUE}` : "";
+              newRow[propertyObj.PROPERTY_DISPLAYNAME] = value;
+            }
           }
           tagData.push(newRow);
         }
@@ -579,7 +588,7 @@ export class ARMTemplateManagementComponent implements OnInit {
       for (let colIndex = 3; colIndex <= lastColumnIndex; colIndex++) {
         const propertyValue = row.getCell(colIndex).value;
         const propertyName = columnRow.getCell(colIndex).value.toString();
-        // 2025-11-10, property value에서 값은 property value에, UOM은 property value UOM으로 들어가도록 수정해야 함.
+        // 2025-11-10, property value에서 값은 property value에, UOM은 property value UOM으로 들어가도록 수정
         const findProperty: any = this.classPropertyList.find(x => x.PROPERTY_DISPLAYNAME === propertyName);
         let newValue = propertyValue;
         let newUom: string = "";
@@ -590,10 +599,12 @@ export class ARMTemplateManagementComponent implements OnInit {
         }
         //
         if (propertyValue) {
+          // 2025-11-17. class_name으로 속성 찾도록 수정
+          const className = row.getCell(2).value?.toString();
           invertedData.push({
             "plant code": this.createConfigUID.replace("PR_", ""),
             "tag name": row.getCell(1).value,
-            "property name": this.getPropertyDefUIDForSDVByPropertyName(propertyName),
+            "property name": this.getPropertyDefUIDForSDVByPropertyName(className, propertyName),
             "property value": newValue,
             "property value uom": newUom
           });
@@ -630,8 +641,8 @@ export class ARMTemplateManagementComponent implements OnInit {
     saveAs(blob, 'invertedData.csv');
   }
 
-  private getPropertyDefUIDForSDVByPropertyName(propertyName: string): string {
-    return this.classPropertyList.find(x => x.PROPERTY_DISPLAYNAME === propertyName)?.PROPERTY_UID + "_SDV" || "";
+  private getPropertyDefUIDForSDVByPropertyName(className: string, propertyName: string): string {
+    return this.classPropertyList.find(x =>x.CLASS_NAME === className && x.PROPERTY_DISPLAYNAME === propertyName)?.PROPERTY_UID + "_SDV" || "";
   }
 
   // 2025-11-10
